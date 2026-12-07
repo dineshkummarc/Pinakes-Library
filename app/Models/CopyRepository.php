@@ -543,7 +543,7 @@ class CopyRepository
 
     /**
      * Advisory-lock name for inventory-code allocation, scoped to the current
-     * schema so two Pinakes installs on one MySQL server don't serialise each
+     * schema so two Pinakora installs on one MySQL server don't serialise each
      * other's copy allocation. GET_LOCK() is server-wide and its name is capped
      * at 64 chars (since MySQL 5.7.5), and a database name can itself be up to
      * 64 chars — so the schema is folded through a PHP md5 (fixed 32 hex):
