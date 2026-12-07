@@ -91,7 +91,7 @@ Il riferimento concreto è il frontend pubblico esistente: `public/assets/pinake
 ## Colors
 
 ### Primary
-Il magenta Pinakes identifica la sezione corrente, il focus, i piccoli indicatori e i dettagli di un'azione. Il colore effettivo continua a provenire dal tema e dalle coppie di contrasto di `ThemeColorizer`.
+Il magenta Pinakora identifica la sezione corrente, il focus, i piccoli indicatori e i dettagli di un'azione. Il colore effettivo continua a provenire dal tema e dalle coppie di contrasto di `ThemeColorizer`.
 
 ### Neutral
 Inchiostro e neutri caldi sono quelli estratti dal frontend pubblico. La navigazione ha un tono carta quasi bianco; dati e pagine conservano il bianco. Il calendario rimane neutro.
