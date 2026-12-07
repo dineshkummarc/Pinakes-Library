@@ -126,7 +126,7 @@ unset($workspaceHeader);
                 <div class="flex items-start gap-3">
                     <i class="fas fa-check-circle text-gray-600 mt-0.5"></i>
                     <div>
-                        <p class="font-medium text-gray-800"><?= __("Pinakes è aggiornato") ?></p>
+                        <p class="font-medium text-gray-800"><?= __("Pinakora è aggiornato") ?></p>
                         <p class="text-sm text-gray-600 mt-1"><?= __("Stai utilizzando l'ultima versione disponibile.") ?></p>
                     </div>
                 </div>
@@ -824,7 +824,7 @@ async function startUpdate(version) {
             document.getElementById('updateIcon').innerHTML = '<i class="fas fa-check-circle text-green-600 text-3xl"></i>';
             document.getElementById('updateIcon').className = 'w-20 h-20 bg-green-100 rounded-full flex items-center justify-center mx-auto mb-4';
             document.getElementById('updateTitle').textContent = <?= json_encode(__("Aggiornamento completato!"), JSON_HEX_TAG) ?>;
-            document.getElementById('updateMessage').textContent = <?= json_encode(__("Pinakes è stato aggiornato con successo."), JSON_HEX_TAG) ?>;
+            document.getElementById('updateMessage').textContent = <?= json_encode(__("Pinakora è stato aggiornato con successo."), JSON_HEX_TAG) ?>;
         } else if (data.indeterminate) {
             // The page lost the connection and the server left nothing it can
             // tie to this run: say what is known, not that it failed.
