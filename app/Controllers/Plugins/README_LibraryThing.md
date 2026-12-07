@@ -31,7 +31,7 @@ Questo plugin **non modifica** il sistema di import/export CSV esistente, ma lo 
 
 ### Import LibraryThing → Pinakes
 
-| Campo LibraryThing | Campo Pinakes | Note |
+| Campo LibraryThing | Campo Pinakora | Note |
 | --- | --- | --- |
 | Book Id | id | ID univoco |
 | Title | titolo | **Obbligatorio** |
@@ -53,7 +53,7 @@ Questo plugin **non modifica** il sistema di import/export CSV esistente, ma lo 
 | List Price / Purchase Price | prezzo | Prezzo |
 | Copies | copie_totali | Numero di copie |
 
-### Export Pinakes → LibraryThing
+### Export Pinakora → LibraryThing
 
 Tutti i campi standard di LibraryThing sono supportati (55 colonne), inclusi:
 - Metadati base (Title, Author, ISBN, etc.)
@@ -208,5 +208,5 @@ Stesso della licenza di Pinakes.
 ---
 
 **Versione**: 1.0.0
-**Autore**: Pinakes Development Team
+**Autore**: Pinakora Development Team
 **Data**: 2026-01-30

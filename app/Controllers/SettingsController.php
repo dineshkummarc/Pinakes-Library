@@ -1273,7 +1273,7 @@ class SettingsController
     }
 
     /**
-     * Flush every cache Pinakes owns, in one action, from a single admin button.
+     * Flush every cache Pinakora owns, in one action, from a single admin button.
      *
      * Two layers exist and this clears both: the application-level query cache
      * (the O(1)-invalidated dataset cache behind book detail, reviews and
