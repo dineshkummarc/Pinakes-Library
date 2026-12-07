@@ -38,7 +38,7 @@ return [
     'admin_new_registration' => [
         'subject' => '👤 Neue Registrierungsanfrage',
         'body' => '<h2>Neue Registrierungsanfrage</h2>
-<p>Ein neuer Benutzer hat Zugang zu Pinakes angefragt:</p>
+<p>Ein neuer Benutzer hat Zugang zu Pinakora angefragt:</p>
 <p><strong>Benutzerdetails:</strong></p>
 <ul>
     <li>Name: {{nome}} {{cognome}}</li>
@@ -412,7 +412,7 @@ return [
     <p>Ihr Konto wartet derzeit auf die Freigabe durch einen Administrator.
     Sobald es aktiviert wurde, erhalten Sie eine Bestätigungs-E-Mail.</p>
 </div>
-<p>Vielen Dank, dass Sie sich für Pinakes entschieden haben!</p>',
+<p>Vielen Dank, dass Sie sich für Pinakora entschieden haben!</p>',
     ],
     'user_registration_verification' => [
         'subject' => 'Registrierung eingegangen - E-Mail bestätigen',
@@ -429,7 +429,7 @@ return [
     <p><strong>Bestätigen Sie Ihre E-Mail-Adresse</strong></p>
     <p>Nach der Bestätigung ist Ihr Konto aktiv und Sie können sich sofort anmelden.</p>
 </div>
-<p>Vielen Dank, dass Sie sich für Pinakes entschieden haben!</p>',
+<p>Vielen Dank, dass Sie sich für Pinakora entschieden haben!</p>',
     ],
     'wishlist_book_available' => [
         'subject' => '📖 Buch auf deiner Wunschliste jetzt verfügbar!',

@@ -6,8 +6,8 @@ namespace App\Support;
 /** Shared LiteSpeed Cache configuration, tags and durable purge queue. */
 final class LiteSpeedCache
 {
-    private const HTACCESS_MARKER = '# === Pinakes LiteSpeed privacy bypass ===';
-    private const HTACCESS_END_MARKER = '# === end Pinakes LiteSpeed privacy bypass ===';
+    private const HTACCESS_MARKER = '# === Pinakora LiteSpeed privacy bypass ===';
+    private const HTACCESS_END_MARKER = '# === end Pinakora LiteSpeed privacy bypass ===';
     public const MARKER_HEADER = 'X-Pinakes-Edge-Page';
     public const TAG_ALL = 'pinakes';
     public const TAG_HOME = 'pinakes_home';
@@ -311,7 +311,7 @@ final class LiteSpeedCache
         $block = <<<'HTACCESS'
 
 
-    # === Pinakes LiteSpeed privacy bypass ===
+    # === Pinakora LiteSpeed privacy bypass ===
     # Prevent a shared hit before PHP can apply user/session checks. A sole
     # validated locale cookie is safe because responses vary on that cookie.
     <IfModule LiteSpeed>
@@ -335,7 +335,7 @@ final class LiteSpeedCache
         RewriteCond %{HTTP:Cookie} !^\s*pinakes_locale=[A-Za-z]{2}_[A-Za-z]{2}\s*;?\s*$ [NC]
         RewriteRule .* - [E=Cache-Control:no-cache]
     </IfModule>
-    # === end Pinakes LiteSpeed privacy bypass ===
+    # === end Pinakora LiteSpeed privacy bypass ===
 HTACCESS;
         $updated = str_replace($anchor, $anchor . $block, $content);
         $permissions = @fileperms($path);

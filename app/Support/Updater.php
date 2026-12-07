@@ -2254,7 +2254,7 @@ class Updater
         foreach ($items as $item) {
             $itemPath = $extractPath . '/' . $item;
             if (is_dir($itemPath)) {
-                // Check if it looks like a Pinakes directory (has app/, public/, etc.)
+                // Check if it looks like a Pinakora directory (has app/, public/, etc.)
                 if (is_dir($itemPath . '/app') && is_dir($itemPath . '/public')) {
                     $this->debugLog('DEBUG', 'Source directory trovata (pattern match)', ['path' => $itemPath]);
                     return $itemPath;
@@ -2486,7 +2486,7 @@ class Updater
                 throw new Exception(__('Directory sorgente non trovata'));
             }
 
-            // Verify it's a valid Pinakes package
+            // Verify it's a valid Pinakora package
             $requiredPaths = ['version.json', 'app', 'public', 'installer'];
             foreach ($requiredPaths as $required) {
                 if (!file_exists($sourcePath . '/' . $required)) {
@@ -2840,7 +2840,7 @@ class Updater
         // wording states the real condition (files not writable) rather than
         // presume "you're on the Docker image".
         if ($this->isRunningInContainer()) {
-            return __('I file dell\'applicazione non sono scrivibili dall\'utente del web server e Pinakes gira dentro un container. Sull\'immagine ufficiale (fabiodalez/pinakes) il codice è incluso nell\'immagine e in sola lettura per scelta: aggiorna scaricando la nuova immagine con «docker compose pull && docker compose up -d» (il database e i volumi storage/uploads restano al sicuro). Se usi un\'immagine community che monta il codice da un volume scrivibile questo pulsante funziona normalmente — se vedi questo messaggio quel volume è al momento in sola lettura, controlla il suo mount.');
+            return __('I file dell\'applicazione non sono scrivibili dall\'utente del web server e Pinakora gira dentro un container. Sull\'immagine ufficiale (fabiodalez/pinakes) il codice è incluso nell\'immagine e in sola lettura per scelta: aggiorna scaricando la nuova immagine con «docker compose pull && docker compose up -d» (il database e i volumi storage/uploads restano al sicuro). Se usi un\'immagine community che monta il codice da un volume scrivibile questo pulsante funziona normalmente — se vedi questo messaggio quel volume è al momento in sola lettura, controlla il suo mount.');
         }
         return sprintf(
             __('Aggiornamento annullato prima di ogni modifica: il processo PHP non può scrivere in questi percorsi: %s. Correggi i permessi (proprietario/scrittura per l\'utente del web server) e riprova, oppure esegui l\'aggiornamento da riga di comando come proprietario dei file: php scripts/manual-upgrade.php <zip-release>'),

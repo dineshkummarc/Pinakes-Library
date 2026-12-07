@@ -617,7 +617,7 @@ class QueryCache
     }
 
     /**
-     * Clear all Pinakes cache entries
+     * Clear all Pinakora cache entries
      *
      * Only clears entries with the 'pinakes_' prefix to avoid clearing
      * other applications' cache entries that may share the same APCu instance.

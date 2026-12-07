@@ -4,7 +4,7 @@ declare(strict_types=1);
 namespace App\Support\Marc;
 
 /**
- * A MARC flavour read into Pinakes book data. Every implementation returns
+ * A MARC flavour read into Pinakora book data. Every implementation returns
  * the shape of {@see MarcBookData::empty()}: every key present, strings
  * trimmed, lists of names in record order.
  */

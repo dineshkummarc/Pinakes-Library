@@ -1212,7 +1212,7 @@ class BackupManager
             }
             $result->free();
 
-            fwrite($handle, "-- Pinakes Database Backup\n");
+            fwrite($handle, "-- Pinakora Database Backup\n");
             fwrite($handle, '-- Generated: ' . date('Y-m-d H:i:s') . "\n");
             fwrite($handle, '-- Version: ' . $this->getCurrentVersion() . "\n");
             fwrite($handle, '-- Tables: ' . count($tables) . "\n\n");

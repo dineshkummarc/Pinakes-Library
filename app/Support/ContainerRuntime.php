@@ -36,7 +36,7 @@ final class ContainerRuntime
     }
 
     /**
-     * True only on the official Pinakes image, not on containers in general.
+     * True only on the official Pinakora image, not on containers in general.
      *
      * The distinction is load-bearing. detected() is true for any container,
      * including community images that keep the code in a writable volume where

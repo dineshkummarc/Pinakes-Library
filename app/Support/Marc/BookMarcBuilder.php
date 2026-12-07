@@ -4,7 +4,7 @@ declare(strict_types=1);
 namespace App\Support\Marc;
 
 /**
- * A Pinakes book (its `libri` row, its authors with their roles, its
+ * A Pinakora book (its `libri` row, its authors with their roles, its
  * publishers and genre) as a MARC record: MARC 21 or UNIMARC. One source for
  * the OAI-PMH server (MARCXML, UNIMARC/MARCXchange, the ISO 2709 download)
  * and for the bulk MARC export, so they can never disagree.

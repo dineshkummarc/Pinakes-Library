@@ -38,7 +38,7 @@ return [
     'admin_new_registration' => [
         'subject' => '👤 Nouvelle demande d\'inscription',
         'body' => '<h2>Nouvelle demande d\'inscription</h2>
-<p>Un nouvel utilisateur a demandé l\'accès à Pinakes :</p>
+<p>Un nouvel utilisateur a demandé l\'accès à Pinakora :</p>
 <p><strong>Détails de l\'utilisateur :</strong></p>
 <ul>
     <li>Nom : {{nome}} {{cognome}}</li>
@@ -412,7 +412,7 @@ return [
     <p>Votre compte est en attente d\'approbation par un administrateur.
     Vous recevrez un email de confirmation dès que votre compte aura été activé.</p>
 </div>
-<p>Merci d\'avoir choisi Pinakes !</p>',
+<p>Merci d\'avoir choisi Pinakora !</p>',
     ],
     'user_registration_verification' => [
         'subject' => 'Inscription reçue - Vérifiez votre e-mail',
@@ -429,7 +429,7 @@ return [
     <p><strong>Confirmez votre adresse e-mail</strong></p>
     <p>Après la vérification, votre compte sera actif et vous pourrez vous connecter immédiatement.</p>
 </div>
-<p>Merci d\'avoir choisi Pinakes !</p>',
+<p>Merci d\'avoir choisi Pinakora !</p>',
     ],
     'wishlist_book_available' => [
         'subject' => '📖 Un livre de votre liste de souhaits est désormais disponible !',

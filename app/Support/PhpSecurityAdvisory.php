@@ -6,9 +6,9 @@ namespace App\Support;
 /**
  * Whether the PHP this installation runs on lacks a published security fix.
  *
- * A vulnerability in the PHP runtime is not something a Pinakes release can
+ * A vulnerability in the PHP runtime is not something a Pinakora release can
  * correct: the fix ships with PHP itself, so it has to reach the server through
- * the hosting panel or the system packages. What Pinakes can do is tell the
+ * the hosting panel or the system packages. What Pinakora can do is tell the
  * administrator, who otherwise has no reason to look at the PHP version until
  * the server is already compromised.
  *

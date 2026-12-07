@@ -79,7 +79,7 @@ class PluginManager
      * Return a user-facing error when a manifest targets a newer core.
      * Plugin ZIPs are a supported distribution path, so merely persisting
      * requires_app without enforcing it lets plugins fatal while loading
-     * classes introduced by a later Pinakes release.
+     * classes introduced by a later Pinakora release.
      *
      * @param array<string,mixed> $pluginMeta
      */
@@ -96,11 +96,11 @@ class PluginManager
             : null;
         $current = is_array($versionData) ? trim((string) ($versionData['version'] ?? '')) : '';
         if ($current === '') {
-            return __('Impossibile verificare la versione di Pinakes richiesta dal plugin.');
+            return __('Impossibile verificare la versione di Pinakora richiesta dal plugin.');
         }
         if (version_compare($current, $required, '<')) {
             return sprintf(
-                __('Plugin richiede Pinakes %s o superiore; versione installata: %s.'),
+                __('Plugin richiede Pinakora %s o superiore; versione installata: %s.'),
                 $required,
                 $current
             );

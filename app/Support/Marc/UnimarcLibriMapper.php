@@ -4,7 +4,7 @@ declare(strict_types=1);
 namespace App\Support\Marc;
 
 /**
- * UNIMARC bibliographic → Pinakes book data, through the UNIMARC reader the
+ * UNIMARC bibliographic → Pinakora book data, through the UNIMARC reader the
  * SBN/REICAT import already uses ({@see UnimarcLibriParser}), plus the fields
  * that reader leaves out:
  *

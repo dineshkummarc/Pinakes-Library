@@ -5,7 +5,7 @@ declare(strict_types=1);
 namespace App\Support\Marc;
 
 /**
- * UNIMARC → Pinakes `libri` reader — issue #133 (REICAT/SBN).
+ * UNIMARC → Pinakora `libri` reader — issue #133 (REICAT/SBN).
  *
  * fromUnimarcXml() parses a UNIMARC/MARCXchange record (an SRU response, an
  * SBN export, a record of a bulk MARC import) into the libri field shape

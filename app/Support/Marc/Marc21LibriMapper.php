@@ -8,7 +8,7 @@ use App\Support\IsbnFormatter;
 use App\Support\PublicationPlace;
 
 /**
- * MARC 21 bibliographic → Pinakes book data.
+ * MARC 21 bibliographic → Pinakora book data.
  *
  *   020 $a ISBN-13 / ISBN-10 (qualifiers dropped)   022 $a ISSN (else 490 / 830 $x)
  *   024 $a EAN (when it is not the ISBN-13 again)   041 $a languages (else 008/35-37)

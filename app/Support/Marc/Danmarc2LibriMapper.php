@@ -4,7 +4,7 @@ declare(strict_types=1);
 namespace App\Support\Marc;
 
 /**
- * danMARC2 → Pinakes book data, through the danMARC2 reader the SRU client
+ * danMARC2 → Pinakora book data, through the danMARC2 reader the SRU client
  * already uses for the Danish union catalogue ({@see Danmarc2Parser}).
  */
 final class Danmarc2LibriMapper implements MarcLibriMapper

@@ -43,7 +43,7 @@ final class ConfigStore
             'app' => [
                 'name' => 'Pinakes',
                 'logo' => '',
-                'footer_description' => 'Il tuo sistema Pinakes per catalogare, gestire e condividere la tua collezione libraria.',
+                'footer_description' => 'Il tuo sistema Pinakora per catalogare, gestire e condividere la tua collezione libraria.',
                 'locale' => 'it_IT',
                 // App-wide timezone: DateHelper::today()/now() compute the loan
                 // clock from this. Was a phantom key (read but defined nowhere,
