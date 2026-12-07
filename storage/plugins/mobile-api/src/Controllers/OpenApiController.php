@@ -170,7 +170,7 @@ final class OpenApiController
             'openapi' => '3.1.0',
             'info'    => [
                 'title'       => (string) ConfigStore::get('app.name', 'Pinakes') . ' Mobile API',
-                'description' => 'Versioned REST/JSON API for the Pinakes mobile companion app. '
+                'description' => 'Versioned REST/JSON API for the Pinakora mobile companion app. '
                     . 'Every response uses the `{data, meta, error}` envelope. '
                     . 'Authenticated endpoints require `Authorization: Bearer <token>` obtained via POST /auth/login. '
                     . 'Send `Accept-Language` (e.g. `en-US`) to get labels and messages in that language when the installation has it; '
@@ -755,7 +755,7 @@ final class OpenApiController
                 'post' => [
                     'tags'        => ['loans'],
                     'summary'     => 'Request a reservation / loan',
-                    'description' => 'Honors existing overlap, availability, max-active-loans, and automatic-approval settings (same as the web form). For immediate loans, data.auto_approved and data.status tell the client whether the request is pending (pendente), ready for pickup (da_ritirare) or, when the library is closed today, scheduled to start on the next open day (prenotato, with data.start_date; Pinakes 0.9.0).',
+                    'description' => 'Honors existing overlap, availability, max-active-loans, and automatic-approval settings (same as the web form). For immediate loans, data.auto_approved and data.status tell the client whether the request is pending (pendente), ready for pickup (da_ritirare) or, when the library is closed today, scheduled to start on the next open day (prenotato, with data.start_date; Pinakora 0.9.0).',
                     'operationId' => 'postReservation',
                     'security'    => [['bearerAuth' => []]],
                     'requestBody' => [

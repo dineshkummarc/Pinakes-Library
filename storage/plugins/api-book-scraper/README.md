@@ -1,6 +1,6 @@
 # API Book Scraper Plugin
 
-Plugin per Pinakes che permette di recuperare automaticamente i dati dei libri da un servizio API personalizzato tramite ISBN/EAN.
+Plugin per Pinakora che permette di recuperare automaticamente i dati dei libri da un servizio API personalizzato tramite ISBN/EAN.
 
 ## 📋 Descrizione
 

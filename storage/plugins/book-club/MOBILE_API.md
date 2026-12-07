@@ -1,7 +1,7 @@
 # Book Club — API per l'app mobile
 
 Contratto degli endpoint esposti dal modulo `mobile` del plugin Book Club,
-pensati per l'app Pinakes (Android/iOS). Richiedono il plugin **mobile-api**
+pensati per l'app Pinakora (Android/iOS). Richiedono il plugin **mobile-api**
 attivo: l'autenticazione è lo **stesso bearer token** che l'app ottiene da
 `POST /api/v1/auth/login` — nessun login aggiuntivo.
 

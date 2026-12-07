@@ -13,7 +13,7 @@ use Psr\Http\Message\ResponseInterface;
 use Psr\Http\Message\ServerRequestInterface;
 
 /**
- * VIAF + ISNI Authority Control plugin for Pinakes v0.7.4.
+ * VIAF + ISNI Authority Control plugin for Pinakora v0.7.4.
  *
  * Endpoints:
  *   GET  /api/viaf/suggest?q=...          — proxies VIAF AutoSuggest (returns viaf_id + isni)

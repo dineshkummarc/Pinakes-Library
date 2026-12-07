@@ -2,7 +2,7 @@
 
 Plugin per l'integrazione delle API di Open Library (openlibrary.org) nel sistema di scraping della Biblioteca.
 
-Requisiti: Pinakes 0.7.16 o successivo e PHP 8.2 o successivo.
+Requisiti: Pinakora 0.7.16 o successivo e PHP 8.2 o successivo.
 
 ## Caratteristiche
 

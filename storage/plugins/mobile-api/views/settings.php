@@ -281,7 +281,7 @@ unset($workspaceHeader);
                    placeholder="127.0.0.1, 10.0.0.0/8, 172.16.0.0/12, 192.168.0.0/16"
                    class="block w-full rounded-lg border-gray-300 dark:border-gray-600 dark:bg-gray-700 dark:text-white text-sm font-mono focus:border-blue-500 focus:ring-blue-500">
             <p class="text-xs text-gray-500 dark:text-gray-400 mt-1">
-              <?= htmlspecialchars(__('Se Pinakes è dietro un reverse proxy (NAS/QNAP/Synology/nginx/Docker) che termina il TLS, elenca qui gli IP o le reti (CIDR) del proxy: solo così l\'app accetta l\'header X-Forwarded-Proto e l\'API non risponde "HTTPS richiesto" anche su HTTPS reale.'), ENT_QUOTES, 'UTF-8') ?>
+              <?= htmlspecialchars(__('Se Pinakora è dietro un reverse proxy (NAS/QNAP/Synology/nginx/Docker) che termina il TLS, elenca qui gli IP o le reti (CIDR) del proxy: solo così l\'app accetta l\'header X-Forwarded-Proto e l\'API non risponde "HTTPS richiesto" anche su HTTPS reale.'), ENT_QUOTES, 'UTF-8') ?>
             </p>
             <?php if ($showProxyHint): ?>
               <div class="mt-2 rounded-lg border border-amber-300 bg-amber-50 dark:border-amber-700 dark:bg-amber-900/30 p-3 text-xs text-amber-800 dark:text-amber-200">

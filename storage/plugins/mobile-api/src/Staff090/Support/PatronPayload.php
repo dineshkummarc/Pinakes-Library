@@ -12,7 +12,7 @@ use App\Support\PatronPhoto;
 use mysqli;
 
 /**
- * The Pinakes 0.9.0 fields of a StaffUser (GET /staff/users, /staff/users/{id}):
+ * The Pinakora 0.9.0 fields of a StaffUser (GET /staff/users, /staff/users/{id}):
  * patron type, photo, ledger balance and whether the caller may edit the
  * record. Added beside the 1.7.0 fields, never replacing one.
  */

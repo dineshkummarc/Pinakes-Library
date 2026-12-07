@@ -12,7 +12,7 @@ use Psr\Http\Message\ResponseInterface;
 use Psr\Http\Message\ServerRequestInterface;
 
 /**
- * JSON endpoints for the Pinakes mobile app (routes owned by MobileModule,
+ * JSON endpoints for the Pinakora mobile app (routes owned by MobileModule,
  * bearer-token auth by the mobile-api plugin's AppAuthMiddleware, which
  * mirrors the token identity into $_SESSION['user'] — so every inherited
  * permission helper works exactly as on the web).

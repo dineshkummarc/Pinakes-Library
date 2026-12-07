@@ -11,7 +11,7 @@ use Psr\Http\Message\ResponseInterface;
 use Psr\Http\Message\ServerRequestInterface;
 
 /**
- * NCIP 2.02 (NISO Circulation Interchange Protocol) server for Pinakes v0.7.3.
+ * NCIP 2.02 (NISO Circulation Interchange Protocol) server for Pinakora v0.7.3.
  *
  * Single endpoint: POST /ncip
  * Content-Type accepted: application/xml, text/xml, application/octet-stream
@@ -27,7 +27,7 @@ use Psr\Http\Message\ServerRequestInterface;
  *
  * Unsupported messages return a ProblemType=Unsupported response.
  *
- * Authentication: Basic HTTP auth checked against Pinakes users table.
+ * Authentication: Basic HTTP auth checked against Pinakora users table.
  *   Only users with tipo_utente IN ('admin','staff') may perform write operations.
  *   Unauthenticated requests can only call LookupItem.
  *

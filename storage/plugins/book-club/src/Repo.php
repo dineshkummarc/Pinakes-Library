@@ -254,7 +254,7 @@ class Repo
         $timeout = self::PUBLISHER_LOCK_TIMEOUT_SECONDS;
         // GET_LOCK is server-wide, not per-database — the name is schema-scoped
         // and length-bounded in PHP (see scopedPublisherLockName) so independent
-        // Pinakes installs sharing one MySQL server don't serialize each other's
+        // Pinakora installs sharing one MySQL server don't serialize each other's
         // imports without risking MySQL's 64-char lock-name limit.
         $stmt = $this->db->prepare('SELECT GET_LOCK(?, ?) AS acquired');
         if ($stmt === false) {
@@ -1990,8 +1990,8 @@ class Repo
 
     /**
      * Active owner/moderator members with a usable email — the people who
-     * moderate THIS club. Notified alongside the Pinakes admins so a club
-     * owner who isn't a Pinakes admin still hears about join requests/proposals.
+     * moderate THIS club. Notified alongside the Pinakora admins so a club
+     * owner who isn't a Pinakora admin still hears about join requests/proposals.
      *
      * @return list<array<string, mixed>>
      */

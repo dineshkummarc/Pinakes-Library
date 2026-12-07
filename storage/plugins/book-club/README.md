@@ -1,6 +1,6 @@
 # Book Club — plugin Pinakes
 
-Motore di **lettura collaborativa** per Pinakes (Discussion [#138](https://github.com/fabiodalez-dev/Pinakes/discussions/138)).
+Motore di **lettura collaborativa** per Pinakora (Discussion [#138](https://github.com/fabiodalez-dev/Pinakes/discussions/138)).
 Implementa le **Fasi 1-4** del piano di progettazione [`docs/BOOK_CLUB_PLUGIN_PLAN.md`](../../../docs/BOOK_CLUB_PLUGIN_PLAN.md):
 il nucleo (Fase 1) più **16 moduli attivabili per club** (auto-discovery da `src/Modules/*Module.php`,
 checkbox nel form admin del club).
@@ -33,7 +33,7 @@ Opzionali (opt-in per club): **seasons** (stagioni con archivio storico),
   colore e flag (`voting`, `current`, `archived`), editor in area admin, log
   delle transizioni in `bookclub_book_state_log`. Default:
   *Proposto → In votazione → Scelto → In lettura → Discussione aperta → Concluso → Archivio*.
-- **Proposte dal catalogo** Pinakes (autocomplete su `libri`), con motivazione,
+- **Proposte dal catalogo** Pinakora (autocomplete su `libri`), con motivazione,
   moderazione opzionale e limite di proposte aperte per membro.
 - **Votazioni**: voto singolo o **preferenza multipla (N voti a testa)** — il
   caso d'uso originale della #138 —, voto pubblico o segreto, scadenza con

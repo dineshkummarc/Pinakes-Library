@@ -5,7 +5,7 @@ declare(strict_types=1);
 namespace App\Plugins\MobileApi\Staff090;
 
 /**
- * One Pinakes 0.9.0 staff area of the Mobile API (1.10.0).
+ * One Pinakora 0.9.0 staff area of the Mobile API (1.10.0).
  *
  * An area is a class in src/Staff090/Areas named `<Name>Area.php`. AreaRegistry
  * finds it on disk, MobileApiPlugin mounts its routes behind the usual

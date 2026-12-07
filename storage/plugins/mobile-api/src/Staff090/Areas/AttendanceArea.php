@@ -49,7 +49,7 @@ final class AttendanceArea implements StaffArea
     public static function openApi(array $doc): array
     {
         $t = 'staff-attendance';
-        $doc['tags'][] = ['name' => $t, 'description' => 'Visitor log (Mobile API 1.10.0, Pinakes 0.9.0 /admin/attendance): card check-ins at the entrance, guests, day and hour-slot counts, CSV export, GDPR retention. Every route answers 404 feature_disabled while the visitor_log module is off or the library is in catalogue mode. Operators with a custom role need loans.manage.'];
+        $doc['tags'][] = ['name' => $t, 'description' => 'Visitor log (Mobile API 1.10.0, Pinakora 0.9.0 /admin/attendance): card check-ins at the entrance, guests, day and hour-slot counts, CSV export, GDPR retention. Every route answers 404 feature_disabled while the visitor_log module is off or the library is in catalogue mode. Operators with a custom role need loans.manage.'];
         $doc['components']['schemas']['HealthPayload']['properties']['features']['properties']['staff_attendance'] = [
             'type' => 'boolean', 'description' => 'The visitor log of Mobile API 1.10.0 is available (module visitor_log on).',
         ];

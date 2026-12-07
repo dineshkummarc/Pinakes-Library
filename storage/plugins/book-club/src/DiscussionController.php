@@ -73,7 +73,7 @@ class DiscussionController extends BaseController
     /**
      * Open a new thread (active members). Threads of kind 'announcement'
      * additionally require the granular `posts.moderate` permission
-     * (owner/moderator and Pinakes admin/staff always pass, custom club
+     * (owner/moderator and Pinakora admin/staff always pass, custom club
      * roles per their JSON).
      */
     public function createThread(ServerRequestInterface $request, ResponseInterface $response, string $slug): ResponseInterface
@@ -346,7 +346,7 @@ class DiscussionController extends BaseController
      * Soft-delete a post.
      *
      * Permission: `posts.moderate` (granular matrix — owner/moderator and
-     * Pinakes admin/staff always pass, custom club roles per their JSON).
+     * Pinakora admin/staff always pass, custom club roles per their JSON).
      */
     public function deletePost(ServerRequestInterface $request, ResponseInterface $response, string $slug, int $postId): ResponseInterface
     {
@@ -367,7 +367,7 @@ class DiscussionController extends BaseController
      * Lock/unlock a thread.
      *
      * Permission: `posts.moderate` (granular matrix — owner/moderator and
-     * Pinakes admin/staff always pass, custom club roles per their JSON).
+     * Pinakora admin/staff always pass, custom club roles per their JSON).
      */
     public function toggleLock(ServerRequestInterface $request, ResponseInterface $response, string $slug, int $threadId): ResponseInterface
     {
@@ -388,7 +388,7 @@ class DiscussionController extends BaseController
      * Pin/unpin a thread.
      *
      * Permission: `posts.moderate` (granular matrix — owner/moderator and
-     * Pinakes admin/staff always pass, custom club roles per their JSON).
+     * Pinakora admin/staff always pass, custom club roles per their JSON).
      */
     public function togglePin(ServerRequestInterface $request, ResponseInterface $response, string $slug, int $threadId): ResponseInterface
     {

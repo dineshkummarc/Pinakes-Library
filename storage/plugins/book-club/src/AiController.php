@@ -116,7 +116,7 @@ class AiController extends BaseController
             return $this->notFound($response);
         }
         if (!$this->ai->isConfigured()) {
-            $this->flash('error', __('Il modulo IA non è configurato: chiedi all\'amministratore di Pinakes di impostare la chiave API.'));
+            $this->flash('error', __('Il modulo IA non è configurato: chiedi all\'amministratore di Pinakora di impostare la chiave API.'));
             return $this->redirect($response, $this->aiPath($slug));
         }
         if (!$this->ai->underDailyCap((int) $club['id'])) {
@@ -162,7 +162,7 @@ class AiController extends BaseController
         // No key, no call: check it before booking, or a generation that can
         // never reach the provider would still use up one of the daily slots.
         if ($this->ai->apiKey() === '') {
-            $this->flash('error', __('Il modulo IA non è configurato: chiedi all\'amministratore di Pinakes di impostare la chiave API.'));
+            $this->flash('error', __('Il modulo IA non è configurato: chiedi all\'amministratore di Pinakora di impostare la chiave API.'));
             return $this->redirect($response, $this->aiPath($slug));
         }
         // The attempt is booked against the daily cap before the paid call.
@@ -219,7 +219,7 @@ class AiController extends BaseController
         // No key, no call: check it before booking, or a generation that can
         // never reach the provider would still use up one of the daily slots.
         if ($this->ai->apiKey() === '') {
-            $this->flash('error', __('Il modulo IA non è configurato: chiedi all\'amministratore di Pinakes di impostare la chiave API.'));
+            $this->flash('error', __('Il modulo IA non è configurato: chiedi all\'amministratore di Pinakora di impostare la chiave API.'));
             return $this->redirect($response, $this->aiPath($slug));
         }
         // The attempt is booked against the daily cap before the paid call.

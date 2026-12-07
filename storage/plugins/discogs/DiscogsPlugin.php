@@ -613,7 +613,7 @@ class DiscogsPlugin
     // ─── Data Mapping ───────────────────────────────────────────────────
 
     /**
-     * Map a Discogs release to Pinakes book data format
+     * Map a Discogs release to Pinakora book data format
      *
      * @param array $release Full release data from /releases/{id}
      * @param array $searchResult Search result entry (has thumb/cover_image)
@@ -656,7 +656,7 @@ class DiscogsPlugin
             $series = trim($release['series'][0]['name']);
         }
 
-        // Map Discogs format to Pinakes format
+        // Map Discogs format to Pinakora format
         $format = $this->mapDiscogsFormat($release['formats'] ?? []);
 
         // Extract all genres + styles as keywords
@@ -892,10 +892,10 @@ class DiscogsPlugin
     }
 
     /**
-     * Map Discogs format names to Pinakes format identifiers
+     * Map Discogs format names to Pinakora format identifiers
      *
      * @param array $formats Discogs formats array
-     * @return string Pinakes format string
+     * @return string Pinakora format string
      */
     private function mapDiscogsFormat(array $formats): string
     {
@@ -1295,7 +1295,7 @@ class DiscogsPlugin
     }
 
     /**
-     * Map MusicBrainz release data to Pinakes book data format
+     * Map MusicBrainz release data to Pinakora book data format
      *
      * @param array $release Full release data from MusicBrainz
      * @param string|null $fallbackBarcode Original barcode used for search
@@ -1570,7 +1570,7 @@ class DiscogsPlugin
      * Searches Deezer by title+artist to find a matching album,
      * then fills in missing cover image.
      *
-     * @param array $data Current Pinakes data (must have 'title')
+     * @param array $data Current Pinakora data (must have 'title')
      * @return array Enriched data
      */
     private function enrichFromDeezer(array $data): array

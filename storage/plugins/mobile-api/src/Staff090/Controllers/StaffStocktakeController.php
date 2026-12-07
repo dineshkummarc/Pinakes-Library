@@ -25,7 +25,7 @@ use Psr\Http\Message\UploadedFileInterface;
 use Slim\Psr7\Response as SlimResponse;
 
 /**
- * Inventory stocktake from the app (Mobile API 1.10.0, Pinakes 0.9.0): the
+ * Inventory stocktake from the app (Mobile API 1.10.0, Pinakora 0.9.0): the
  * phone is the scanner of a revision session opened on the web or here.
  *
  * Writes that the web performs in InventoryController (open, scan, close,

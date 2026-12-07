@@ -20,7 +20,7 @@ Il plugin si aggancia al sistema di scraping tramite quattro hook:
 
 ## Mappatura dati Discogs -> Pinakes
 
-| Discogs | Pinakes | Note |
+| Discogs | Pinakora | Note |
 |---------|---------|------|
 | Artist | Autore | Rimossa disambiguazione "(2)" ecc. |
 | Album title | Titolo | Estratto da formato "Artist - Album" |
@@ -36,7 +36,7 @@ Il plugin si aggancia al sistema di scraping tramite quattro hook:
 
 ### Formati supportati
 
-| Discogs | Pinakes |
+| Discogs | Pinakora |
 |---------|---------|
 | CD, CDr, CDs, SACD | cd_audio |
 | Vinyl, LP | vinile |
@@ -55,7 +55,7 @@ Senza token le API di Discogs permettono 25 richieste al minuto. Con un token pe
 1. Accedi a https://www.discogs.com/settings/developers
 2. Clicca "Generate new token"
 3. Copia il token generato
-4. Inseriscilo nelle impostazioni del plugin in Pinakes (chiave: `api_token`)
+4. Inseriscilo nelle impostazioni del plugin in Pinakora (chiave: `api_token`)
 
 **Nota:** le immagini ad alta risoluzione (`images[].uri`) richiedono autenticazione. Senza token il plugin usa le thumbnail dalla ricerca.
 
@@ -77,7 +77,7 @@ Quando Discogs non trova risultati per un barcode, il plugin cerca automaticamen
 
 ### Mappatura MusicBrainz -> Pinakes
 
-| MusicBrainz | Pinakes | Note |
+| MusicBrainz | Pinakora | Note |
 |-------------|---------|------|
 | title | Titolo | Titolo della release |
 | artist-credit | Autore/i | Array di crediti artista con joinphrase |
@@ -123,7 +123,7 @@ In caso di errore 429 (rate limit exceeded) la risposta viene registrata nei log
 
 ## Licenza
 
-Questo plugin e parte del progetto Pinakes ed e rilasciato sotto la stessa licenza del progetto principale.
+Questo plugin e parte del progetto Pinakora ed e rilasciato sotto la stessa licenza del progetto principale.
 
 I dati di Discogs sono soggetti ai [termini di utilizzo delle API Discogs](https://www.discogs.com/developers/#page:home,header:home-general-information).
 I dati di MusicBrainz sono disponibili sotto [licenza CC0](https://creativecommons.org/publicdomain/zero/1.0/) (dominio pubblico).

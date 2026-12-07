@@ -127,7 +127,7 @@ final class StaffBookReader
     }
 
     /**
-     * Pinakes 0.9.0 cataloguing fields, each group only while its module is
+     * Pinakora 0.9.0 cataloguing fields, each group only while its module is
      * on (Settings → Modules): the supplier, and the RDA content / media /
      * carrier overrides with the effective triple (override, or derived
      * from the media type).

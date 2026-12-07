@@ -5,7 +5,7 @@
  * Plugin per lo scraping di dati libri tramite API esterna personalizzabile.
  * Supporta autenticazione API key e ha priorità più alta di Open Library.
  *
- * @author Pinakes Team
+ * @author Pinakora Team
  * @version 1.0.0
  */
 

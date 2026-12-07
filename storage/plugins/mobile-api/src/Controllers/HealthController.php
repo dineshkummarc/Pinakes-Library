@@ -222,7 +222,7 @@ final class HealthController
     }
 
     /**
-     * Mobile API 1.10.0: the effective state of every Pinakes 0.9.0 module
+     * Mobile API 1.10.0: the effective state of every Pinakora 0.9.0 module
      * (Settings -> Modules and Settings -> Loans), keyed by its Features key.
      * Keys already published above keep their value; older servers omit the
      * rest and the app treats a missing key as off.

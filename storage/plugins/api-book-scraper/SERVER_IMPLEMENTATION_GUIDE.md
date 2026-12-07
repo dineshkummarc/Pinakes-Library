@@ -42,7 +42,7 @@ Il plugin **API Book Scraper** è un client HTTP che interroga un server API per
 
 ```
 ┌─────────────┐     HTTP GET      ┌─────────────┐     Query DB     ┌──────────┐
-│   Pinakes   │ ───────────────>  │ Your API    │ ──────────────>  │ Database │
+│   Pinakora   │ ───────────────>  │ Your API    │ ──────────────>  │ Database │
 │   Plugin    │  X-API-Key: xxx   │   Server    │                  │          │
 └─────────────┘                   └─────────────┘                  └──────────┘
        ↑                                  │                              │
@@ -169,7 +169,7 @@ Il plugin supporta diversi pattern:
 
 ### Campi Mapping
 
-| Campo API          | Campo Pinakes         | Tipo    | Obbligatorio | Note                              |
+| Campo API          | Campo Pinakora         | Tipo    | Obbligatorio | Note                              |
 |--------------------|-----------------------|---------|--------------|-----------------------------------|
 | `title`            | `titolo`              | string  | ✅           | Titolo principale                 |
 | `subtitle`         | `sottotitolo`         | string  | ❌           | Sottotitolo                       |

@@ -20,7 +20,7 @@ class MeetingController extends BaseController
      * Schedule a meeting.
      *
      * Permission: `meetings.create` (granular matrix — owner/moderator and
-     * Pinakes admin/staff always pass, custom club roles per their JSON).
+     * Pinakora admin/staff always pass, custom club roles per their JSON).
      */
     public function create(ServerRequestInterface $request, ResponseInterface $response, string $slug): ResponseInterface
     {
@@ -167,7 +167,7 @@ class MeetingController extends BaseController
      * Mark a meeting done/cancelled and optionally attach the minutes.
      *
      * Permission: `meetings.minutes` (granular matrix — owner/moderator and
-     * Pinakes admin/staff always pass, custom club roles per their JSON).
+     * Pinakora admin/staff always pass, custom club roles per their JSON).
      */
     public function changeStatus(ServerRequestInterface $request, ResponseInterface $response, string $slug, int $meetingId): ResponseInterface
     {
@@ -254,7 +254,7 @@ class MeetingController extends BaseController
      * design. The token names the person it was shown to (feedToken()), and
      * each request checks that this person may still see the members-only
      * feed: an 'attivo' account that is an active member of the club or a
-     * Pinakes administrator or Staff account. Leaving the club, a club
+     * Pinakora administrator or Staff account. Leaving the club, a club
      * suspension or ban, a suspended or deleted account and a demotion all
      * end it at once, without the club-wide rotation reaching them. The old
      * club-wide token proved nobody in particular and is no longer accepted

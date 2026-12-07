@@ -17,7 +17,7 @@ use Psr\Http\Message\ResponseInterface;
 use Psr\Http\Message\ServerRequestInterface;
 
 /**
- * Suppliers (`fornitori`, Pinakes 0.9.0) for the staff app: the CRUD of
+ * Suppliers (`fornitori`, Pinakora 0.9.0) for the staff app: the CRUD of
  * /admin/suppliers on the same repository and with the same validation.
  * Deleting a supplier unlinks its books (FK ON DELETE SET NULL), as on the
  * web.

@@ -15,7 +15,7 @@ namespace App\Plugins\Archives;
  * Relations (archive_relations), and OAI-PMH ric-o emission. The
  * builder now serves rows from all five domain tables so external
  * consumers (Europeana, ArchivesPortalEurope, ICA harvester) can
- * ingest Pinakes archives as a graph rather than a tree. (FIX F025:
+ * ingest Pinakora archives as a graph rather than a tree. (FIX F025:
  * prior wording said "Phase 1 ... No new tables are introduced.")
  *
  * RiC-O reference: https://www.ica.org/standards/RiC/ontology

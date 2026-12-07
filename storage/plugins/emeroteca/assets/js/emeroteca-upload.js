@@ -108,7 +108,7 @@
                 locale: {
                     strings: {
                         // Uppy 4.x uses dropHereOr; keep the older key too so
-                        // the plugin remains compatible with Pinakes bundles
+                        // the plugin remains compatible with Pinakora bundles
                         // built against Uppy 3.x.
                         dropHereOr: mount.dataset.drop || 'Trascina qui il file o %{browse}',
                         dropPasteFiles: mount.dataset.drop || 'Trascina qui il file o %{browse}',

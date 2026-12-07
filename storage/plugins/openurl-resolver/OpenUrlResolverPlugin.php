@@ -10,7 +10,7 @@ use Psr\Http\Message\ResponseInterface;
 use Psr\Http\Message\ServerRequestInterface;
 
 /**
- * OpenURL Z39.88-2004 Resolver + COinS plugin for Pinakes v0.7.2.
+ * OpenURL Z39.88-2004 Resolver + COinS plugin for Pinakora v0.7.2.
  *
  * Endpoints:
  *   GET  /openurl                   → Resolver: accepts KEV params, redirects to

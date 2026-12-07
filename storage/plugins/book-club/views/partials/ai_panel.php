@@ -1,7 +1,7 @@
 <?php
 /**
  * Book Club — club-page teaser of the AI module. Rendered ONLY for club
- * managers and ONLY when the Pinakes admin has configured an API key: a
+ * managers and ONLY when the Pinakora admin has configured an API key: a
  * small card linking to the generation page. The key itself never appears
  * anywhere in the markup.
  *

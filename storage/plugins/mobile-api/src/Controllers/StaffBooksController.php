@@ -108,7 +108,7 @@ final class StaffBooksController
                     array_values(\App\Support\SeriesLabels::types())
                 );
             }
-            // Pinakes 0.9.0 (Mobile API 1.10.0): each list only while its module is on.
+            // Pinakora 0.9.0 (Mobile API 1.10.0): each list only while its module is on.
             if (\App\Support\Features::enabled('suppliers')) {
                 $data['suppliers'] = [];
                 foreach ((new \App\Models\SupplierRepository($this->db))->options() as $id => $name) {

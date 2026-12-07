@@ -11,7 +11,7 @@ use Psr\Http\Message\ResponseInterface;
 use Psr\Http\Message\ServerRequestInterface;
 
 /**
- * BIBFRAME 2.0 Linked Data plugin for Pinakes v0.7.1.
+ * BIBFRAME 2.0 Linked Data plugin for Pinakora v0.7.1.
  *
  * Exposes books as BIBFRAME 2.0 Linked Data with content negotiation:
  *   GET /api/bibframe/book/{id}           — Work + Instance @graph

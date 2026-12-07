@@ -1663,14 +1663,14 @@ class DesiderataPlugin
     private ?\App\Support\EmailService $emailService = null;
     public function setEmailService(\App\Support\EmailService $service): void { $this->emailService = $service; }
     /**
-     * The two channels Pinakes notifies operators on: the shared admin bell and
+     * The two channels Pinakora notifies operators on: the shared admin bell and
      * one email each.
      *
      * This deliberately does NOT call NotificationService::notifyAdmins(). That
      * helper composes the subject and the body ONCE, in whatever locale the
      * request happens to be in, and sends those same strings to everybody — a
      * donation posted by a visitor browsing in French would reach every operator
-     * in French. Pinakes renders user-facing email in the RECIPIENT's language
+     * in French. Pinakora renders user-facing email in the RECIPIENT's language
      * (#360), so the ten lines of recipient selection below are duplicated on
      * purpose. Do not "simplify" them back into notifyAdmins().
      *
@@ -1732,7 +1732,7 @@ class DesiderataPlugin
     }
     /**
      * Active admins and staff who have an address, de-duplicated by lower-cased
-     * e-mail — the same recipient set every other Pinakes admin notification
+     * e-mail — the same recipient set every other Pinakora admin notification
      * uses (NotificationService::notifyAdmins), minus the locale column, which
      * resolveRecipientLocale() reads and caches per address.
      *

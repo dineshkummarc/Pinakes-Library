@@ -188,7 +188,7 @@ class PublicController extends BaseController
      * Approve or reject a pending join request.
      *
      * Permission: `members.approve` (granular matrix — owner/moderator and
-     * Pinakes admin/staff always pass, custom club roles per their JSON).
+     * Pinakora admin/staff always pass, custom club roles per their JSON).
      */
     public function approveMember(ServerRequestInterface $request, ResponseInterface $response, string $slug, int $memberId): ResponseInterface
     {
@@ -249,7 +249,7 @@ class PublicController extends BaseController
      * Send an email invitation to join the club.
      *
      * Permission: `members.invite` (granular matrix — owner/moderator and
-     * Pinakes admin/staff always pass, custom club roles per their JSON).
+     * Pinakora admin/staff always pass, custom club roles per their JSON).
      */
     public function sendInvite(ServerRequestInterface $request, ResponseInterface $response, string $slug): ResponseInterface
     {
@@ -412,7 +412,7 @@ class PublicController extends BaseController
      * Propose a catalog book to the club.
      *
      * Permission: `proposals.create` (granular matrix — system 'member'
-     * role holds it, guests do not; owner/moderator and Pinakes admin/staff
+     * role holds it, guests do not; owner/moderator and Pinakora admin/staff
      * always pass, custom club roles per their JSON). The per-member open
      * proposal limit and the moderation bypass below intentionally keep
      * using canManage(): only real club managers skip them.

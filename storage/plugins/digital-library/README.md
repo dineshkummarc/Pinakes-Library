@@ -1,12 +1,12 @@
 # Digital Library Plugin
 
 **Versione:** 1.5.0
-**Autore:** Pinakes Team
+**Autore:** Pinakora Team
 **Licenza:** GPL-3.0
 
 ## 📚 Descrizione
 
-Il plugin **Digital Library** estende Pinakes con funzionalità avanzate per la gestione di contenuti digitali, permettendo di:
+Il plugin **Digital Library** estende Pinakora con funzionalità avanzate per la gestione di contenuti digitali, permettendo di:
 
 - 📕 **Caricare e distribuire eBook** (PDF, ePub)
 - 🎧 **Caricare e riprodurre audiobook** (MP3, M4A, OGG)
@@ -28,7 +28,7 @@ Ogni allegato ha una visibilità, scelta nella scheda del libro accanto all'URL:
 
 Nella scheda pubblica un file riservato agli utenti registrati o a chi ha il prestito compare chiuso, con il motivo (si può nascondere dalle impostazioni). L'API pubblica e OAI-PMH, che non conoscono l'utente, ricevono solo i file aperti a chiunque. L'app riceve per ogni file `visibility` e `access`, e un link firmato valido 24-25 ore per i file che l'utente può aprire; il link smette di funzionare subito se l'utente cambia password, e il pulsante «Revoca tutti i link dell’app» nelle impostazioni del plugin li revoca per tutti. Un file caricato dall'app viene allegato direttamente alla scheda, con la visibilità predefinita.
 
-Un link esterno (un file su un altro sito) segue la stessa visibilità nella scheda, ma Pinakes non lo serve e quindi non può impedire a chi ha l'indirizzo di aprirlo.
+Un link esterno (un file su un altro sito) segue la stessa visibilità nella scheda, ma Pinakora non lo serve e quindi non può impedire a chi ha l'indirizzo di aprirlo.
 
 ## 📁 Dove sono i file
 
@@ -64,7 +64,7 @@ Per i file grandi su un server dedicato si può lasciare il trasferimento al web
 
 ### Requisiti
 
-- Pinakes versione compatibile con sistema hooks
+- Pinakora versione compatibile con sistema hooks
 - PHP 8.0+
 - Estensioni PHP: `gd`, `fileinfo`
 - Apache con `mod_headers` (per CORS e range requests)

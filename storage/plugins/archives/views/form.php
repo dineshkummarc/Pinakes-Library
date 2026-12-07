@@ -446,7 +446,7 @@ unset($workspaceHeader);
                 <p class="mt-1 text-xs text-red-600"><?= $e($err('iiif_manifest_url')) ?></p>
             <?php else: ?>
             <p class="mt-1 text-xs text-gray-500">
-                <?= __("Se l'istituzione ha un server IIIF (Cantaloupe, IIPImage, Loris), incolla qui l'URL del manifest. Pinakes genera comunque un manifest base da /archives/{id}/manifest.json.") ?>
+                <?= __("Se l'istituzione ha un server IIIF (Cantaloupe, IIPImage, Loris), incolla qui l'URL del manifest. Pinakora genera comunque un manifest base da /archives/{id}/manifest.json.") ?>
             </p>
             <?php endif; ?>
         </div>

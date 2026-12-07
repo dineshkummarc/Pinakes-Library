@@ -12,7 +12,7 @@ use Psr\Http\Message\ServerRequestInterface;
 require_once __DIR__ . '/../MobileApiController.php';
 
 /**
- * Mobile bridge: exposes the Book Club to the Pinakes Android/iOS app
+ * Mobile bridge: exposes the Book Club to the Pinakora Android/iOS app
  * through the mobile-api plugin's bearer-token surface.
  *
  * Routes live under /api/v1/bookclub/* and are guarded by the SAME
@@ -44,7 +44,7 @@ final class MobileModule extends AbstractModule
 
     public function description(): string
     {
-        return __('Espone il club nell\'app Pinakes (API /api/v1/bookclub con token dell\'app)');
+        return __('Espone il club nell\'app Pinakora (API /api/v1/bookclub con token dell\'app)');
     }
 
     public function defaultEnabled(): bool

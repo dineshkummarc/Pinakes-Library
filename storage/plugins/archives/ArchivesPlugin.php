@@ -10224,7 +10224,7 @@ class ArchivesPlugin
         $xw->endElement();
 
         // agencycode carries the institution's ISIL (ISO 15511), which the
-        // unit's institution_code holds; PINAKES is only the last fallback.
+        // unit's institution_code holds; Pinakora is only the last fallback.
         $agencyCode = trim((string) ($row['institution_code'] ?? ''));
         if ($agencyCode === '') {
             $agencyCode = 'PINAKES';

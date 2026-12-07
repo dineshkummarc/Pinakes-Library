@@ -87,7 +87,7 @@ require_once __DIR__ . '/src/Controllers/StaffDesiderataController.php';
 require_once __DIR__ . '/src/Controllers/StaffArchivesController.php';
 require_once __DIR__ . '/src/Controllers/StaffWorksController.php';
 require_once __DIR__ . '/src/Controllers/StaffDigitalController.php';
-// Mobile API 1.10.0: the Pinakes 0.9.0 staff areas load themselves from
+// Mobile API 1.10.0: the Pinakora 0.9.0 staff areas load themselves from
 // src/Staff090 (support, controllers, areas), so a new area needs no line here.
 require_once __DIR__ . '/src/Staff090/AreaRegistry.php';
 foreach (\App\Plugins\MobileApi\Staff090\AreaRegistry::files() as $staff090File) {
@@ -99,7 +99,7 @@ unset($staff090File);
  * Mobile API plugin.
  *
  * Bundled, default-inactive plugin that exposes a versioned REST/JSON API under
- * /api/v1 for the Pinakes mobile companion app. It wires:
+ * /api/v1 for the Pinakora mobile companion app. It wires:
  *   - the data-model tables (mobile_app_tokens, mobile_push_subscriptions,
  *     mobile_push_prefs, mobile_availability_watchers, mobile_push_log,
  *     mobile_calendar_tokens, mobile_idempotency_keys, mobile_import_jobs) via
@@ -1180,7 +1180,7 @@ class MobileApiPlugin
                 ['PUT', '/staff/settings/labels', static fn ($c, $q, $r, $a) => $c->updateSettings($q, $r)],
             ]);
 
-            // ── Mobile API 1.10.0: the Pinakes 0.9.0 staff areas (stocktake,
+            // ── Mobile API 1.10.0: the Pinakora 0.9.0 staff areas (stocktake,
             // patrons, fines, library settings, cataloguing, visitor log...).
             // A route of a switched-off module answers 404 feature_disabled,
             // the shape the app already reads for catalogue mode.

@@ -42,7 +42,7 @@ abstract class BaseController
         return isset($user['id']) ? (int) $user['id'] : null;
     }
 
-    /** Pinakes staff/admin bypass every club-level check. */
+    /** Pinakora staff/admin bypass every club-level check. */
     protected function isPinakesAdmin(): bool
     {
         $user = $this->sessionUser();
@@ -83,10 +83,10 @@ abstract class BaseController
      * Notify about a club event that needs attention (a join request, a new
      * proposal, a new meeting). Delegates to the shared
      * NotificationService::notifyAdmins() so the in-app admin bell and the email
-     * go through exactly the same pipeline as every other Pinakes notification —
-     * the Pinakes admins/staff PLUS this club's owner/moderators (passed as
+     * go through exactly the same pipeline as every other Pinakora notification —
+     * the Pinakora admins/staff PLUS this club's owner/moderators (passed as
      * extra recipients, de-duplicated by email), so a club owner who isn't a
-     * Pinakes admin still hears about it. Best-effort.
+     * Pinakora admin still hears about it. Best-effort.
      *
      * @param array<string, mixed> $club
      * @param string $type one of NotificationService's allowed types
@@ -108,7 +108,7 @@ abstract class BaseController
     }
 
     /**
-     * Club managers: Pinakes admin/staff, or active members whose system
+     * Club managers: Pinakora admin/staff, or active members whose system
      * role is owner/moderator.
      *
      * @param array<string, mixed> $club
@@ -126,7 +126,7 @@ abstract class BaseController
 
     /**
      * Granular permission check backed by the governance matrix
-     * (Permissions::can): Pinakes admin/staff always pass, system roles map
+     * (Permissions::can): Pinakora admin/staff always pass, system roles map
      * to their fixed grants (owner/moderator → all), custom club roles use
      * their permissions JSON. Falls back to canManage() if the Permissions
      * class is unavailable (defensive: it ships with the plugin core).

@@ -24,7 +24,7 @@ use Psr\Http\Message\ResponseInterface;
 use Psr\Http\Message\ServerRequestInterface;
 
 /**
- * OAI-PMH 2.0 server plugin for Pinakes — unified books + archives endpoint.
+ * OAI-PMH 2.0 server plugin for Pinakora — unified books + archives endpoint.
  *
  * Endpoint: GET/POST /oai
  * Supported verbs: Identify, ListMetadataFormats, ListRecords, ListIdentifiers,

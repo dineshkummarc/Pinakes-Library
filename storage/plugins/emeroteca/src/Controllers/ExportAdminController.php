@@ -156,7 +156,7 @@ class ExportAdminController extends AbstractAdminController
      * does not belong to it is dropped rather than printed, so a tampered
      * form cannot pull labels for someone else's holdings.
      *
-     * TCPDF is optional in a Pinakes install; when it is missing the
+     * TCPDF is optional in a Pinakora install; when it is missing the
      * renderer throws and the operator gets a flash explaining why, not a
      * 500 (review #140).
      *

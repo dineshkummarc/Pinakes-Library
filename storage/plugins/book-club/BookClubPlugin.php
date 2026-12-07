@@ -720,7 +720,7 @@ class BookClubPlugin
 
         $adminMw = new \App\Middleware\AdminAuthMiddleware();
         $csrfMw = new \App\Middleware\CsrfMiddleware();
-        // Any authenticated Pinakes user may participate in clubs.
+        // Any authenticated Pinakora user may participate in clubs.
         $authMw = new \App\Middleware\AuthMiddleware(['admin', 'staff', 'standard', 'premium']);
 
         // Public club pages answer under every localized base of the

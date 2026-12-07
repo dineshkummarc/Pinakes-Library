@@ -21,7 +21,7 @@ require_once __DIR__ . '/../AiController.php';
  * false, plus a global admin switch and an API key that only the Pinakes
  * admin can configure).
  *
- * For club managers, when the Pinakes admin has configured an Anthropic-
+ * For club managers, when the Pinakora admin has configured an Anthropic-
  * compatible endpoint + API key (stored AES-encrypted in plugin_settings via
  * PluginManager):
  *  - generate 5 discussion questions for a club book (title + authors +

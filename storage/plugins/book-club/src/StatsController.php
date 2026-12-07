@@ -15,7 +15,7 @@ use Psr\Http\Message\ServerRequestInterface;
  * Every handler re-checks per-club module enablement (routes are global).
  * Access is gated by the granular governance matrix: the member-facing
  * stats page requires `stats.view` (held by the system 'member' role, by
- * owner/moderator, by Pinakes admin/staff and by custom roles granting
+ * owner/moderator, by Pinakora admin/staff and by custom roles granting
  * it), exports require `exports.run` (managers + custom roles).
  */
 class StatsController extends BaseController
@@ -88,7 +88,7 @@ class StatsController extends BaseController
      *
      * Permission: `stats.view` (granular matrix — the system 'member' role
      * holds it, so every active member keeps access; owner/moderator and
-     * Pinakes admin/staff always pass, custom club roles per their JSON).
+     * Pinakora admin/staff always pass, custom club roles per their JSON).
      */
     public function show(ServerRequestInterface $request, ResponseInterface $response, string $slug): ResponseInterface
     {
@@ -250,7 +250,7 @@ class StatsController extends BaseController
      * Full-history JSON export.
      *
      * Permission: `exports.run` (granular matrix — owner/moderator and
-     * Pinakes admin/staff always pass, custom club roles per their JSON).
+     * Pinakora admin/staff always pass, custom club roles per their JSON).
      */
     public function exportJson(ServerRequestInterface $request, ResponseInterface $response, string $slug): ResponseInterface
     {
@@ -269,7 +269,7 @@ class StatsController extends BaseController
      * Full-history CSV export (multi-section, Excel-friendly BOM).
      *
      * Permission: `exports.run` (granular matrix — owner/moderator and
-     * Pinakes admin/staff always pass, custom club roles per their JSON).
+     * Pinakora admin/staff always pass, custom club roles per their JSON).
      */
     public function exportCsv(ServerRequestInterface $request, ResponseInterface $response, string $slug): ResponseInterface
     {

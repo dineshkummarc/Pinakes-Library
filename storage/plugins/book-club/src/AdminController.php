@@ -254,7 +254,7 @@ class AdminController extends BaseController
     }
 
     /**
-     * Add a member by email of an existing Pinakes user.
+     * Add a member by email of an existing Pinakora user.
      */
     public function addMember(ServerRequestInterface $request, ResponseInterface $response, int $id): ResponseInterface
     {

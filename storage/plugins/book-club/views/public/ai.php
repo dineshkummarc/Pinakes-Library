@@ -4,7 +4,7 @@
  * questions for a club book or a structured summary of a meeting's minutes,
  * with copy-ready output and the history of previous generations.
  * When no API key is configured the page only explains how to enable the
- * module (link to the admin settings for Pinakes admins).
+ * module (link to the admin settings for Pinakora admins).
  *
  * @var array<string, mixed> $club
  * @var bool $configured
@@ -50,7 +50,7 @@ include $corePartials . '/catalog-hero.php';
         <h2><?= $e(__('Modulo IA non configurato')) ?></h2>
       </div>
       <p class="bc-muted mb-0">
-        <?= $e(__('Per usare l\'assistente IA (domande di discussione e riassunti dei verbali) l\'amministratore di Pinakes deve configurare una chiave API nelle impostazioni del plugin.')) ?>
+        <?= $e(__('Per usare l\'assistente IA (domande di discussione e riassunti dei verbali) l\'amministratore di Pinakora deve configurare una chiave API nelle impostazioni del plugin.')) ?>
       </p>
       <?php if ($isPinakesAdmin): ?>
         <a href="<?= $e(url('/admin/book-club/ai')) ?>" class="bc-btn mt-4">

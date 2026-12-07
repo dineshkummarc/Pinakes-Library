@@ -28,7 +28,7 @@ use mysqli;
  *   exports.run           run data exports
  *
  * Resolution order of can():
- *   1. Pinakes admin/staff (utenti.tipo_utente) → always true;
+ *   1. Pinakora admin/staff (utenti.tipo_utente) → always true;
  *   2. no active membership in the club → false;
  *   3. system roles: owner/moderator → every key, member → proposals.create
  *      + stats.view, guest → none;
@@ -58,7 +58,7 @@ final class Permissions
     /** Keys granted to the system 'member' role. */
     private const MEMBER_KEYS = ['proposals.create', 'stats.view'];
 
-    /** @var array<int, bool> userId → is Pinakes admin/staff (per-request cache) */
+    /** @var array<int, bool> userId → is Pinakora admin/staff (per-request cache) */
     private static array $staffCache = [];
 
     /** @var array<string, array<string, mixed>|null> "clubId:userId" → membership+role row (per-request cache) */
