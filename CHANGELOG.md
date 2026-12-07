@@ -4,7 +4,7 @@ Full version-by-version history for Pinakes. The README shows only the last thre
 
 ## [0.9.6]
 
-A security release and film cataloguing. I ran a full security audit of 0.9.5 and this release fixes everything it confirmed, plus the hardening it flagged; every fix carries a regression test that fails on the old code ([#536](https://github.com/fabiodalez-dev/Pinakes/pull/536), [#537](https://github.com/fabiodalez-dev/Pinakes/pull/537), [#538](https://github.com/fabiodalez-dev/Pinakes/pull/538)). One migration, `migrate_0.9.6.sql`, prepares `api_keys` for hashed keys and adds the five film columns of `libri`; both blocks are guarded, so a second run or a table the schema check already repaired is left as it is.
+A security release and film cataloguing. I ran a full security audit of 0.9.5 and this release fixes everything it confirmed, plus the hardening it flagged; every fix carries a regression test that fails on the old code ([#536](https://github.com/dineshkummarc/Pinakes/pull/536), [#537](https://github.com/dineshkummarc/Pinakes/pull/537), [#538](https://github.com/dineshkummarc/Pinakes/pull/538)). One migration, `migrate_0.9.6.sql`, prepares `api_keys` for hashed keys and adds the five film columns of `libri`; both blocks are guarded, so a second run or a table the schema check already repaired is left as it is.
 
 ### Upgrade notes
 
@@ -41,7 +41,7 @@ A security release and film cataloguing. I ran a full security audit of 0.9.5 an
 - **The book-club AI daily limit** used a lock shared by every installation on the same MySQL server; it is now scoped to the database.
 - **The stocktake reports downloaded from the app** were cut by the database time limit that the same report in the browser is exempt from.
 
-### Films and video ([#539](https://github.com/fabiodalez-dev/Pinakes/issues/539))
+### Films and video ([#539](https://github.com/dineshkummarc/Pinakes/issues/539))
 
 Films can be catalogued as films. Five nullable columns of `libri` (`durata_minuti`, `interpreti`, `sottotitoli`, `classificazione_eta`, `codice_regione`) are added by the 0.9.6 migration (`migrate_0.9.6.sql`, guarded so it is a no-op on a table that already has them); the schema check that runs after every update adds them too.
 
@@ -61,7 +61,7 @@ Films can be catalogued as films. Five nullable columns of `libri` (`durata_minu
 
 ## [0.9.5]
 
-A patch release for loans and reservations, from an audit of circulation with 120 new browser scenarios ([#533](https://github.com/fabiodalez-dev/Pinakes/pull/533)). No migration: one nullable column, `prenotazioni.prestito_promosso_id`, is added to existing installs by the schema check that runs after every update.
+A patch release for loans and reservations, from an audit of circulation with 120 new browser scenarios ([#533](https://github.com/dineshkummarc/Pinakes/pull/533)). No migration: one nullable column, `prenotazioni.prestito_promosso_id`, is added to existing installs by the schema check that runs after every update.
 
 ### Reservations and the queue
 
@@ -314,13 +314,13 @@ Release candidate: published as a GitHub prerelease, offered only to installatio
 - **DOMPurify 3.4.17** in the frontend bundle, for GHSA-cg2g-xh64-v4q7 (critical), GHSA-mrv2-3pqr-j5jr and GHSA-c6gr-qvv4-5v3f, published on 22 October 2026. Only `public/assets/vendor.bundle.js` changes.
 
 ### Added
-- **Search engine verification field** ([#497](https://github.com/fabiodalez-dev/Pinakes/pull/497)). Settings → Advanced → "Verifica motori di ricerca" takes the `<meta>` verification tags exactly as Google Search Console, Bing, Yandex, Pinterest or Facebook hand them out and prints them in the `<head>` of every public page. Only the `name` and `content` of a verification tag are kept; scripts, `robots`, `description` or anything else pasted there are dropped, and the admin is told how many lines were ignored. The custom JavaScript fields could not do this: they print inside `<script>`.
-- **Pickup reminder** ([#498](https://github.com/fabiodalez-dev/Pinakes/pull/498)). A new "Promemoria ritiro" email goes out `loans.pickup_reminder_days` before the pickup deadline (Settings → Loans, default 2, `0` turns it off). It is sent once per deadline, only after the "ready for pickup" notice was delivered and never on that same day; a failed send is retried and a moved deadline re-arms it. The template exists in the five languages and is editable in Settings → Email templates.
-- **The staff is told when a pickup expires** ([#498](https://github.com/fabiodalez-dev/Pinakes/pull/498)). The maintenance sweep leaves an in-app notice with the book, the borrower and the deadline, written in the same transaction as the expiry.
+- **Search engine verification field** ([#497](https://github.com/dineshkummarc/Pinakes/pull/497)). Settings → Advanced → "Verifica motori di ricerca" takes the `<meta>` verification tags exactly as Google Search Console, Bing, Yandex, Pinterest or Facebook hand them out and prints them in the `<head>` of every public page. Only the `name` and `content` of a verification tag are kept; scripts, `robots`, `description` or anything else pasted there are dropped, and the admin is told how many lines were ignored. The custom JavaScript fields could not do this: they print inside `<script>`.
+- **Pickup reminder** ([#498](https://github.com/dineshkummarc/Pinakes/pull/498)). A new "Promemoria ritiro" email goes out `loans.pickup_reminder_days` before the pickup deadline (Settings → Loans, default 2, `0` turns it off). It is sent once per deadline, only after the "ready for pickup" notice was delivered and never on that same day; a failed send is retried and a moved deadline re-arms it. The template exists in the five languages and is editable in Settings → Email templates.
+- **The staff is told when a pickup expires** ([#498](https://github.com/dineshkummarc/Pinakes/pull/498)). The maintenance sweep leaves an in-app notice with the book, the borrower and the deadline, written in the same transaction as the expiry.
 
 ### Changed
-- **"Loan approved" says how long the reader has to pick the book up** ([#498](https://github.com/fabiodalez-dev/Pinakes/pull/498)). New placeholders `{{giorni_ritiro}}` and `{{scadenza_ritiro}}` (start date + pickup days, never past the end of the loan) are available in every pickup email. The new default text ships to **new installations only**: a template already stored in the database is never rewritten, so to use them on an existing installation add them in Settings → Email templates. The book page's message for a scheduled loan names the start date, the pickup days and the deadline.
-- **The loan request calendar fills its row** ([#497](https://github.com/fabiodalez-dev/Pinakes/pull/497)). On desktop the date pickers were a fixed 308px box in the popup; they now take the full width at every size.
+- **"Loan approved" says how long the reader has to pick the book up** ([#498](https://github.com/dineshkummarc/Pinakes/pull/498)). New placeholders `{{giorni_ritiro}}` and `{{scadenza_ritiro}}` (start date + pickup days, never past the end of the loan) are available in every pickup email. The new default text ships to **new installations only**: a template already stored in the database is never rewritten, so to use them on an existing installation add them in Settings → Email templates. The book page's message for a scheduled loan names the start date, the pickup days and the deadline.
+- **The loan request calendar fills its row** ([#497](https://github.com/dineshkummarc/Pinakes/pull/497)). On desktop the date pickers were a fixed 308px box in the popup; they now take the full width at every size.
 
 ### Fixed (SEO)
 - The 404 page is `noindex`, has its own title and no canonical to the missing address. A page past the last one of the catalogue, an author, a publisher, a genre or the events answers 404 instead of an empty 200, and an address with a trailing slash answers 301 to the one without it.
@@ -333,31 +333,31 @@ Release candidate: published as a GitHub prerelease, offered only to installatio
 ## [0.8.8]
 
 ### Fixed
-- **The French loan-window sentences include the last day** ([#490](https://github.com/fabiodalez-dev/Pinakes/pull/490)). "retour avant le D" excluded the day the server still accepts as the return date; it now reads "retour au plus tard le D", as the Italian "entro il" does, in both the plural and the singular sentence. The book-club due date says "À rendre au plus tard le D" for the same reason.
+- **The French loan-window sentences include the last day** ([#490](https://github.com/dineshkummarc/Pinakes/pull/490)). "retour avant le D" excluded the day the server still accepts as the return date; it now reads "retour au plus tard le D", as the Italian "entro il" does, in both the plural and the singular sentence. The book-club due date says "À rendre au plus tard le D" for the same reason.
 
 ### Tests
 - The two database-backed loan-window suites pin the default and maximum loan durations for their run and restore the installation's values afterwards, so they no longer depend on what the environment configures; the capped-loan browser spec restores the title's derived columns that an auto-approved request recomputes.
 
-No migration, no plugin change. 0.8.7 is still the release that carries the PHP security notice for CVE-2026-109618 and CVE-2026-109619 ([#491](https://github.com/fabiodalez-dev/Pinakes/issues/491)).
+No migration, no plugin change. 0.8.7 is still the release that carries the PHP security notice for CVE-2026-109618 and CVE-2026-109619 ([#491](https://github.com/dineshkummarc/Pinakes/issues/491)).
 
 ## [0.8.7]
 
 ### Security
-- **Administrators are told when the server's PHP lacks the fixes for CVE-2026-109618 and CVE-2026-109619** ([#491](https://github.com/fabiodalez-dev/Pinakes/issues/491)). PHP 8.5.12, 8.4.27, 8.3.36 and 8.2.35, released on 2026-10-21, fix two unauthenticated remote code execution flaws in the PHP runtime. They do not depend on Pinakora and no Pinakora update can fix them: PHP has to be updated on the server. The dashboard and the updates page now show administrators a notice with the running version, the release to move to, the interim `session.upload_progress.enabled = 0`, and that some distributions backport the fixes without changing the version. `php.ini.recommended` turns session upload progress off; Pinakora does not use it.
+- **Administrators are told when the server's PHP lacks the fixes for CVE-2026-109618 and CVE-2026-109619** ([#491](https://github.com/dineshkummarc/Pinakes/issues/491)). PHP 8.5.12, 8.4.27, 8.3.36 and 8.2.35, released on 2026-10-21, fix two unauthenticated remote code execution flaws in the PHP runtime. They do not depend on Pinakora and no Pinakora update can fix them: PHP has to be updated on the server. The dashboard and the updates page now show administrators a notice with the running version, the release to move to, the interim `session.upload_progress.enabled = 0`, and that some distributions backport the fixes without changing the version. `php.ini.recommended` turns session upload progress off; Pinakora does not use it.
 
 ### Fixed
-- **A loan request stops before a scheduled loan and says how long it can be** ([#490](https://github.com/fabiodalez-dev/Pinakes/pull/490)). When the only copy has a scheduled loan or a reservation inside the default loan window, the book page proposed a return date that fell on a blocked day and the request was refused with a bare "no copies available". Every surface that creates or edits a loan window (book page, user area, Mobile API, admin create, approval, date edit, admin reservations) now caps the window at the day before the conflict and says, in the reader's language, the longest possible loan and the day the book is booked from.
-- **A renewal says until when it is still possible, and can renew until that day** ([#493](https://github.com/fabiodalez-dev/Pinakes/pull/493)). A renewal that crossed a scheduled loan on every copy was refused outright on the admin page, the bulk extension, the Mobile API and NCIP RenewItem. It now names the furthest possible due date and how many days that is, the loans list and the book page offer "Rinnova fino al D", and `POST /staff/loans/{id}/renew` accepts a `new_due_date`.
-- **Copies received through Desiderata get the book's own inventory prefix** ([#489](https://github.com/fabiodalez-dev/Pinakes/issues/489), [#494](https://github.com/fabiodalez-dev/Pinakes/pull/494)). The plugin built them on `LIB-<id>` and ignored "Prefisso inventario copie", and an inventory code cannot be changed afterwards. One helper, `CopyRepository::inventoryBase()`, now gives the rule to Desiderata, book creation, the copies form, the increase-copies endpoint and the Mobile API. Existing codes are not renamed.
+- **A loan request stops before a scheduled loan and says how long it can be** ([#490](https://github.com/dineshkummarc/Pinakes/pull/490)). When the only copy has a scheduled loan or a reservation inside the default loan window, the book page proposed a return date that fell on a blocked day and the request was refused with a bare "no copies available". Every surface that creates or edits a loan window (book page, user area, Mobile API, admin create, approval, date edit, admin reservations) now caps the window at the day before the conflict and says, in the reader's language, the longest possible loan and the day the book is booked from.
+- **A renewal says until when it is still possible, and can renew until that day** ([#493](https://github.com/dineshkummarc/Pinakes/pull/493)). A renewal that crossed a scheduled loan on every copy was refused outright on the admin page, the bulk extension, the Mobile API and NCIP RenewItem. It now names the furthest possible due date and how many days that is, the loans list and the book page offer "Rinnova fino al D", and `POST /staff/loans/{id}/renew` accepts a `new_due_date`.
+- **Copies received through Desiderata get the book's own inventory prefix** ([#489](https://github.com/dineshkummarc/Pinakes/issues/489), [#494](https://github.com/dineshkummarc/Pinakes/pull/494)). The plugin built them on `LIB-<id>` and ignored "Prefisso inventario copie", and an inventory code cannot be changed afterwards. One helper, `CopyRepository::inventoryBase()`, now gives the rule to Desiderata, book creation, the copies form, the increase-copies endpoint and the Mobile API. Existing codes are not renamed.
 - **`storage/digital` keeps its group write bits after an upgrade.** At the end of every upgrade the updater reset every folder under `storage/` to 0755, so an installation already on 0.8.6 lost the group write bits of `storage/digital` that the maintenance cron needs when it runs as another user than the web server. The updater now gives them back, and the first request after upgrading to 0.8.7 repairs a folder the previous updater already reset.
-- **The "Whoever has the book on loan" visibility says that authorized users open the file too** ([#492](https://github.com/fabiodalez-dev/Pinakes/pull/492)). The access rule was already so; only the description in the Digital Library settings left them out.
+- **The "Whoever has the book on loan" visibility says that authorized users open the file too** ([#492](https://github.com/dineshkummarc/Pinakes/pull/492)). The access rule was already so; only the description in the Digital Library settings left them out.
 
 Plugin versions: Desiderata 1.2.1 and Mobile API 1.8.2, both requiring 0.8.7 (they call `CopyRepository::inventoryBase()`). No migration.
 
 ## [0.8.6]
 
 ### Added
-- **Who may open each Digital Library file** ([#480](https://github.com/fabiodalez-dev/Pinakes/issues/480)). Every attachment can be open to everyone, to signed-in readers, to authorised operators and readers, or only to the reader who has the book on loan right now; "Default" follows a library-wide setting in Administration → Plugins → Digital Library. A locked file keeps its card on the book page with the reason (sign in, borrow the book), or can be hidden; staff-only files are never listed to anyone else. The book page, the file route, the public API, OAI-PMH and the Mobile API all ask the same core decision, also with the plugin switched off.
+- **Who may open each Digital Library file** ([#480](https://github.com/dineshkummarc/Pinakes/issues/480)). Every attachment can be open to everyone, to signed-in readers, to authorised operators and readers, or only to the reader who has the book on loan right now; "Default" follows a library-wide setting in Administration → Plugins → Digital Library. A locked file keeps its card on the book page with the reason (sign in, borrow the book), or can be hidden; staff-only files are never listed to anyone else. The book page, the file route, the public API, OAI-PMH and the Mobile API all ask the same core decision, also with the plugin switched off.
 - **Files outside the web root.** New uploads live in `storage/digital/`; their `/uploads/digital/<name>` address is served by Pinakora after the check, with Range, HEAD, ETag and If-Range for players, and optional `DIGITAL_LIBRARY_SENDFILE=apache|nginx`. Files of older versions move out of `public/uploads/digital/` on their own (page visits, the maintenance cron, plugin activation, or "Sposta ora"), verified, subfolders included, and stay protected while they wait.
 - **Custom roles and a permission matrix** (Administration → Roles and permissions). Backend access, cataloguing, loans, managing digital attachments (which includes opening them), opening restricted attachments, users and settings are separate choices; three editable presets are seeded: Catalogatore, Addetto prestiti, Archivista. A role is assigned from Users → Edit and keeps the Standard or Premium membership. A reader can also receive only the individual grant to open restricted files, without backend access. Changes apply on the next request, existing sessions and app links included.
 - **App links** for the Mobile API: signed, 24–25 hours, ended at once by a password change or by "Revoca tutti i link dell'app". A file uploaded from the app is attached to the title.
@@ -368,13 +368,13 @@ Plugin versions: Desiderata 1.2.1 and Mobile API 1.8.2, both requiring 0.8.7 (th
 
 ### Fixed
 - Seeking forward in an audiobook (an open-ended `Range` request) sent the first bytes of the file under the requested range.
-- **Every older `public/.htaccess` is healed, not only the 0.7.71 one** ([#483](https://github.com/fabiodalez-dev/Pinakes/pull/483)). The file is kept across upgrades, so installations first set up before 0.7.71 still served private uploads straight from disk (before 0.7.18 always, up to 0.7.70 under a subfolder). On the first request after the upgrade each shipped shape becomes the 0.8.6 pair: the private rule with `[NC]` first, then the public passthrough. Lines an operator edited, and blocks under a pending `RewriteCond` or chain, are left alone; a backup is kept next to the file.
+- **Every older `public/.htaccess` is healed, not only the 0.7.71 one** ([#483](https://github.com/dineshkummarc/Pinakes/pull/483)). The file is kept across upgrades, so installations first set up before 0.7.71 still served private uploads straight from disk (before 0.7.18 always, up to 0.7.70 under a subfolder). On the first request after the upgrade each shipped shape becomes the 0.8.6 pair: the private rule with `[NC]` first, then the public passthrough. Lines an operator edited, and blocks under a pending `RewriteCond` or chain, are left alone; a backup is kept next to the file.
 - Digital Library files uploaded on an older release keep working after the upgrade, both from the attachments list (0.7.89+) and from the single eBook and audiobook fields of older releases.
 - A bundled plugin that is installed but switched off now gets its existing tables brought to its version on upgrade, without being switched on: an install upgraded from 0.7.x kept NCIP's `ncip_transactions` without `prenotazione_id` until NCIP was activated.
-- **Downloads of older Digital Library links** ([#484](https://github.com/fabiodalez-dev/Pinakes/pull/484)). Attachments saved with a relative path, percent-encoded or JSON-escaped address showed on the book page and in the API but answered 403 when opened. Catalogatore and Archivista accounts can use the FRBR work and expression lookups of the book editor.
-- **The return date of a loan request defaults to the configured loan duration** ([#485](https://github.com/fabiodalez-dev/Pinakes/pull/485)). A reader who sent the request without touching the calendars asked for a one-day loan. The Mobile API availability calendar now reports `loan_duration_days`, so the app shows the return date before the request is sent.
-- **Lighter public pages** ([#486](https://github.com/fabiodalez-dev/Pinakes/pull/486)). The JavaScript translation table is no longer inlined in every page: it is a cached `/i18n/<locale>` script that carries only real translations (an Italian home page went from 828 KB to 196 KB). The sitemap lists CMS pages at their route instead of a redirect and leaves out names with a slash; the home title no longer repeats the site name; descriptions have no raw line breaks; a book without a cover uses the site's social image; `llms.txt` names the site language only.
-- **The mail template editor says which mail an approved loan sends** ([#487](https://github.com/fabiodalez-dev/Pinakes/pull/487)). Approving a loan that starts today sends «Pronto per il ritiro», not «Prestito approvato»; both descriptions now say when each one goes out, and the expiry reminder names the advance set in the advanced settings instead of "three days".
+- **Downloads of older Digital Library links** ([#484](https://github.com/dineshkummarc/Pinakes/pull/484)). Attachments saved with a relative path, percent-encoded or JSON-escaped address showed on the book page and in the API but answered 403 when opened. Catalogatore and Archivista accounts can use the FRBR work and expression lookups of the book editor.
+- **The return date of a loan request defaults to the configured loan duration** ([#485](https://github.com/dineshkummarc/Pinakes/pull/485)). A reader who sent the request without touching the calendars asked for a one-day loan. The Mobile API availability calendar now reports `loan_duration_days`, so the app shows the return date before the request is sent.
+- **Lighter public pages** ([#486](https://github.com/dineshkummarc/Pinakes/pull/486)). The JavaScript translation table is no longer inlined in every page: it is a cached `/i18n/<locale>` script that carries only real translations (an Italian home page went from 828 KB to 196 KB). The sitemap lists CMS pages at their route instead of a redirect and leaves out names with a slash; the home title no longer repeats the site name; descriptions have no raw line breaks; a book without a cover uses the site's social image; `llms.txt` names the site language only.
+- **The mail template editor says which mail an approved loan sends** ([#487](https://github.com/dineshkummarc/Pinakes/pull/487)). Approving a loan that starts today sends «Pronto per il ritiro», not «Prestito approvato»; both descriptions now say when each one goes out, and the expiry reminder names the advance set in the advanced settings instead of "three days".
 
 Plugin versions: Digital Library 1.5.0, Mobile API 1.8.1, OAI-PMH Server 1.1.2 (each requires 0.8.6-rc.1 or later). Migration `migrate_0.8.6-rc.1.sql`: additive; creates `ruoli`, adds `utenti.ruolo_id` and `utenti.accesso_digitale`, seeds the presets, and leaves every existing account exactly as it was. It runs when upgrading from 0.8.5 or earlier; an installation already on 0.8.6-rc.1 has it and gets no migration.
 
@@ -410,7 +410,7 @@ No migration.
 ## [0.8.3]
 
 ### Added
-- **Several publishers and responsible editors per periodical** ([#467](https://github.com/fabiodalez-dev/Pinakes/issues/467)). The Publisher and Responsible editor fields of a masthead work like the author field: removable chips, search, and Enter to add a new name, up to 20 of each. The first publisher stays the primary one, so everything that read the single publisher keeps working. All publishers appear on the public masthead page and in its schema.org data, in the public and admin publisher filters, in the KBART export and in the mobile API (`publishers`, next to the unchanged `publisher`). Merging or deleting a publisher keeps the lists consistent: deleting the primary promotes the next one. Without JavaScript the fields fall back to a multi-select and a text input that takes names separated by semicolons.
+- **Several publishers and responsible editors per periodical** ([#467](https://github.com/dineshkummarc/Pinakes/issues/467)). The Publisher and Responsible editor fields of a masthead work like the author field: removable chips, search, and Enter to add a new name, up to 20 of each. The first publisher stays the primary one, so everything that read the single publisher keeps working. All publishers appear on the public masthead page and in its schema.org data, in the public and admin publisher filters, in the KBART export and in the mobile API (`publishers`, next to the unchanged `publisher`). Merging or deleting a publisher keeps the lists consistent: deleting the primary promotes the next one. Without JavaScript the fields fall back to a multi-select and a text input that takes names separated by semicolons.
 - **A reader for PDFs inside the site.** A PDF attachment opens in a full-screen dialog with a light toolbar, page-by-page reading, zoom and search, built on Mozilla PDF.js 6.4.299 served from the installation itself, with no CDN. Several attachments share the same reader; Escape closes it and gives the focus back. The direct link and "Open in a new tab" stay available, and PDFs hosted on another site keep the browser's own reader.
 - **Books first in the recent catalogue, on request.** With the setting `catalog.books_first=1` the recent view lists books before articles, before pagination; alphabetical and oldest orders stay mixed. Installations without the setting keep the current order.
 
@@ -419,8 +419,8 @@ No migration.
 - **The staff book page is a bibliographic sheet**: authors beside the title, the cover in a rail of its own, clear metadata and description sections. A book without a usable cover shows its title, author and publisher with a "No cover" caption.
 - **CMS texts open in the site's language.** The homepage, catalogue and events editors start on the configured language; the other active languages are under "Other translations", one at a time, and the chosen language is kept after saving. Saving Desiderata texts keeps every translation not yet submitted.
 - **The homepage cover picker works from the keyboard**: arrows and Enter choose, Escape closes, loading, empty and error states are shown, and Enter in the search box never submits the CMS form. Below 400px the section visibility controls get their own row and a drag handle, so toggling no longer reorders by accident.
-- **Article keywords look like a book's** ([#468](https://github.com/fabiodalez-dev/Pinakes/issues/468)): tag links on the admin article page that open the article list filtered by that keyword.
-- **The public article page labels its placement** ([#469](https://github.com/fabiodalez-dev/Pinakes/issues/469)): `In: <publication>, Volume 4, Number 1, Pages 10-17`, with the issue linked when the article belongs to one.
+- **Article keywords look like a book's** ([#468](https://github.com/dineshkummarc/Pinakes/issues/468)): tag links on the admin article page that open the article list filtered by that keyword.
+- **The public article page labels its placement** ([#469](https://github.com/dineshkummarc/Pinakes/issues/469)): `In: <publication>, Volume 4, Number 1, Pages 10-17`, with the issue linked when the article belongs to one.
 - On catalogue cards the title sits clear of the cover's shadow, and the availability badge and the wishlist heart sit inside the bottom of the cover. On desktop the book page's cover follows the scroll up to the end of the media section.
 
 ### Fixed
@@ -459,8 +459,8 @@ No migration.
 - **A new design for the public site and the account pages (2026).** The catalogue, the book page, the home, the wishlist, loans and reservations, the periodicals, the archive and the events read as one site, built on the Fraunces and Geist typefaces, warm paper and one dark surface. Every colour the site sets as text is computed from the theme so it reads at WCAG AA on every theme. A book without cover art is drawn as a cloth binding with its author, title and publisher; book covers fill the whole book.
 - **Two theme options replace the four layout variants.** Under Admin → Themes, *Hero style* is either *Covers* (title on the left and a fan of covers: the latest ones or up to four picked in CMS → Homepage) or *Centred*, and *Card style* is either *Classic* or *Tinted*. The hero photo upload is gone.
 - **The catalogue on phones.** Rows line the cover up with the title, the filters fold away, and the list view stays a list after paging. A bar at the bottom, as in the Android app, links Home, Catalogue, Loans, Favourites and the account; it appears at the first scroll and gets out of the way at the footer.
-- **The catalogue filters** ([#461](https://github.com/fabiodalez-dev/Pinakes/issues/461)): publishers get the same searchable list as authors, sub-genres can be chosen, and clearing the filters no longer reloads the page.
-- **The admin quick search lists books, articles and periodicals as one list** ([#463](https://github.com/fabiodalez-dev/Pinakes/issues/463)): the title that matches what was typed first, then the ones starting with it or containing it, in alphabetical order by the operator's language.
+- **The catalogue filters** ([#461](https://github.com/dineshkummarc/Pinakes/issues/461)): publishers get the same searchable list as authors, sub-genres can be chosen, and clearing the filters no longer reloads the page.
+- **The admin quick search lists books, articles and periodicals as one list** ([#463](https://github.com/dineshkummarc/Pinakes/issues/463)): the title that matches what was typed first, then the ones starting with it or containing it, in alphabetical order by the operator's language.
 - **The Emeroteca and Book Club addresses follow the site's language** (`/emeroteca`, `/periodicals`, `/zeitschriften`, `/periodiques`, `/tidsskrifter`; `/club-di-lettura`, `/book-club`, `/lesekreis`, `/club-de-lecture`, `/laeseklub`). The old addresses keep working.
 - **Interoperability follows the standards more closely.** OAI-PMH: MAG records use the official MAG 2.0.1 namespace, MARC 008 has its 40 positions, MODS names use namePart, languages are ISO 639-2. NCIP 2.02: circulation statuses use the scheme values and due dates fall at the end of the day. SRU: diagnostics in the SRU namespace, CQL NOT and sorting fixed. ResourceSync, BIBFRAME and OpenURL KEV are aligned with their specifications.
 - **Archives export MARC 21 by default** (danMARC2 stays available on request), EAD3 places creators in `did/origination`, and a unit can be kept off the site with a *Published* flag honoured by every public page, feed and protocol.
@@ -483,11 +483,11 @@ Plugin versions: Archives 1.5.2, Book Club 1.4.8, Emeroteca 1.13.2, Mobile API 1
 ## [0.7.94]
 
 ### Added
-- **An admin page for each article** ([#453](https://github.com/fabiodalez-dev/Pinakes/issues/453), [#454](https://github.com/fabiodalez-dev/Pinakes/issues/454)), laid out like the admin book page. It shows the cover, authors, publication, masthead and issue, genre with its path, keywords and the rest of the record, the PDF and the RIS and MARCXML exports, with Edit, Delete and the public page as buttons. `/admin/periodicals/articles/{id}` is now this page and the form moved to `/admin/periodicals/articles/{id}/edit`. The quick search, the Articles list (which gains View and Edit icons) and the Details button on the author page open it, and saving the form returns to it. Before, every link opened the form, so saving looked as if nothing had happened.
-- **`GET /admin/updates/status`** ([#450](https://github.com/fabiodalez-dev/Pinakes/issues/450)): the installed version, whether the update lock is held, the latest update attempt and the outcome of the latest run, and, with `?attempt=`, the update log row and outcome of that one install attempt. Admin only (staff get 403), never cached, reachable during maintenance.
+- **An admin page for each article** ([#453](https://github.com/dineshkummarc/Pinakes/issues/453), [#454](https://github.com/dineshkummarc/Pinakes/issues/454)), laid out like the admin book page. It shows the cover, authors, publication, masthead and issue, genre with its path, keywords and the rest of the record, the PDF and the RIS and MARCXML exports, with Edit, Delete and the public page as buttons. `/admin/periodicals/articles/{id}` is now this page and the form moved to `/admin/periodicals/articles/{id}/edit`. The quick search, the Articles list (which gains View and Edit icons) and the Details button on the author page open it, and saving the form returns to it. Before, every link opened the form, so saving looked as if nothing had happened.
+- **`GET /admin/updates/status`** ([#450](https://github.com/dineshkummarc/Pinakes/issues/450)): the installed version, whether the update lock is held, the latest update attempt and the outcome of the latest run, and, with `?attempt=`, the update log row and outcome of that one install attempt. Admin only (staff get 403), never cached, reachable during maintenance.
 
 ### Fixed
-- **An update behind a reverse proxy is no longer reported as failed when it succeeded** ([#450](https://github.com/fabiodalez-dev/Pinakes/issues/450)). The install request runs the backup, the files and the migrations in one go. A proxy in front of the site (Apache `mod_proxy`, a NAS's remote access, Cloudflare) can give up on it after a minute with a 502 or 504 while PHP, which ignores the aborted connection, finishes the update. The page treated that as a failure. On a gateway error or a dropped connection it now polls the status endpoint until the update lock is free, and reports how the run ended: success, or the error it stopped on. The page sends an identifier with its install request, and the run files its update log row and its outcome under it, so the page reads its own result and never another administrator's update. When nothing is filed under its attempt, the page says the outcome is to check and shows the installed version, instead of guessing. A gateway error whose body is empty or cut short is waited out like the others. The run writes its outcome before it releases the lock, so a failure before the install step (space, backup, extraction, package checks) is reported with its own message too, and an attempt the server left half-way is reported as interrupted. The install request releases the PHP session before the update runs, so those polls are not held behind it.
+- **An update behind a reverse proxy is no longer reported as failed when it succeeded** ([#450](https://github.com/dineshkummarc/Pinakes/issues/450)). The install request runs the backup, the files and the migrations in one go. A proxy in front of the site (Apache `mod_proxy`, a NAS's remote access, Cloudflare) can give up on it after a minute with a 502 or 504 while PHP, which ignores the aborted connection, finishes the update. The page treated that as a failure. On a gateway error or a dropped connection it now polls the status endpoint until the update lock is free, and reports how the run ended: success, or the error it stopped on. The page sends an identifier with its install request, and the run files its update log row and its outcome under it, so the page reads its own result and never another administrator's update. When nothing is filed under its attempt, the page says the outcome is to check and shows the installed version, instead of guessing. A gateway error whose body is empty or cut short is waited out like the others. The run writes its outcome before it releases the lock, so a failure before the install step (space, backup, extraction, package checks) is reported with its own message too, and an attempt the server left half-way is reported as interrupted. The install request releases the PHP session before the update runs, so those polls are not held behind it.
 - **Only the most specific admin menu entry is highlighted.** On an article page both Periodicals and Articles lit up, because the address of one starts with the other's.
 
 The Emeroteca plugin goes to 1.12.1. No migration.
@@ -495,23 +495,23 @@ The Emeroteca plugin goes to 1.12.1. No migration.
 ## [0.7.93]
 
 ### Added
-- **An Articles entry in the admin menu** ([#454](https://github.com/fabiodalez-dev/Pinakes/issues/454)). The articles were reachable only through the periodicals list, which someone who catalogues single articles without keeping a run of journals had no reason to open.
-- **The admin quick search finds articles and periodicals** ([#453](https://github.com/fabiodalez-dev/Pinakes/issues/453)). An article shows its authors and where it was published and opens its edit form, unpublished ones included; a periodical opens its issues. Its label now says so. The public header search keeps suggesting published articles only, with their public page.
-- **Articles have a genre** ([#455](https://github.com/fabiodalez-dev/Pinakes/issues/455)), from the same tree as the books. The article page shows it with its path, and the catalogue filtered by a genre, or by any genre above it, lists the articles filed there next to the books. Merging two genres moves the articles too.
-- **An Edit button on the public article page** for admin and staff ([#455](https://github.com/fabiodalez-dev/Pinakes/issues/455)). The page is never cached, so a visitor never sees it.
+- **An Articles entry in the admin menu** ([#454](https://github.com/dineshkummarc/Pinakes/issues/454)). The articles were reachable only through the periodicals list, which someone who catalogues single articles without keeping a run of journals had no reason to open.
+- **The admin quick search finds articles and periodicals** ([#453](https://github.com/dineshkummarc/Pinakes/issues/453)). An article shows its authors and where it was published and opens its edit form, unpublished ones included; a periodical opens its issues. Its label now says so. The public header search keeps suggesting published articles only, with their public page.
+- **Articles have a genre** ([#455](https://github.com/dineshkummarc/Pinakes/issues/455)), from the same tree as the books. The article page shows it with its path, and the catalogue filtered by a genre, or by any genre above it, lists the articles filed there next to the books. Merging two genres moves the articles too.
+- **An Edit button on the public article page** for admin and staff ([#455](https://github.com/dineshkummarc/Pinakes/issues/455)). The page is never cached, so a visitor never sees it.
 
 ### Changed
 - **A genre filter in the catalogue reaches every level below it.** It matched a book filed under the genre, a child or a grandchild of it; on a deeper tree, books further down were missing. Books and articles now follow the same rule, at any depth. The genre counts in the catalogue sidebar follow it too, and a genre on the fourth level or deeper can be opened there like any other.
-- **On an author's page the articles are cards like the books** ([#453](https://github.com/fabiodalez-dev/Pinakes/issues/453)): image (the article's, else its issue's cover, else the periodical's logo), title, publication, date and pages, and the Details and Edit buttons. They were a plain list of links.
-- **"Other works by" on the article page** ([#453](https://github.com/fabiodalez-dev/Pinakes/issues/453)) lists the author's books next to their other articles, with a link to all of them on the author's page. It listed only articles.
-- **Keywords and genre are in the advanced description of the article form** ([#455](https://github.com/fabiodalez-dev/Pinakes/issues/455)), together with language, country and classification. The section opens by itself when any of them is filled in.
+- **On an author's page the articles are cards like the books** ([#453](https://github.com/dineshkummarc/Pinakes/issues/453)): image (the article's, else its issue's cover, else the periodical's logo), title, publication, date and pages, and the Details and Edit buttons. They were a plain list of links.
+- **"Other works by" on the article page** ([#453](https://github.com/dineshkummarc/Pinakes/issues/453)) lists the author's books next to their other articles, with a link to all of them on the author's page. It listed only articles.
+- **Keywords and genre are in the advanced description of the article form** ([#455](https://github.com/dineshkummarc/Pinakes/issues/455)), together with language, country and classification. The section opens by itself when any of them is filled in.
 
 The Emeroteca plugin goes to 1.12.0. Its migration adds `emeroteca_contributi.genere_id`, with a foreign key to `generi`, and runs by itself when the plugin updates; it is additive and can run again safely.
 
 ## [0.7.92]
 
 ### Fixed
-- **The automatic update no longer fails with "The server returned an invalid response"** ([#450](https://github.com/fabiodalez-dev/Pinakes/issues/450)). It ran the backup, the download from GitHub, the file copy and the migrations in one long request, holding the 30 MB package in memory; on hosting that cuts long requests off behind a proxy, or will not raise PHP's memory limit, the request ended with an error page instead of an answer, while uploading the same package by hand worked. The automatic update now runs as two requests, like a manual one: the server downloads the release and verifies its sha256, then installs it through the same request a manual update ends with. The package is written to disk as it arrives instead of being held in memory, by the single-request update too.
+- **The automatic update no longer fails with "The server returned an invalid response"** ([#450](https://github.com/dineshkummarc/Pinakes/issues/450)). It ran the backup, the download from GitHub, the file copy and the migrations in one long request, holding the 30 MB package in memory; on hosting that cuts long requests off behind a proxy, or will not raise PHP's memory limit, the request ended with an error page instead of an answer, while uploading the same package by hand worked. The automatic update now runs as two requests, like a manual one: the server downloads the release and verifies its sha256, then installs it through the same request a manual update ends with. The package is written to disk as it arrives instead of being held in memory, by the single-request update too.
 - **A failed update says why.** A PHP fatal error during an update (memory, a time limit the host enforces) now comes back as a message with PHP's own reason, and an answer that is not JSON at all, such as a proxy's timeout page, is shown with its HTTP status and the start of its text. Before, both read only "invalid response". The update requests also ask for JSON, so an expired session answers in words the page can show.
 - **A download that breaks off is reported as one.** On a slow link the package download can stop partway, for instance on a timeout; the partial file then reached the checksum, and the update failed with "the archive does not match the expected checksum", which reads like a tampered release. It now fails as a download, with the transport's reason. Packages downloaded or uploaded for an install that never ran (a closed tab, a session that expired in between) are also removed after an hour, with the other temporary update folders, instead of staying in storage/tmp.
 - **The install request installs the package its own page prepared.** A download and an upload, in two tabs of the same session, shared one waiting package, and the install request took whichever came last. The page now sends back the id of the package it downloaded or uploaded; a package replaced in another tab is refused, not installed, and the replaced one is deleted. A downloaded package is checked against its sha256 again right before it is installed.
@@ -545,13 +545,13 @@ This fix runs from the update after 0.7.92: an installation older than 0.7.92 st
 ## [0.7.89]
 
 ### Added
-- **A book records where it was published** ([#412](https://github.com/fabiodalez-dev/Pinakes/issues/412)). The book form has a *Place of publication* field, shown on the public and admin record. Chicago and Harvard citations now read "Lund: Nordic Academic Press", the MARCXML export carries it in 264 `$a` (SRU and OAI-PMH), and an empty place leaves no dangling colon. Core migration 0.7.89 adds the nullable `libri.luogo_pubblicazione` column; existing books get no invented value.
+- **A book records where it was published** ([#412](https://github.com/dineshkummarc/Pinakes/issues/412)). The book form has a *Place of publication* field, shown on the public and admin record. Chicago and Harvard citations now read "Lund: Nordic Academic Press", the MARCXML export carries it in 264 `$a` (SRU and OAI-PMH), and an empty place leaves no dangling colon. Core migration 0.7.89 adds the nullable `libri.luogo_pubblicazione` column; existing books get no invented value.
 - **A book's citation can be downloaded as RIS** for EndNote, Zotero and Mendeley, from the Cite dialog, built from the same data as the citation styles.
-- **Oxford (Umeå) in the shared Cite dialog** for books, articles and anthology chapters, alongside APA, Harvard, MLA and Chicago ([#412](https://github.com/fabiodalez-dev/Pinakes/issues/412)).
-- **Articles in the live search and on the catalogue** ([#412](https://github.com/fabiodalez-dev/Pinakes/issues/412)). The header search suggests published articles while the reader types; on /catalogo an article card links its authors and its publication. The article form links a record to a catalogued masthead by searching it and copies the masthead's title and ISSN into empty fields. Article MARCXML gains the MARC country code in 008/15-17, the public PDF in 856 and the authors in direct order in 245 `$c`; RIS names the journal in JF as well.
-- **Multiple digital attachments on one book** ([#445](https://github.com/fabiodalez-dev/Pinakes/issues/445)): PDF/ePub editions, reviews and articles about the book, and multiple audio recordings, each with a title, download and appropriate viewer. Uploads append files; existing single-file records remain available. Digital Library is now 1.4.0.
+- **Oxford (Umeå) in the shared Cite dialog** for books, articles and anthology chapters, alongside APA, Harvard, MLA and Chicago ([#412](https://github.com/dineshkummarc/Pinakes/issues/412)).
+- **Articles in the live search and on the catalogue** ([#412](https://github.com/dineshkummarc/Pinakes/issues/412)). The header search suggests published articles while the reader types; on /catalogo an article card links its authors and its publication. The article form links a record to a catalogued masthead by searching it and copies the masthead's title and ISSN into empty fields. Article MARCXML gains the MARC country code in 008/15-17, the public PDF in 856 and the authors in direct order in 245 `$c`; RIS names the journal in JF as well.
+- **Multiple digital attachments on one book** ([#445](https://github.com/dineshkummarc/Pinakes/issues/445)): PDF/ePub editions, reviews and articles about the book, and multiple audio recordings, each with a title, download and appropriate viewer. Uploads append files; existing single-file records remain available. Digital Library is now 1.4.0.
 - **The catalogue header is editable per language.** Settings → CMS has a Catalogue card with a title and subtitle for every active language; an empty field keeps the shipped wording.
-- **"New article" in the sidebar quick actions**, under "New book", whenever the Emeroteca is active ([#412](https://github.com/fabiodalez-dev/Pinakes/issues/412)).
+- **"New article" in the sidebar quick actions**, under "New book", whenever the Emeroteca is active ([#412](https://github.com/dineshkummarc/Pinakes/issues/412)).
 
 ### Changed
 - **The public site reads as one product.** The periodicals section is rebuilt and linked end to end (masthead, year, issue, article, with previous/next and a way back), and every public page uses the same shared pieces: catalogue hero, breadcrumb, filter sidebar, article card, pagination and resource hero.
@@ -568,18 +568,18 @@ This fix runs from the update after 0.7.92: an installation older than 0.7.92 st
 ## [0.7.88]
 
 ### Added
-- **An article you hold a copy of can now be catalogued as what it is: an analytic record** ([#412](https://github.com/fabiodalez-dev/Pinakes/issues/412)). A standalone article — a photocopy, an offprint, a PDF of one paper out of a journal the library does not take — was nine free-text boxes. It can now carry the apparatus a component-part record needs: a subtitle, the language and country of the host publication, a classification, a note saying the library holds a copy and not the run, and the electronic location with its link text and access conditions. Every one of those fields is **optional** and lives behind a section the cataloguer opens deliberately, so a collection that only wants a citation still fills in a title and stops. The classification is stored as a **scheme plus a value** — `DK5` and `33.129`, or `DDC`, `UDC`, `LCC`, `RVK` — which is MARC 21 084 `$2` and `$a`: no national scheme is privileged, and a notation arrives with the name of the list that gives it meaning. Language and country are ISO codes rather than names, so `dan` reads as "Danish" to one visitor and "danese" to another; a name typed into the box would have been that name for everybody.
+- **An article you hold a copy of can now be catalogued as what it is: an analytic record** ([#412](https://github.com/dineshkummarc/Pinakes/issues/412)). A standalone article — a photocopy, an offprint, a PDF of one paper out of a journal the library does not take — was nine free-text boxes. It can now carry the apparatus a component-part record needs: a subtitle, the language and country of the host publication, a classification, a note saying the library holds a copy and not the run, and the electronic location with its link text and access conditions. Every one of those fields is **optional** and lives behind a section the cataloguer opens deliberately, so a collection that only wants a citation still fills in a title and stops. The classification is stored as a **scheme plus a value** — `DK5` and `33.129`, or `DDC`, `UDC`, `LCC`, `RVK` — which is MARC 21 084 `$2` and `$a`: no national scheme is privileged, and a notation arrives with the name of the list that gives it meaning. Language and country are ISO codes rather than names, so `dan` reads as "Danish" to one visitor and "danese" to another; a name typed into the box would have been that name for everybody.
 - **The citation the catalogue already knew.** These records exist to be cited, and until now the database held every part of a citation and would not assemble one, leaving the librarian to retype a string it already had. The public page renders **APA 7** and **Harvard** with a copy button, and offers the record as **RIS** for EndNote, Mendeley and Zotero. Absence is handled rather than ignored, because on these records it is the normal case: an inverted name is reduced to initials while a name with no comma is treated as corporate and left alone, a missing author moves the title into its slot as both styles prescribe, a missing year says `n.d.` instead of inventing one — though a year written only in a free-text date is still found — and an abstract pasted out of a PDF is collapsed to one line, because in RIS a line break starts a new tag and would truncate the record at its first paragraph.
 - **The OpenURL resolver understands journal articles.** It used to answer a journal request with "not supported", which was honest while the catalogue held no articles and stopped being honest when it did — the very question a researcher asks it, *do you have this article*, was the one it refused. `/openurl` now resolves an incoming journal request to a local article by DOI, or by exact title, before falling back to an external resolver, and an article page carries COinS metadata so Zotero and Mendeley can import the record straight from it. Matching by exact title only is deliberate: sending a reader to a paper with a similar name is worse than sending them to the publisher.
-- **An article can be started from where books are started** ([#412](https://github.com/fabiodalez-dev/Pinakes/issues/412)). “Add article” is available beside “New book” in book management. Article records offer MARCXML downloads with analytic Leader/07, author/title fields, extent (300), and host entry (773), including the existing masthead control number when linked. Public exports exclude unpublished records and private metadata.
-- **Books and articles share their authors** ([#412](https://github.com/fabiodalez-dev/Pinakes/issues/412)). Books and articles can reference the same author record. The article editor selects people by name and dates, supports explicit creation and preserves legacy unlinked credits. Names, pseudonyms, merges and deletion remain consistent across corpora. Core migration 0.7.88 adds a shared GND identifier; article MARCXML includes confirmed authority URIs in 100/700 `$0`.
+- **An article can be started from where books are started** ([#412](https://github.com/dineshkummarc/Pinakes/issues/412)). “Add article” is available beside “New book” in book management. Article records offer MARCXML downloads with analytic Leader/07, author/title fields, extent (300), and host entry (773), including the existing masthead control number when linked. Public exports exclude unpublished records and private metadata.
+- **Books and articles share their authors** ([#412](https://github.com/dineshkummarc/Pinakes/issues/412)). Books and articles can reference the same author record. The article editor selects people by name and dates, supports explicit creation and preserves legacy unlinked credits. Names, pseudonyms, merges and deletion remain consistent across corpora. Core migration 0.7.88 adds a shared GND identifier; article MARCXML includes confirmed authority URIs in 100/700 `$0`.
 
 ### Changed
-- **The public periodicals section now reads like the catalogue, and every level links to the others** ([#412](https://github.com/fabiodalez-dev/Pinakes/issues/412)). `/emeroteca` lists the mastheads the way `/catalogo` lists books — a sidebar of filters (type, publisher, subject, initial letter) whose counts already apply the other active filters, twenty cards per page with real page links, and the latest articles underneath. A masthead, an issue and an article each open on the same kind of page as a book: the cover beside a breadcrumb, a title and the facts that matter. The links that were missing are there now. An issue lists the articles catalogued in it, in page order, above its printed table of contents — the link already existed in the database, because the article form sets it, but no public page read it, so a reader holding an issue could not reach its articles. An article says where it was published (`In {masthead}, n. X (year), pp.`), every part of that line is a link, the breadcrumb runs Home › Emeroteca › masthead › issue › article, the previous and next article of the same issue are one click away, and the way back is the issue it came from rather than a bare link to the article list. A masthead page lists its own articles, searchable and paginated. An article with no image of its own now shows its issue's cover, and only then the masthead's logo. A missing record answers with the site's own 404 page instead of a plugin notice.
+- **The public periodicals section now reads like the catalogue, and every level links to the others** ([#412](https://github.com/dineshkummarc/Pinakes/issues/412)). `/emeroteca` lists the mastheads the way `/catalogo` lists books — a sidebar of filters (type, publisher, subject, initial letter) whose counts already apply the other active filters, twenty cards per page with real page links, and the latest articles underneath. A masthead, an issue and an article each open on the same kind of page as a book: the cover beside a breadcrumb, a title and the facts that matter. The links that were missing are there now. An issue lists the articles catalogued in it, in page order, above its printed table of contents — the link already existed in the database, because the article form sets it, but no public page read it, so a reader holding an issue could not reach its articles. An article says where it was published (`In {masthead}, n. X (year), pp.`), every part of that line is a link, the breadcrumb runs Home › Emeroteca › masthead › issue › article, the previous and next article of the same issue are one click away, and the way back is the issue it came from rather than a bare link to the article list. A masthead page lists its own articles, searchable and paginated. An article with no image of its own now shows its issue's cover, and only then the masthead's logo. A missing record answers with the site's own 404 page instead of a plugin notice.
 - **One article card, one breadcrumb, one pagination.** The pieces the emeroteca pages are built from are shared partials of the core (`app/Views/frontend/partials`) — the same card an article has in the mixed catalogue grid, the catalogue's filter sidebar and result header, its pagination, and the book page's hero — and the catalogue's and the book page's styles moved out of their views into `public/assets/catalog-pages.css` and `public/assets/book-detail.css`, which a page opts into. A plugin page no longer hand-rolls markup that drifts from the catalogue's.
 
 ### Fixed
-- **Articles and books are one catalogue** ([#412](https://github.com/fabiodalez-dev/Pinakes/issues/412)). Published articles now share catalogue results, sorting and pagination with books, and author navigation searches both corpora. OpenURL resolves complete titles with subtitles and rejects ambiguous title matches or disabled plugin content.
+- **Articles and books are one catalogue** ([#412](https://github.com/dineshkummarc/Pinakes/issues/412)). Published articles now share catalogue results, sorting and pagination with books, and author navigation searches both corpora. OpenURL resolves complete titles with subtitles and rejects ambiguous title matches or disabled plugin content.
 - **An author's page lists everything that author wrote, and only what a visitor may see.** The public author archive is now reached by author id rather than by name, so two people who share a name no longer see each other's work, and a name link gathers every record of that name instead of the first one found. The archive is sorted by publication date, newest first, and linked articles sort by the same author key as books — principal author first — so a mixed list no longer files an article under its second author. On the staff author page, unpublished articles are listed only to staff, and the author search endpoint returns birth and death dates only to an operator whose role is re-validated on that request.
 - **The article MARCXML is a record another catalogue can load.** Classification goes to the field its scheme belongs to (DDC 082, UDC 080, LCC 050, anything else 084 with `$2`); language uses MARC codes and the country of the host goes to 044 `$c`; 008 carries the date entered and an honest `nuuu` when the date is unknown; fields are ordered by tag and a field whose required subfield is empty is left out; names are in citation form with the matching first indicator; 856 carries the resource only when it is published and public, and the record page as a related resource. The shelf mark in 852 `$c` is exported only to staff. The SRU server's own public link uses the same 856 indicator.
 - **OpenURL no longer picks an article at random when two share a DOI.** The schema does not make a DOI unique, and a lookup that took the first row sent the reader to an arbitrary record. A DOI now resolves locally only when exactly one published article carries it, the rule the title lookup already followed; anything else falls back to the external resolver.
@@ -603,7 +603,7 @@ This fix runs from the update after 0.7.92: an installation older than 0.7.92 st
 ### Added
 - Optional Desiderata plugin: library requests without physical copies, a homepage section that is reorderable, hideable and editable per locale from the CMS, public donations searchable by title, author, publisher or ISBN, a wanted badge in catalogue search, dashboard management, direct receipt, receipt history and operator notifications in each recipient's own language. A wanted title is findable by name and reachable by link, and stays out of catalogue browsing, feeds, the sitemap, the mobile API and the interop protocols. With the plugin off, every one of those surfaces behaves as it did before the feature existed.
 - Test coverage for the feature: 475 PHP checks across thirteen suites and 13 browser scenarios, including two that deactivate the plugin through the real admin endpoints, three for reCAPTCHA — which had no automated coverage at all — twenty release regression cases for proposal/receipt concurrency and for Book Club member lending of wanted books, and six new suites covering the defects listed under Fixed: the return-address allow-list, a club book surviving the flag, the search facets counting the same books the results show, every spelling of the CSV affirmative, the OAI-PMH tombstone distinction, the upgrade that carries it to installations that already have the plugin, the thank-you banner surviving a submission sent from a page that has no session, and the donor whose browser was never given one.
-- **The catalogue search reaches the articles in the Emeroteca** ([#412](https://github.com/fabiodalez-dev/Pinakes/issues/412)). A catalogue search that matched an article used to produce a line of prose and nothing to click. The hint now carries two sections — the articles themselves and the mastheads that hold them — each entry linking to its record, with a "see all N results" line when there are more than fit. Articles gained a cover image on the cataloguing form, and the public listings gained filters by author, publication and keyword, with the active filters shown as chips that can be removed one at a time.
+- **The catalogue search reaches the articles in the Emeroteca** ([#412](https://github.com/dineshkummarc/Pinakes/issues/412)). A catalogue search that matched an article used to produce a line of prose and nothing to click. The hint now carries two sections — the articles themselves and the mastheads that hold them — each entry linking to its record, with a "see all N results" line when there are more than fit. Articles gained a cover image on the cataloguing form, and the public listings gained filters by author, publication and keyword, with the active filters shown as chips that can be removed one at a time.
 
 ### Fixed
 - **A donation can be sent from a browser the site never gave a session to.** `/` and a book page are served without a session on purpose — they are edge-cacheable, and a per-visitor CSRF token baked into a shared cache would be handed to everyone — so the form there carries an empty token and the browser mints one before posting. Two things followed from that. The token is now fetched when the form is wired rather than inside the submit itself, so a donor's first write no longer depends on a session created a few milliseconds earlier in the same gesture; a page that already has a session makes no extra request at all. And with scripting off, where nothing can mint anything, the send is answered with the donor's own form back — everything they typed still in it, now carrying a real token — and one more confirmation, instead of a bare "Sessione Scaduta" for something they did nothing wrong in. Nothing is accepted on that first send, and a wrong or missing token where a session already exists is refused exactly as before.
@@ -652,10 +652,10 @@ This fix runs from the update after 0.7.92: an installation older than 0.7.92 st
 ## [0.7.85]
 
 ### Added
-- **Edit one field across a selection of books** ([#380](https://github.com/fabiodalez-dev/Pinakes/issues/380)). Correcting the same field on a whole shelf — the illustrator nobody filled in, a publisher spelled differently, a genre that belongs to all of them — meant opening every book in turn. The books list gains a "Modifica campo" action next to the bulk actions already there: authors, illustrators, translators, curators, colourists, publisher and genre, each in one of two modes. *Add* joins the value to what is already credited and never duplicates it; for the genre, which holds one value, it fills only the books that have none, so a bulk fill can never overwrite a curated classification. *Replace* makes the value the only one and asks for a second confirmation naming the field and the number of books. The whole selection is applied in one transaction, the typed value is resolved once for the batch (a name typed for three hundred books creates one author, not three hundred), soft-deleted books are reported rather than edited, and an unknown genre is refused instead of invented. Every book that changes has its search index rebuilt and an entry in the activity log.
+- **Edit one field across a selection of books** ([#380](https://github.com/dineshkummarc/Pinakes/issues/380)). Correcting the same field on a whole shelf — the illustrator nobody filled in, a publisher spelled differently, a genre that belongs to all of them — meant opening every book in turn. The books list gains a "Modifica campo" action next to the bulk actions already there: authors, illustrators, translators, curators, colourists, publisher and genre, each in one of two modes. *Add* joins the value to what is already credited and never duplicates it; for the genre, which holds one value, it fills only the books that have none, so a bulk fill can never overwrite a curated classification. *Replace* makes the value the only one and asks for a second confirmation naming the field and the number of books. The whole selection is applied in one transaction, the typed value is resolved once for the batch (a name typed for three hundred books creates one author, not three hundred), soft-deleted books are reported rather than edited, and an unknown genre is refused instead of invented. Every book that changes has its search index rebuilt and an entry in the activity log.
 
 ### Changed
-- **The series list draws the hierarchy instead of describing it** ([#428](https://github.com/fabiodalez-dev/Pinakes/issues/428)). The rows were already ordered as a tree — universe first, then its series by cycle order — but every row looked the same, so the only way to see that a cycle belonged to an universe was to read the parent column and rebuild the hierarchy in your head. The block is now drawn: its header carries the universe icon, a tinted row and the number of series it collects; the children are indented and joined by a line that runs while the block continues and closes at a corner on the last one; a darker rule marks where the block ends, which matters most when what follows is an ordinary series with no hierarchy at all.
+- **The series list draws the hierarchy instead of describing it** ([#428](https://github.com/dineshkummarc/Pinakes/issues/428)). The rows were already ordered as a tree — universe first, then its series by cycle order — but every row looked the same, so the only way to see that a cycle belonged to an universe was to read the parent column and rebuild the hierarchy in your head. The block is now drawn: its header carries the universe icon, a tinted row and the number of series it collects; the children are indented and joined by a line that runs while the block continues and closes at a corner on the last one; a darker rule marks where the block ends, which matters most when what follows is an ordinary series with no hierarchy at all.
 
 ### Fixed
 - **Saving the homepage no longer switches sections back on.** Reported from a live library: the features section was switched off, and it came back on the next save. A section's visibility is on that page twice — the toggle in the ordering list, which writes immediately, and the "Visibile" checkbox inside the section's own card, which is written on submit — and the two did not talk to each other, so switching a section off at the top of the page and then pressing Save re-sent the value the page had been loaded with. The two controls now follow each other, in both directions, and back again when a toggle request is refused.
@@ -679,10 +679,10 @@ This fix runs from the update after 0.7.92: an installation older than 0.7.92 st
 
 ### Fixed
 - **Backups keep the ones you asked for, and rotate the ones you did not.** The rotation added in 0.7.83 kept the ten most recent automatic backups; it now records where each archive came from — automatic, manual, pre-restore safety copy or uploaded — shows it in the list, and only ever rotates the automatic ones, so a backup taken by hand before a risky change is never reclaimed to make room. Legacy `update_*` directories rotate too, but only when a directory really is one: one holding anything besides its `database.sql` is left alone instead of being deleted with its extra files. A failed deletion is reported rather than passed over in silence.
-- **A copy out of circulation no longer erases the book's holdings.** With its only copy under maintenance, a book published "Available Copies 0 / 0" ([#426](https://github.com/fabiodalez-dev/Pinakes/issues/426)), which reads as "this library does not have it". `libri.copie_totali` counts copies *in circulation* — it is the lending capacity, shared with the loan logic, the integrity checks and the edit form — so the catalogue now publishes what the library owns instead, and says why some copies are not available: "0 / 1 — Copies out of circulation: Under maintenance: 1". The same numbers reach the page, the live availability payload and `/api/books/{id}/availability`, where `copies_total` keeps its meaning and `copies_owned` is added next to it. When every owned copy is out of circulation the request button no longer offers a reservation the queue would refuse.
+- **A copy out of circulation no longer erases the book's holdings.** With its only copy under maintenance, a book published "Available Copies 0 / 0" ([#426](https://github.com/dineshkummarc/Pinakes/issues/426)), which reads as "this library does not have it". `libri.copie_totali` counts copies *in circulation* — it is the lending capacity, shared with the loan logic, the integrity checks and the edit form — so the catalogue now publishes what the library owns instead, and says why some copies are not available: "0 / 1 — Copies out of circulation: Under maintenance: 1". The same numbers reach the page, the live availability payload and `/api/books/{id}/availability`, where `copies_total` keeps its meaning and `copies_owned` is added next to it. When every owned copy is out of circulation the request button no longer offers a reservation the queue would refuse.
 
 ### Changed
-- **The book form says where an article belongs.** `tipo_media` offers Book, Record, Audiobook, DVD and Other, so a cataloguer holding a single journal article looks there, finds nothing that fits and stops — which is how [#412](https://github.com/fabiodalez-dev/Pinakes/issues/412) started. The media-type field now carries one line pointing at the Emeroteca: it links to the article form when the plugin is active, to the plugins page when the plugin is installed but switched off, and renders nothing at all when the plugin is not installed, so it can never offer a dead end.
+- **The book form says where an article belongs.** `tipo_media` offers Book, Record, Audiobook, DVD and Other, so a cataloguer holding a single journal article looks there, finds nothing that fits and stops — which is how [#412](https://github.com/dineshkummarc/Pinakes/issues/412) started. The media-type field now carries one line pointing at the Emeroteca: it links to the article form when the plugin is active, to the plugins page when the plugin is installed but switched off, and renders nothing at all when the plugin is not installed, so it can never offer a dead end.
 - **API Book Scraper sends its key only over HTTPS.** Every request carries the API key in `X-API-Key`, and the plugin accepted an `http://` endpoint and followed redirects down to cleartext. The endpoint must now be a complete `https://` address, and redirects can no longer downgrade the scheme — as the plugin's README has always stated. An installation that still holds an `http://` endpoint stops sending lookups to it, logs the reason, and asks for an `https://` address the next time the plugin is enabled; turning the plugin off keeps working.
 
 ### Migration
@@ -700,7 +700,7 @@ Same content as 0.7.82, whose tag could not be reused after the release was pull
 
 ## [0.7.82]
 
-The Emeroteca becomes a working serials desk, and the core gains the extension points it was missing ([PR #419](https://github.com/fabiodalez-dev/Pinakes/pull/419)). The bundled plugin goes to **1.4.0**; its schema migrates itself on upgrade. No core migration.
+The Emeroteca becomes a working serials desk, and the core gains the extension points it was missing ([PR #419](https://github.com/dineshkummarc/Pinakes/pull/419)). The bundled plugin goes to **1.4.0**; its schema migrates itself on upgrade. No core migration.
 
 ### Added
 - **Barcodes at the desk.** A masthead now carries the EAN-13 base derived from its ISSN (the 977 prefix) and an issue carries its own barcode with the add-on that identifies it, both indexed. The Kardex has a scanner — the same self-hosted one the copy tracking uses — that resolves a scan to the issue and offers to receive it. The ISSN itself is validated by checksum, not merely by shape: a mistyped one used to be accepted and would have produced a barcode pointing at another journal. e-ISSN and ISSN-L are recorded too.
@@ -718,7 +718,7 @@ The Emeroteca becomes a working serials desk, and the core gains the extension p
 
 ## [0.7.81]
 
-Circulation coherence: a full five-domain review of the reservation/loan system — states & transitions, queues & capacity, emails, audit trail, NCIP/mobile parity — with every finding fixed and covered by tests ([PR #416](https://github.com/fabiodalez-dev/Pinakes/pull/416)). No schema changes: no migration to run.
+Circulation coherence: a full five-domain review of the reservation/loan system — states & transitions, queues & capacity, emails, audit trail, NCIP/mobile parity — with every finding fixed and covered by tests ([PR #416](https://github.com/dineshkummarc/Pinakes/pull/416)). No schema changes: no migration to run.
 
 ### Added
 - **Pickup confirmation email** (`loan_picked_up`, seeded in all five locales): the physical pickup was the last silent lifecycle transition. The email reports the ACTUAL day the copy left the desk — captured before commit and preserved in the outbox for delayed retries — not the scheduled loan start.
@@ -738,7 +738,7 @@ Circulation coherence: a full five-domain review of the reservation/loan system 
 
 ## [0.7.80]
 
-Circulation hardening: database-level integrity for the loan/reservation lifecycle, durable circulation emails, and richer lost/damaged handling ([PR #415](https://github.com/fabiodalez-dev/Pinakes/pull/415)).
+Circulation hardening: database-level integrity for the loan/reservation lifecycle, durable circulation emails, and richer lost/damaged handling ([PR #415](https://github.com/dineshkummarc/Pinakes/pull/415)).
 
 ### Added
 
@@ -761,7 +761,7 @@ Circulation hardening: database-level integrity for the loan/reservation lifecyc
 
 ## [0.7.79]
 
-The Emeroteca reaches the Android app (re-cut of the unpublished 0.7.78: its tag-triggered build died on the npm registry's retired audit endpoint before any asset was produced, and tags are immutable — same recovery as 0.7.74/0.7.75) ([PR #411](https://github.com/fabiodalez-dev/Pinakes/pull/411)).
+The Emeroteca reaches the Android app (re-cut of the unpublished 0.7.78: its tag-triggered build died on the npm registry's retired audit endpoint before any asset was produced, and tags are immutable — same recovery as 0.7.74/0.7.75) ([PR #411](https://github.com/dineshkummarc/Pinakes/pull/411)).
 
 ### Added
 
@@ -769,7 +769,7 @@ The Emeroteca reaches the Android app (re-cut of the unpublished 0.7.78: its tag
 
 ## [0.7.77]
 
-A feature release: a new bundled plugin for periodicals, a CSP opening for remote media backed by new guards, and a broad UI/hardening pass ([PR #410](https://github.com/fabiodalez-dev/Pinakes/pull/410)).
+A feature release: a new bundled plugin for periodicals, a CSP opening for remote media backed by new guards, and a broad UI/hardening pass ([PR #410](https://github.com/dineshkummarc/Pinakes/pull/410)).
 
 ### Added
 
@@ -1373,12 +1373,12 @@ A mobile alignment fix for the book page.
 A public-catalogue and interface-polish release.
 
 ### Improvements
-- **Catalogue search no longer flickers stale results** ([#317](https://github.com/fabiodalez-dev/Pinakes/pull/317)) — changing a filter or typing quickly cancels the previous in-flight request, so an earlier, slower response can't overwrite the newest results. Clicking a page number also scrolls back to the top of the book list, on mobile and desktop.
+- **Catalogue search no longer flickers stale results** ([#317](https://github.com/dineshkummarc/Pinakes/pull/317)) — changing a filter or typing quickly cancels the previous in-flight request, so an earlier, slower response can't overwrite the newest results. Clicking a page number also scrolls back to the top of the book list, on mobile and desktop.
 
 ### Fixes
-- **Chip and button contents are vertically centred** ([#316](https://github.com/fabiodalez-dev/Pinakes/issues/316)) — icon-and-label pills across the admin and public interface, and the keyword chips on a book page, no longer leave extra space below their contents.
+- **Chip and button contents are vertically centred** ([#316](https://github.com/dineshkummarc/Pinakes/issues/316)) — icon-and-label pills across the admin and public interface, and the keyword chips on a book page, no longer leave extra space below their contents.
 - **The book info-card header lines up with its rows on mobile** — the "Informazioni Libro" label is inset with padding instead of a margin, so it stays aligned with the metadata rows regardless of stylesheet order.
-- **The "Curatore" book role reads "Editor" in English** (completes [#315](https://github.com/fabiodalez-dev/Pinakes/pull/315)) — the volume-editor relator is now labelled Editor, distinct from Publisher; the unrelated staff-role example stays "curator".
+- **The "Curatore" book role reads "Editor" in English** (completes [#315](https://github.com/dineshkummarc/Pinakes/pull/315)) — the volume-editor relator is now labelled Editor, distinct from Publisher; the unrelated staff-role example stays "curator".
 
 ### Database Changes
 - None — views, translations and compiled assets only.
@@ -1397,7 +1397,7 @@ A circulation-correctness and update-operability release.
 - **Availability and notifications share the canonical circulation services** — reserved / on-loan / available state and the "has a free copy" checks are computed the same way everywhere (`CapacityService`), keeping the public catalogue, notifications and the NCIP server consistent.
 
 ### Fixes
-- **Book descriptions no longer gain blank lines between paragraphs** ([#313](https://github.com/fabiodalez-dev/Pinakes/issues/313)) — editor HTML is rendered as authored instead of having a stray `<br>` inserted between every `<p>`; plain-text descriptions still keep their line breaks.
+- **Book descriptions no longer gain blank lines between paragraphs** ([#313](https://github.com/dineshkummarc/Pinakes/issues/313)) — editor HTML is rendered as authored instead of having a stray `<br>` inserted between every `<p>`; plain-text descriptions still keep their line breaks.
 - **An interrupted in-app update can no longer lock the site out of recovery** — the maintenance page keeps the login and update routes reachable so an administrator can always sign in and finish or abort the update; a concurrent update rejected at the lock never tears down the active one; and the maintenance flag is always lifted when the request ends. The 503 maintenance page was restyled to the Pinakora identity and now shows the operator's configured name and logo.
 
 ### Database Changes
@@ -1413,7 +1413,7 @@ A circulation-correctness and update-operability release.
 A mobile-layout maintenance release for the redesigned public catalogue.
 
 ### Fixes
-- **Catalogue pagination is horizontal, centred and wrapping on phones** instead of becoming a vertical stack after the Bootstrap removal ([#310](https://github.com/fabiodalez-dev/Pinakes/pull/310)).
+- **Catalogue pagination is horizontal, centred and wrapping on phones** instead of becoming a vertical stack after the Bootstrap removal ([#310](https://github.com/dineshkummarc/Pinakes/pull/310)).
 - **Book-detail actions and information sections fit narrow screens** — source links stack at full width, content padding is corrected, and headers align with metadata rows.
 - **Related books show one complete cover plus a preview of the next**, restoring the intended mobile scroll affordance.
 - **Mobile browser chrome follows the active theme**, and breadcrumb separators now work consistently throughout the public frontend.
@@ -1431,7 +1431,7 @@ A mobile-layout maintenance release for the redesigned public catalogue.
 A search-relevance release shared by the web catalogue and companion app.
 
 ### Improvements
-- **Weighted catalogue ranking** ([#309](https://github.com/fabiodalez-dev/Pinakes/pull/309)) — exact identifiers and title matches rank above author, subtitle, publisher, keywords and description matches across header autocomplete, AJAX search and the Mobile API.
+- **Weighted catalogue ranking** ([#309](https://github.com/dineshkummarc/Pinakes/pull/309)) — exact identifiers and title matches rank above author, subtitle, publisher, keywords and description matches across header autocomplete, AJAX search and the Mobile API.
 - **Stable pagination and wildcard handling** — public search caps oversized queries/results, meaningless wildcard-only searches fall back to title order, and mobile browsing retains full cursor pagination.
 - **Consistent mobile results** — the Mobile API uses the same normalized, entity-decoded relevance model as the web catalogue.
 
@@ -1451,7 +1451,7 @@ A broad interface redesign plus circulation and cataloguing corrections.
 - **Editorial-minimal frontend and account redesign** — public, authentication, patron and admin surfaces share a cleaner typography, spacing and action system, with self-hosted fonts and rebuilt assets.
 - **Configurable frontend layout variants** — theme settings can select the shipped public-layout treatment without custom CSS; the obsolete Bootstrap CSS dependency and override layer were removed.
 - **Plugin actions match native book actions** — Digital Library, GoodLib and other hook-injected buttons/links follow the same layout and responsive rules as core actions.
-- **Grouped authoring fields** ([#308](https://github.com/fabiodalez-dev/Pinakes/pull/308)) — contributor inputs on the book form are organized consistently; CSV import also accepts the added column alias from [#305](https://github.com/fabiodalez-dev/Pinakes/pull/305).
+- **Grouped authoring fields** ([#308](https://github.com/dineshkummarc/Pinakes/pull/308)) — contributor inputs on the book form are organized consistently; CSV import also accepts the added column alias from [#305](https://github.com/dineshkummarc/Pinakes/pull/305).
 
 ### Fixes
 - **Overdue loans still prove reading eligibility** — `in_ritardo` is included wherever reviews and “has this book” checks evaluate current/previous borrowing, including Mobile API and NCIP mirrors.
@@ -1471,11 +1471,11 @@ A broad interface redesign plus circulation and cataloguing corrections.
 A circulation-policy and catalogue-count correctness release.
 
 ### Features
-- **Optional automatic loan approval** ([#301](https://github.com/fabiodalez-dev/Pinakes/issues/301)) — administrators can opt in under loan settings. Eligible immediate patron requests are promoted through the same lock-safe approval pipeline used by staff, receive a physical copy and enter `da_ritirare`; failures remain pending for manual review.
+- **Optional automatic loan approval** ([#301](https://github.com/dineshkummarc/Pinakes/issues/301)) — administrators can opt in under loan settings. Eligible immediate patron requests are promoted through the same lock-safe approval pipeline used by staff, receive a physical copy and enter `da_ritirare`; failures remain pending for manual review.
 - **Mobile API advertises and reports approval behavior** — health/OpenAPI responses expose whether approval is required, and request results return the actual pending or ready-for-pickup state.
 
 ### Fixes
-- **Author, publisher and genre counts exclude soft-deleted books** ([#306](https://github.com/fabiodalez-dev/Pinakes/issues/306)), including list filters and bulk exports.
+- **Author, publisher and genre counts exclude soft-deleted books** ([#306](https://github.com/dineshkummarc/Pinakes/issues/306)), including list filters and bulk exports.
 
 ### Database Changes
 - `migrate_0.7.46.sql` — adds the idempotent `loans.auto_approve_requests` setting, defaulting to off and preserving an existing operator choice.
@@ -1491,11 +1491,11 @@ A circulation-policy and catalogue-count correctness release.
 A catalogue-consistency and scraper-maintenance release.
 
 ### Improvements
-- **Catalogue availability facets now reflect real circulation state** — reserved, on-loan, available and non-circulating records are shown and counted separately; records without physical copies remain visible under the complete catalogue without being mislabelled as loans ([#303](https://github.com/fabiodalez-dev/Pinakes/issues/303)).
-- **Catalogue card rows stay aligned** — a card with a subtitle no longer pushes its author, publisher and "Details" out of line with neighbouring cards; the subtitle space is reserved per row only where a row actually needs it, and the layout re-aligns after AJAX filtering, on resize, and once web fonts settle ([#298](https://github.com/fabiodalez-dev/Pinakes/issues/298)).
+- **Catalogue availability facets now reflect real circulation state** — reserved, on-loan, available and non-circulating records are shown and counted separately; records without physical copies remain visible under the complete catalogue without being mislabelled as loans ([#303](https://github.com/dineshkummarc/Pinakes/issues/303)).
+- **Catalogue card rows stay aligned** — a card with a subtitle no longer pushes its author, publisher and "Details" out of line with neighbouring cards; the subtitle space is reserved per row only where a row actually needs it, and the layout re-aligns after AJAX filtering, on resize, and once web fonts settle ([#298](https://github.com/dineshkummarc/Pinakes/issues/298)).
 - **Language completion statistics are derived from the Italian source catalogue** — every locale (list and edit views alike) now uses the same live denominator, so translation percentages cannot drift from the shipped keys.
 - **Open Library plugin 1.0.4** — replaces the retired third-party Goodreads-cover service with a direct, timeout-bounded lookup of the public Goodreads ISBN page. Because Goodreads sits behind Cloudflare (which serves an anti-bot page to PHP's HTTP client but not to the system `curl`), the cover lookup shells out to the `curl` binary when the host allows process execution, and degrades gracefully to no cover where it doesn't. Only HTTPS cover URLs from exact Goodreads/Amazon CDN domains or their subdomains are accepted; its manifest requires Pinakora 0.7.16+ and PHP 8.2+.
-- **Email templates: `{{pickup_deadline}}` now resolves**, and every placeholder token carries a localised description tooltip in the template editor ([#304](https://github.com/fabiodalez-dev/Pinakes/issues/304)).
+- **Email templates: `{{pickup_deadline}}` now resolves**, and every placeholder token carries a localised description tooltip in the template editor ([#304](https://github.com/dineshkummarc/Pinakes/issues/304)).
 
 ### Database Changes
 - None — catalogue availability is derived from existing circulation state and language statistics are computed from the shipped locale files.
@@ -1511,7 +1511,7 @@ A catalogue-consistency and scraper-maintenance release.
 A bug-fix release for email-template links.
 
 ### Fixes
-- **Email template links no longer double-prefixed with `/admin`** ([#299](https://github.com/fabiodalez-dev/Pinakes/issues/299)) — the WYSIWYG editor's `convert_urls` resolved every link against the admin page, so a placeholder like `{{login_url}}` was saved as `https://host/admin/{{login_url}}` and the sent email link came out double-prefixed. `convert_urls` is now off on every editor, so URLs and placeholders are stored exactly as written. Templates already saved corrupted are repaired automatically the next time the settings page is opened (and emails render correctly even before that).
+- **Email template links no longer double-prefixed with `/admin`** ([#299](https://github.com/dineshkummarc/Pinakes/issues/299)) — the WYSIWYG editor's `convert_urls` resolved every link against the admin page, so a placeholder like `{{login_url}}` was saved as `https://host/admin/{{login_url}}` and the sent email link came out double-prefixed. `convert_urls` is now off on every editor, so URLs and placeholders are stored exactly as written. Templates already saved corrupted are repaired automatically the next time the settings page is opened (and emails render correctly even before that).
 
 ### Database Changes
 - None — the repair of already-corrupted templates runs in PHP on settings open (portable across MySQL 5.7+/MariaDB); no schema or migration.
@@ -1526,8 +1526,8 @@ A bug-fix release for email-template links.
 A bug-fix release that completes the #292 hero-upload fix and applies the admin custom CSS on admin pages.
 
 ### Fixes
-- **Hero background upload now saves and displays** ([#292](https://github.com/fabiodalez-dev/Pinakes/issues/292)) — completing the CSP fix from 0.7.42. Two further bugs were behind "the image doesn't show after upload": the file was written under `/uploads/assets` but stored with an `/assets` path that 404s, so a successfully-uploaded image never rendered; and a photo larger than the server's `upload_max_filesize` was dropped silently as a fake "saved". The stored path now matches the served path, oversized uploads show a clear error naming the `php.ini` keys to raise, and every image uploader (hero, event, book cover, author photo, site logo) now shows a preview of the picked file before saving.
-- **Admin custom CSS now applies on admin pages** ([#291](https://github.com/fabiodalez-dev/Pinakes/issues/291)) — the configured custom header CSS was emitted only on the public frontend, so a rule meant to (for example) hide unused fields on the book form had no effect. It now applies to the admin interface too.
+- **Hero background upload now saves and displays** ([#292](https://github.com/dineshkummarc/Pinakes/issues/292)) — completing the CSP fix from 0.7.42. Two further bugs were behind "the image doesn't show after upload": the file was written under `/uploads/assets` but stored with an `/assets` path that 404s, so a successfully-uploaded image never rendered; and a photo larger than the server's `upload_max_filesize` was dropped silently as a fake "saved". The stored path now matches the served path, oversized uploads show a clear error naming the `php.ini` keys to raise, and every image uploader (hero, event, book cover, author photo, site logo) now shows a preview of the picked file before saving.
+- **Admin custom CSS now applies on admin pages** ([#291](https://github.com/dineshkummarc/Pinakes/issues/291)) — the configured custom header CSS was emitted only on the public frontend, so a rule meant to (for example) hide unused fields on the book form had no effect. It now applies to the admin interface too.
 
 ### Database Changes
 - None — this release changes views, a controller and client-side assets only; no schema or translation-count changes.
@@ -1553,8 +1553,8 @@ and fixes three OPAC/CMS regressions.
 - **Hardening** — fixed an open redirect after login and on the language switch (`/\` backslash bypass), a path-traversal on language-file upload, SSRF in the image proxy (redirect + DNS-rebinding) and the installer DB test, plaintext SMTP password storage in the installer, CSV/formula injection in two exports, reset-link Host-header poisoning, a login timing side channel, and rate-limit bypass via forged forwarding headers.
 
 ### Fixes
-- **Book subtitle now shows on the public book page** ([#293](https://github.com/fabiodalez-dev/Pinakes/issues/293)) — the `sottotitolo` was never rendered in the OPAC; it now appears under the title.
-- **Hero background image upload under a strict CSP** ([#292](https://github.com/fabiodalez-dev/Pinakes/issues/292)) — the uploader fetched a `blob:` URL that a strict `connect-src` policy blocks, so the image never reached the form. It now uses the file object directly and works regardless of the site's CSP.
+- **Book subtitle now shows on the public book page** ([#293](https://github.com/dineshkummarc/Pinakes/issues/293)) — the `sottotitolo` was never rendered in the OPAC; it now appears under the title.
+- **Hero background image upload under a strict CSP** ([#292](https://github.com/dineshkummarc/Pinakes/issues/292)) — the uploader fetched a `blob:` URL that a strict `connect-src` policy blocks, so the image never reached the form. It now uses the file object directly and works regardless of the site's CSP.
 - **Related-books count on high-resolution screens** — the related strip packed 6+ cards on high-res laptops; it now caps at 4 and adapts down to 3/2/1 as the viewport narrows, with the mobile swipe carousel unchanged.
 
 ### Database Changes
@@ -1572,19 +1572,19 @@ language, bulk loan extension, mobile catalogue improvements, a responsive
 book-detail fix, and a batch of reviewed bug fixes.
 
 ### Features
-- **Danish language (da_DK)** ([#279](https://github.com/fabiodalez-dev/Pinakes/issues/279)) — Danish is now a fully selectable interface language, contributed by [@HansUwe52](https://github.com/HansUwe52). Ships the complete UI catalogue (`locale/da_DK.json`, full key parity with the Italian source), route slugs (`locale/routes_da_DK.json`), and the fresh-install seed in Danish (`installer/database/data_da_DK.sql`: 181 genres, 22 email templates, CMS pages, settings). `da_DK` is wired into the installer language step, the email/route fallback chains, and the bundled-locale updater path. Emails fall back to English when a Danish template is missing.
-- **Bulk loan extension** ([#281](https://github.com/fabiodalez-dev/Pinakes/issues/281)) — the admin loans list gains a select-all-extendable checkbox column and a bulk "extend by N days" action. Each extension runs from `max(today, current due date)`, is capacity-checked against other loans and reservations, and the whole batch rolls back atomically if any single loan would conflict. Capped at 500 loans per batch to bound the transaction.
-- **Mobile catalogue language filter** ([#282](https://github.com/fabiodalez-dev/Pinakes/issues/282)) — the mobile API exposes `GET /catalog/languages` (real catalogue language values + counts) and accepts a free-text `language` filter on `/catalog/search`, matched case- and whitespace-insensitively. The mobile author sort now matches the web catalogue (principal-author surname, authorless titles last in both directions).
+- **Danish language (da_DK)** ([#279](https://github.com/dineshkummarc/Pinakes/issues/279)) — Danish is now a fully selectable interface language, contributed by [@HansUwe52](https://github.com/HansUwe52). Ships the complete UI catalogue (`locale/da_DK.json`, full key parity with the Italian source), route slugs (`locale/routes_da_DK.json`), and the fresh-install seed in Danish (`installer/database/data_da_DK.sql`: 181 genres, 22 email templates, CMS pages, settings). `da_DK` is wired into the installer language step, the email/route fallback chains, and the bundled-locale updater path. Emails fall back to English when a Danish template is missing.
+- **Bulk loan extension** ([#281](https://github.com/dineshkummarc/Pinakes/issues/281)) — the admin loans list gains a select-all-extendable checkbox column and a bulk "extend by N days" action. Each extension runs from `max(today, current due date)`, is capacity-checked against other loans and reservations, and the whole batch rolls back atomically if any single loan would conflict. Capped at 500 loans per batch to bound the transaction.
+- **Mobile catalogue language filter** ([#282](https://github.com/dineshkummarc/Pinakes/issues/282)) — the mobile API exposes `GET /catalog/languages` (real catalogue language values + counts) and accepts a free-text `language` filter on `/catalog/search`, matched case- and whitespace-insensitively. The mobile author sort now matches the web catalogue (principal-author surname, authorless titles last in both directions).
 
 ### Fixes
-- **Danish installer seed selection** ([#279](https://github.com/fabiodalez-dev/Pinakes/issues/279)) — the installer's locale maps only knew `it/en/de/fr`, so a Danish install silently seeded the Italian catalogue (genres + emails). All four maps in `Installer.php`, plus `PrivateModeMiddleware` and the `Updater` bundled-locale list, now include `da_DK`. Restored dropped content in the Danish `loan_pickup_ready` email and added the missing `fr_FR` entry to the `I18n` fallback map.
-- **Book Club external books** ([#138](https://github.com/fabiodalez-dev/Pinakes/issues/138)) — "Add to catalogue" no longer fails when a club's external book shares an ISBN already in the catalogue; acquisition reconciles against the existing record instead of hitting the unique constraint.
-- **Home "Available" count and responsive related books** ([#288](https://github.com/fabiodalez-dev/Pinakes/pull/288)) — the available-copies count on the home page is now gated behind `?with_stats=1` so the live catalogue search no longer pays a discarded aggregate on every keystroke; on narrow phones the related-books strip becomes a horizontal scroll-snap carousel (previously only one card was visible), with a `<noscript>` fallback that shows all cards stacked.
-- **Loan-list column sorting** ([#281](https://github.com/fabiodalez-dev/Pinakes/issues/281)) — clicking a column header on the loans table sorted the wrong column after the bulk-select checkbox was added; the server column map is realigned. Editing an unrelated loan field no longer re-arms already-sent due-date reminder emails.
-- **PHP 8.5 compatibility** ([#289](https://github.com/fabiodalez-dev/Pinakes/pull/289)) — removed a `ReflectionProperty::setAccessible()` call that is a no-op since PHP 8.1 and emits a deprecation notice on PHP 8.5.
+- **Danish installer seed selection** ([#279](https://github.com/dineshkummarc/Pinakes/issues/279)) — the installer's locale maps only knew `it/en/de/fr`, so a Danish install silently seeded the Italian catalogue (genres + emails). All four maps in `Installer.php`, plus `PrivateModeMiddleware` and the `Updater` bundled-locale list, now include `da_DK`. Restored dropped content in the Danish `loan_pickup_ready` email and added the missing `fr_FR` entry to the `I18n` fallback map.
+- **Book Club external books** ([#138](https://github.com/dineshkummarc/Pinakes/issues/138)) — "Add to catalogue" no longer fails when a club's external book shares an ISBN already in the catalogue; acquisition reconciles against the existing record instead of hitting the unique constraint.
+- **Home "Available" count and responsive related books** ([#288](https://github.com/dineshkummarc/Pinakes/pull/288)) — the available-copies count on the home page is now gated behind `?with_stats=1` so the live catalogue search no longer pays a discarded aggregate on every keystroke; on narrow phones the related-books strip becomes a horizontal scroll-snap carousel (previously only one card was visible), with a `<noscript>` fallback that shows all cards stacked.
+- **Loan-list column sorting** ([#281](https://github.com/dineshkummarc/Pinakes/issues/281)) — clicking a column header on the loans table sorted the wrong column after the bulk-select checkbox was added; the server column map is realigned. Editing an unrelated loan field no longer re-arms already-sent due-date reminder emails.
+- **PHP 8.5 compatibility** ([#289](https://github.com/dineshkummarc/Pinakes/pull/289)) — removed a `ReflectionProperty::setAccessible()` call that is a no-op since PHP 8.1 and emits a deprecation notice on PHP 8.5.
 
 ### Internal
-- **Genre resolution keys renamed** ([#286](https://github.com/fabiodalez-dev/Pinakes/issues/286), [#290](https://github.com/fabiodalez-dev/Pinakes/pull/290)) — the computed per-request genre keys were renamed to a clearer `resolved_*` convention (behaviour-preserving; no schema or API change).
+- **Genre resolution keys renamed** ([#286](https://github.com/dineshkummarc/Pinakes/issues/286), [#290](https://github.com/dineshkummarc/Pinakes/pull/290)) — the computed per-request genre keys were renamed to a clearer `resolved_*` convention (behaviour-preserving; no schema or API change).
 
 ### Database Changes
 - `migrate_0.7.41.sql` — registers the `da_DK` row in the `languages` table on existing installs (idempotent upsert), so Danish appears in the language UI after upgrading.
@@ -1597,10 +1597,10 @@ book-detail fix, and a batch of reviewed bug fixes.
 ## What's New in v0.7.40
 
 ### Features
-- **Mobile API — registration-fields discovery** ([#255](https://github.com/fabiodalez-dev/Pinakes/issues/255)) — a public `GET /api/v1/auth/registration-fields` endpoint that advertises the signup form contract: `registration_enabled`, the always-required core fields (nome/email/password), the config-driven built-in toggles (cognome/telefono/indirizzo), and the admin-defined custom fields. Lets the companion app render the registration form dynamically per instance. Mobile API plugin `1.3.0 → 1.4.0`.
+- **Mobile API — registration-fields discovery** ([#255](https://github.com/dineshkummarc/Pinakes/issues/255)) — a public `GET /api/v1/auth/registration-fields` endpoint that advertises the signup form contract: `registration_enabled`, the always-required core fields (nome/email/password), the config-driven built-in toggles (cognome/telefono/indirizzo), and the admin-defined custom fields. Lets the companion app render the registration form dynamically per instance. Mobile API plugin `1.3.0 → 1.4.0`.
 
 ### Fixes
-- **Related-books section responsive layout** ([#278](https://github.com/fabiodalez-dev/Pinakes/pull/278)) — the "Potrebbero interessarti" covers no longer balloon on large screens: the card is capped to a book-sane width, columns scale 1 → 2 → 3 with the viewport, and the row is grouped/centred on ultra-wide displays.
+- **Related-books section responsive layout** ([#278](https://github.com/dineshkummarc/Pinakes/pull/278)) — the "Potrebbero interessarti" covers no longer balloon on large screens: the card is capped to a book-sane width, columns scale 1 → 2 → 3 with the viewport, and the row is grouped/centred on ultra-wide displays.
 
 ### Tests
 - New reusable regression coverage: `mobile-api.spec.js` behavioural tests for the registration-fields endpoint (#277), `related-books-responsive-278.spec.js` (#278), and `accordion-book-sections-274.spec.js` for the collapsible REICAT/SBN + MAG book-form sections (#274).
@@ -1616,9 +1616,9 @@ None — no migration in this release.
 ## What's New in v0.7.39
 
 ### Features
-- **Collapsible cataloguing sections on the book form** ([#274](https://github.com/fabiodalez-dev/Pinakes/issues/274)) — the plugin-injected **REICAT/SBN** (z39-server) and **MAG digital-copies** (oai-pmh-server) panels are now accordions: collapsed by default on a new book, and they auto-open when the record already carries that data (or on import). The REICAT/SBN section can also be removed entirely by deactivating the z39-server plugin.
-- **Custom CSS now reaches the auth pages** ([#262](https://github.com/fabiodalez-dev/Pinakes/issues/262)) — `Settings → Advanced → Custom CSS` applies to login, register, forgot- and reset-password (e.g. to hide registration fields), emitted through the same render-time sanitizer the public frontend already uses.
-- **Role-specific contributor help text** ([#237](https://github.com/fabiodalez-dev/Pinakes/issues/237)) — the Illustrator / Translator / Curator / Colorist pickers each show their own hint instead of a generic "author" one, translated across all four locales.
+- **Collapsible cataloguing sections on the book form** ([#274](https://github.com/dineshkummarc/Pinakes/issues/274)) — the plugin-injected **REICAT/SBN** (z39-server) and **MAG digital-copies** (oai-pmh-server) panels are now accordions: collapsed by default on a new book, and they auto-open when the record already carries that data (or on import). The REICAT/SBN section can also be removed entirely by deactivating the z39-server plugin.
+- **Custom CSS now reaches the auth pages** ([#262](https://github.com/dineshkummarc/Pinakes/issues/262)) — `Settings → Advanced → Custom CSS` applies to login, register, forgot- and reset-password (e.g. to hide registration fields), emitted through the same render-time sanitizer the public frontend already uses.
+- **Role-specific contributor help text** ([#237](https://github.com/dineshkummarc/Pinakes/issues/237)) — the Illustrator / Translator / Curator / Colorist pickers each show their own hint instead of a generic "author" one, translated across all four locales.
 
 ### Security
 - **guzzlehttp/guzzle → 7.15.1** — fixes five advisories published against `<7.15.1` (incl. `CVE-2026-59883`): cookie disclosure/injection via IP-address domains, host-only cookie scope not preserved, URI fragments leaking in redirect `Referer` headers, unbounded response cookies (DoS), and `Proxy-Authorization` headers leaking to origin servers.
@@ -1634,11 +1634,11 @@ None — no migration in this release.
 ## What's New in v0.7.38
 
 ### Features
-- **Race-proof author / contributor / publisher autocomplete** on the book form ([#272](https://github.com/fabiodalez-dev/Pinakes/pull/272)) — server-side-search pickers no longer hide results for partial queries, and the search input stacks below the selected chips.
+- **Race-proof author / contributor / publisher autocomplete** on the book form ([#272](https://github.com/dineshkummarc/Pinakes/pull/272)) — server-side-search pickers no longer hide results for partial queries, and the search input stacks below the selected chips.
 
 ### Security & Fixes
-- Custom-CSS `</style>` breakout hardening and a cross-cutting XSS review ([#266](https://github.com/fabiodalez-dev/Pinakes/pull/266), [#267](https://github.com/fabiodalez-dev/Pinakes/pull/267)).
-- Book-club advisory lock and rating-migration cleanup ([#271](https://github.com/fabiodalez-dev/Pinakes/pull/271)); locale action strings ([#268](https://github.com/fabiodalez-dev/Pinakes/pull/268), [#270](https://github.com/fabiodalez-dev/Pinakes/pull/270)).
+- Custom-CSS `</style>` breakout hardening and a cross-cutting XSS review ([#266](https://github.com/dineshkummarc/Pinakes/pull/266), [#267](https://github.com/dineshkummarc/Pinakes/pull/267)).
+- Book-club advisory lock and rating-migration cleanup ([#271](https://github.com/dineshkummarc/Pinakes/pull/271)); locale action strings ([#268](https://github.com/dineshkummarc/Pinakes/pull/268), [#270](https://github.com/dineshkummarc/Pinakes/pull/270)).
 
 ---
 
@@ -1646,7 +1646,7 @@ None — no migration in this release.
 
 This release bundles three feature tracks — contributor roles (#237), loan due-date & email (#238), and configurable registration (#255) — plus security and packaging hardening.
 
-- **Illustrators, translators, curators and colorists are now real authors ([#237](https://github.com/fabiodalez-dev/Pinakes/issues/237)).**
+- **Illustrators, translators, curators and colorists are now real authors ([#237](https://github.com/dineshkummarc/Pinakes/issues/237)).**
   For comics and illustrated books, contributors other than the main author used
   to be plain free-text fields — no autocomplete, and they never showed up as
   authors. Now each role (illustrator, translator, curator, and the new
@@ -1657,7 +1657,7 @@ This release bundles three feature tracks — contributor roles (#237), loan due
 - **Find and show authors by pseudonym (#237).** The author picker now matches on
   the pen name as well as the real name (so typing "Leo" finds them), and books
   display the pseudonym as *"Pseudonym (Real name)"* instead of only the real name.
-- **Loan due-date visibility ([#238](https://github.com/fabiodalez-dev/Pinakes/discussions/238)).**
+- **Loan due-date visibility ([#238](https://github.com/dineshkummarc/Pinakes/discussions/238)).**
   The Loans list gains a **Due date** column and highlights due-today/overdue
   loans in red — the same rule the Physical Copies table already used — and the
   dashboard's Active Loans list matches it. "Today" is computed in the
@@ -1671,7 +1671,7 @@ This release bundles three feature tracks — contributor roles (#237), loan due
   handshake/auth/recipient — fixing a latent bug where the hand-rolled SMTP
   client reported success even when the message was rejected ("settings look fine
   but no mail arrives").
-- **Configurable registration fields ([#255](https://github.com/fabiodalez-dev/Pinakes/issues/255)).**
+- **Configurable registration fields ([#255](https://github.com/dineshkummarc/Pinakes/issues/255)).**
   Small communities can no longer be forced to collect personal data they don't
   need: surname, phone and address each get an admin toggle (Settings →
   Registration) deciding whether they are required at self-registration.
@@ -1708,7 +1708,7 @@ This release bundles three feature tracks — contributor roles (#237), loan due
 More user-reported fixes on labels and physical copies, plus a hardening pass
 over the loan/reservation lifecycle.
 
-### Physical-copy numbering ([#238](https://github.com/fabiodalez-dev/Pinakes/discussions/238))
+### Physical-copy numbering ([#238](https://github.com/dineshkummarc/Pinakes/discussions/238))
 
 - **Consistent, collision-free inventory codes.** Changing a book's copy count
   used to produce inconsistent suffixes (`LIB-3` + `LIB-3-C2`), trim the wrong
@@ -1718,7 +1718,7 @@ over the loan/reservation lifecycle.
   uniqueness check — so a duplicate can no longer occur. Existing codes are left
   untouched (printed labels stay valid).
 
-### Label content scaling ([#238](https://github.com/fabiodalez-dev/Pinakes/discussions/238))
+### Label content scaling ([#238](https://github.com/dineshkummarc/Pinakes/discussions/238))
 
 - **Content now scales to fill the label.** Text and barcode grow with the label
   size instead of staying a fixed size amid growing margins; each line auto-fits
@@ -1735,7 +1735,7 @@ over the loan/reservation lifecycle.
   "Returned" action shows only for `in_corso`/`in_ritardo` across every admin
   surface; and the maintenance recalc no longer double-runs.
 
-### Book Club follow-up ([#138](https://github.com/fabiodalez-dev/Pinakes/discussions/138))
+### Book Club follow-up ([#138](https://github.com/dineshkummarc/Pinakes/discussions/138))
 
 - The admin club page links straight to meeting management: a **Manage
   meetings** link and a per-meeting **Edit** link (for scheduled meetings) that
@@ -1744,10 +1744,10 @@ over the loan/reservation lifecycle.
 ## What's New in v0.7.33
 
 Built from real user feedback on labels, language management and the Book Club
-([#238](https://github.com/fabiodalez-dev/Pinakes/discussions/238),
-[#138](https://github.com/fabiodalez-dev/Pinakes/discussions/138)).
+([#238](https://github.com/dineshkummarc/Pinakes/discussions/238),
+[#138](https://github.com/dineshkummarc/Pinakes/discussions/138)).
 
-### Labels ([#238](https://github.com/fabiodalez-dev/Pinakes/discussions/238))
+### Labels ([#238](https://github.com/dineshkummarc/Pinakes/discussions/238))
 
 - **Print a single copy's label**: each row in a book's physical-copies table
   now has its own print action (`?copy_id=` on the existing label endpoint).
@@ -1757,7 +1757,7 @@ Built from real user feedback on labels, language management and the Book Club
 - The publisher is no longer clipped off landscape labels (the fixed 30-char
   pre-truncation is gone; truncation is width-based only).
 
-### Language management ([#238](https://github.com/fabiodalez-dev/Pinakes/discussions/238))
+### Language management ([#238](https://github.com/dineshkummarc/Pinakes/discussions/238))
 
 - **Custom locales survive updates**: a user-installed translation (e.g.
   `nb_NO`) is no longer deleted by the updater's cleanup pass.
@@ -1765,7 +1765,7 @@ Built from real user feedback on labels, language management and the Book Club
   anything untranslated — so after an update you can spot and fill exactly the
   new keys. Stats now count against the current key set.
 
-### Book Club follow-up ([#138](https://github.com/fabiodalez-dev/Pinakes/discussions/138))
+### Book Club follow-up ([#138](https://github.com/dineshkummarc/Pinakes/discussions/138))
 
 - Richer "Next meeting" card (book, end time, agenda, members-only join link),
   clearer external-proposal heading, a "Proposed by" dropdown for managers,
@@ -1795,7 +1795,7 @@ re-runs `ensureSchema()` when needed).
 A hotfix for two bugs reported right after 0.7.31, and the systemic cause behind
 the recurring "a plugin's new table is missing after an upgrade" failures.
 
-### Plugin schema self-heals on upgrade (book-club 500 — [#138](https://github.com/fabiodalez-dev/Pinakes/discussions/138))
+### Plugin schema self-heals on upgrade (book-club 500 — [#138](https://github.com/dineshkummarc/Pinakes/discussions/138))
 
 - Upgrading with a plugin **already active** could leave one of its new tables
   uncreated (`bookclub_external_books doesn't exist` → every Book Club page
@@ -1809,7 +1809,7 @@ the recurring "a plugin's new table is missing after an upgrade" failures.
   load. One plugin's activation failure also no longer blocks the others.
 - No manual step: just upgrade and open the affected page once.
 
-### Loan list no longer leaks its script (Create Loan — [#238](https://github.com/fabiodalez-dev/Pinakes/discussions/238))
+### Loan list no longer leaks its script (Create Loan — [#238](https://github.com/dineshkummarc/Pinakes/discussions/238))
 
 - After creating a loan, the loans list could show a block of raw JavaScript as
   page text (an inline `<script>` was closed early by a comment). Fixed.
@@ -1836,15 +1836,15 @@ loan and book-club workflows, plus a faster catalogue search.
   denormalized `libri.search_index` FULLTEXT column that folds title, subtitle,
   author names, publisher names, ISBN/EAN, keywords and the plain description —
   replacing a long `OR`-of-`LIKE` chain plus a per-row author subquery. Subtitles
-  now appear in the results ([#238](https://github.com/fabiodalez-dev/Pinakes/discussions/238)).
+  now appear in the results ([#238](https://github.com/dineshkummarc/Pinakes/discussions/238)).
 
 ### Per-copy tracking + camera scanner in the loan workflow
 
 - Books can carry **per-copy inventory labels**; loans and returns can be done
-  **by copy code**, with an in-browser **barcode scanner** ([#243](https://github.com/fabiodalez-dev/Pinakes/pull/243)).
+  **by copy code**, with an in-browser **barcode scanner** ([#243](https://github.com/dineshkummarc/Pinakes/pull/243)).
 - The camera scanner was blocked by a `Permissions-Policy: camera=()` response
   header; it is now allowed same-origin (`camera=(self)`) so `getUserMedia`
-  works ([#238](https://github.com/fabiodalez-dev/Pinakes/discussions/238)).
+  works ([#238](https://github.com/dineshkummarc/Pinakes/discussions/238)).
 - On the **create-loan** form, entering or scanning a copy inventory code now
   **identifies the book automatically** (and pins the exact copy), so the
   operator no longer has to also search the title and can't pick the wrong book.
@@ -1856,7 +1856,7 @@ loan and book-club workflows, plus a faster catalogue search.
 - Members can propose and vote on books that aren't in the library, and a
   librarian can **acquire an external book into the catalogue** in one step
   (creating the `libri` record, authors, publisher and a physical copy)
-  ([#138](https://github.com/fabiodalez-dev/Pinakes/issues/138)).
+  ([#138](https://github.com/dineshkummarc/Pinakes/issues/138)).
 
 ### Settings that actually take effect + email i18n
 
@@ -1889,7 +1889,7 @@ Idempotent, guarded via `information_schema` probes:
 
 ## What's New in v0.7.28
 
-Follows up 0.7.27's permissions helper after a real Docker upgrade report ([#205](https://github.com/fabiodalez-dev/Pinakes/issues/205)).
+Follows up 0.7.27's permissions helper after a real Docker upgrade report ([#205](https://github.com/dineshkummarc/Pinakes/issues/205)).
 
 ### Safer, Docker-aware permissions helper (`bin/setup-permissions.sh`)
 
@@ -1902,7 +1902,7 @@ No schema migration. Operational change only; upgrading from 0.7.27 only replace
 
 ## What's New in v0.7.27
 
-A follow-up to the 0.7.26 updater hardening, from a real upgrade report ([#205](https://github.com/fabiodalez-dev/Pinakes/issues/205)).
+A follow-up to the 0.7.26 updater hardening, from a real upgrade report ([#205](https://github.com/dineshkummarc/Pinakes/issues/205)).
 
 ### Clearer "not writable" reporting in the updater
 
@@ -1921,19 +1921,19 @@ No schema migration. Both changes are operational; upgrading from 0.7.26 changes
 
 Book reviews reach the mobile app, the loan/reservation system gets a full review pass, plus an email-template migration.
 
-### Book reviews in the Android app ([#209](https://github.com/fabiodalez-dev/Pinakes/pull/209))
+### Book reviews in the Android app ([#209](https://github.com/dineshkummarc/Pinakes/pull/209))
 
 - **The mobile API now serves book reviews** (stars + text): `GET/PUT/DELETE /api/v1/catalog/books/{id}/reviews` and `GET /api/v1/me/reviews`, gated by a per-instance `reviews` feature flag (off in catalogue mode).
 - **Only borrowers can review.** Writing a review requires a past or present loan of that title (`403 not_eligible` otherwise); `PUT` is an idempotent upsert (one review per user + book).
 - **Moderation stays authoritative.** A new or edited review returns to *pending*; aggregates and other users' reviews count approved reviews only, while the author always sees their own. The bundled `mobile-api` plugin moves to `1.1.0`. No schema migration — the `recensioni` table has shipped since the first release.
 
-### Loan & reservation system review ([#207](https://github.com/fabiodalez-dev/Pinakes/pull/207), #205)
+### Loan & reservation system review ([#207](https://github.com/dineshkummarc/Pinakes/pull/207), #205)
 
 - A full review pass over the loan/reservation flow: 26 findings fixed (availability recalculation, reservation-queue edge cases, return-to-repair handling) plus updater hardening (a preflight writability dry-run that aborts before touching any file, and self-healing of owned permissions).
 
 ### UI
 
-- **Sidebar** ([#208](https://github.com/fabiodalez-dev/Pinakes/pull/208)): the logo is stacked above the title for a cleaner header.
+- **Sidebar** ([#208](https://github.com/dineshkummarc/Pinakes/pull/208)): the logo is stacked above the title for a cleaner header.
 
 **Migration** (`migrate_0.7.26.sql`): seeds the email templates introduced by the loan review (including the new `reservation_cancelled` template) for **all shipped locales**, adds the `loans.max_loan_duration_days` setting, and fixes a single-brace placeholder in the `loan_overdue_admin` subject. Fully idempotent — `INSERT IGNORE` never overwrites admin-customised rows, existing settings are kept, and legacy-schema installs are upgraded in place via information_schema-gated guards.
 
@@ -1943,7 +1943,7 @@ Book reviews reach the mobile app, the loan/reservation system gets a full revie
 
 Six fixes integrated from the open pull requests, plus a schema migration.
 
-### Book form field types + copy repair ([#203](https://github.com/fabiodalez-dev/Pinakes/pull/203))
+### Book form field types + copy repair ([#203](https://github.com/dineshkummarc/Pinakes/pull/203))
 
 - **Acquisition type is now free text.** `tipo_acquisizione` was an `enum('acquisto','donazione')`, so anything typed outside those two (e.g. "Deposito legale", "Scambio") was silently reset to the default on save. The column is now `VARCHAR(50)` and stores what the form accepts; existing values are preserved.
 - **Copies can go into repair on return.** When returning a loan you can mark the copy as *in maintenance* or *in restoration*: the loan closes as returned, the copy is held out of circulation until an operator restores it, and the borrower still receives the return notification.
@@ -1951,20 +1951,20 @@ Six fixes integrated from the open pull requests, plus a schema migration.
 
 ### Reservations, scraping & i18n
 
-- **Waitlist promotion** ([#199](https://github.com/fabiodalez-dev/Pinakes/pull/199), #157): when reservations fully subscribe a title's copies, the head of the waitlist is promoted correctly as copies free up.
-- **Scraped translator/illustrator no longer overwrite manual entries** ([#200](https://github.com/fabiodalez-dev/Pinakes/pull/200)): a submit carrying both a typed and a scraped value keeps the librarian's typed value.
-- **Publication date is free text** ([#202](https://github.com/fabiodalez-dev/Pinakes/pull/202), #201): the field no longer claims a fixed "Italian format"; it accepts any text, in all four locales.
+- **Waitlist promotion** ([#199](https://github.com/dineshkummarc/Pinakes/pull/199), #157): when reservations fully subscribe a title's copies, the head of the waitlist is promoted correctly as copies free up.
+- **Scraped translator/illustrator no longer overwrite manual entries** ([#200](https://github.com/dineshkummarc/Pinakes/pull/200)): a submit carrying both a typed and a scraped value keeps the librarian's typed value.
+- **Publication date is free text** ([#202](https://github.com/dineshkummarc/Pinakes/pull/202), #201): the field no longer claims a fixed "Italian format"; it accepts any text, in all four locales.
 
 ### Mobile & API
 
-- **Loan date picker on mobile** ([#198](https://github.com/fabiodalez-dev/Pinakes/pull/198)): the loan calendar forces flatpickr's own picker on phones instead of the native control.
-- **Self-hosted Swagger UI** ([#197](https://github.com/fabiodalez-dev/Pinakes/pull/197)): the API docs page (`/api/v1/docs`) serves its assets locally, with no CDN dependency.
+- **Loan date picker on mobile** ([#198](https://github.com/dineshkummarc/Pinakes/pull/198)): the loan calendar forces flatpickr's own picker on phones instead of the native control.
+- **Self-hosted Swagger UI** ([#197](https://github.com/dineshkummarc/Pinakes/pull/197)): the API docs page (`/api/v1/docs`) serves its assets locally, with no CDN dependency.
 
 **Migration** (`migrate_0.7.25-rc.1.sql`): widens `tipo_acquisizione` to `VARCHAR(50)` and adds `non_disponibile` to the `stato` enum — idempotent, existing data preserved. The **mobile API contract is unchanged** (availability is a computed four-value state from copy counts, never the raw `stato`), so **the Android app needs no update**.
 
 ## What's New in v0.7.24
 
-### Backend UI homogenisation ([#196](https://github.com/fabiodalez-dev/Pinakes/pull/196))
+### Backend UI homogenisation ([#196](https://github.com/dineshkummarc/Pinakes/pull/196))
 
 A pass over the admin interface so every page looks and behaves consistently.
 
@@ -1978,7 +1978,7 @@ This is a **code-only release — no new migration**. The Mobile API plugin move
 
 ## What's New in v0.7.23
 
-### Mobile API ⇄ Android app coherence ([#194](https://github.com/fabiodalez-dev/Pinakes/pull/194))
+### Mobile API ⇄ Android app coherence ([#194](https://github.com/dineshkummarc/Pinakes/pull/194))
 
 This release closes the gaps between the bundled **Mobile API** plugin and the companion Android app so the two actually agree on every contract.
 
@@ -1989,7 +1989,7 @@ This release closes the gaps between the bundled **Mobile API** plugin and the c
 
 On the app side (the separate [Pinakes Android](https://github.com/fabiodalez-dev/Pinakes-Android) repo, [#5](https://github.com/fabiodalez-dev/Pinakes-Android/pull/5)) this ships the in-app **registration** and **password-recovery** screens, feature-flag gating that follows the instance's catalogue-only mode, and a round of security hardening (duplicate-submit guard on registration, no account-enumeration on password recovery, password-confirmation forwarded end to end).
 
-### Security — Slim CVE-2026-48157 ([#192](https://github.com/fabiodalez-dev/Pinakes/pull/192))
+### Security — Slim CVE-2026-48157 ([#192](https://github.com/dineshkummarc/Pinakes/pull/192))
 
 Bumped `slim/slim` 4.15.1 → 4.15.2 to clear **CVE-2026-48157**, a reflected XSS affecting Slim ≤ 4.15.1. Dependency-only bump within the existing major version — no application code changes.
 
@@ -1997,19 +1997,19 @@ This is a **code-only release — no new migration**. The Mobile API plugin move
 
 ## What's New in v0.7.22
 
-### Series / universe / cycle autocomplete on the book form ([#179](https://github.com/fabiodalez-dev/Pinakes/issues/179))
+### Series / universe / cycle autocomplete on the book form ([#179](https://github.com/dineshkummarc/Pinakes/issues/179))
 
 The cycle, universe, group and series fields on the book form are now **Choices.js autocompletes**, the same shape as the author and publisher pickers. Type a couple of letters and Pinakora suggests existing values instead of making you retype them — so a single different character no longer silently spawns a duplicate universe. Brand-new values can still be created (type and confirm). On an **upgrade**, the series you already use are suggested immediately (they are backfilled into the `collane` table); universes, groups and cycles are new dimensions and populate as you organise the hierarchy — there is nothing to import for them because the data never existed on older installs. No new migration: this is a code-only release.
 
 ### Fixes
 
-- **Enter committed the wrong series value** ([#179](https://github.com/fabiodalez-dev/Pinakes/issues/179) review): when a suggestion was highlighted but you had typed something different, pressing Enter could commit the highlighted suggestion instead of your text — the same class of bug as the author field (#74). The series fields now use the same highlighted-vs-typed guard, covered by a dedicated regression test.
+- **Enter committed the wrong series value** ([#179](https://github.com/dineshkummarc/Pinakes/issues/179) review): when a suggestion was highlighted but you had typed something different, pressing Enter could commit the highlighted suggestion instead of your text — the same class of bug as the author field (#74). The series fields now use the same highlighted-vs-typed guard, covered by a dedicated regression test.
 - **View escaping** aligned to `htmlspecialchars(…, ENT_QUOTES, 'UTF-8')` on the new series fields, per project convention.
 - **Test hardening** for the series autocomplete (real Choices.js widget interaction + complete credential skip-guards).
 
 ## What's New in v0.7.21
 
-### Mobile API + companion Android app ([#177](https://github.com/fabiodalez-dev/Pinakes/pull/177))
+### Mobile API + companion Android app ([#177](https://github.com/dineshkummarc/Pinakes/pull/177))
 
 Pinakes now ships a versioned REST API for mobile clients. A bundled **Mobile API** plugin exposes `/api/v1` — instance discovery (`/health`), email/password login with bearer tokens, catalog browse &amp; search, real availability, loans, reservations, wishlist, push notifications, and digital-asset streaming for ebooks/audiobooks. It is server-agnostic and adapts to each instance's settings (language, catalogue-only mode, push availability). On a **fresh install the plugin is active out of the box**, so `/api/v1` works immediately; on an **upgrade** it ships disabled — enable it from **Admin → Plugins → Mobile API** — to avoid changing behaviour on existing sites. Either way, review mobile app access in its settings.
 
@@ -2027,17 +2027,17 @@ Bumped `guzzlehttp/guzzle` to 7.12.1 and `guzzlehttp/psr7` to 2.12.1 to clear th
 
 Internal release — **test coverage only, no functional change to the application**.
 
-- **Regression suite for the cover fix ([#173](https://github.com/fabiodalez-dev/Pinakes/issues/173))** — a 5-test end-to-end suite ([#176](https://github.com/fabiodalez-dev/Pinakes/pull/176)) that locks external-cover download &amp; save (OpenLibrary → Internet Archive redirect) and the SSRF boundary on both the save path and the `/api/cover/download` endpoint, so the #173 fix can't silently regress again. Tests are excluded from the release ZIP (`tests/ export-ignore`), so this package is byte-identical to 0.7.20.1 apart from the version marker — no need to update unless you track the latest version.
+- **Regression suite for the cover fix ([#173](https://github.com/dineshkummarc/Pinakes/issues/173))** — a 5-test end-to-end suite ([#176](https://github.com/dineshkummarc/Pinakes/pull/176)) that locks external-cover download &amp; save (OpenLibrary → Internet Archive redirect) and the SSRF boundary on both the save path and the `/api/cover/download` endpoint, so the #173 fix can't silently regress again. Tests are excluded from the release ZIP (`tests/ export-ignore`), so this package is byte-identical to 0.7.20.1 apart from the version marker — no need to update unless you track the latest version.
 
 ## What's New in v0.7.20.1
 
 Maintenance release — two fixes, no schema change.
 
-### Book covers from OpenLibrary now save ([#173](https://github.com/fabiodalez-dev/Pinakes/issues/173))
+### Book covers from OpenLibrary now save ([#173](https://github.com/dineshkummarc/Pinakes/issues/173))
 
 OpenLibrary serves its cover images via a redirect from `covers.openlibrary.org` to the Internet Archive, which the cover downloader's strict host check blocked — so the cover previewed on the edit form but was dropped on save. Cover fetching was reworked to accept any public source while staying **SSRF-safe**: redirects are followed one hop at a time, every hop's host is resolved to a verified **public** IP and the connection is **pinned** to it (no DNS-rebind), and IPv4-mapped / NAT64 addresses are rejected. OpenLibrary (and any CDN-hosted) covers now download and are stored as a local file.
 
-### Hardened updater — fail-closed patches ([#174](https://github.com/fabiodalez-dev/Pinakes/pull/174))
+### Hardened updater — fail-closed patches ([#174](https://github.com/dineshkummarc/Pinakes/pull/174))
 
 Follow-ups to the in-app updater: a present-but-broken pre-update patch now aborts the update (fail-closed) instead of silently proceeding un-patched; a post-install patch error is surfaced as a warning instead of being hidden; and the releases API fetch no longer follows redirects with the auth token. Internal-only robustness — no action needed on upgrade.
 
@@ -2045,15 +2045,15 @@ Follow-ups to the in-app updater: a present-but-broken pre-update patch now abor
 
 ## What's New in v0.7.20
 
-### Author profiles — photo & sources ([#163](https://github.com/fabiodalez-dev/Pinakes/issues/163) / [#170](https://github.com/fabiodalez-dev/Pinakes/pull/170))
+### Author profiles — photo & sources ([#163](https://github.com/dineshkummarc/Pinakes/issues/163) / [#170](https://github.com/dineshkummarc/Pinakes/pull/170))
 
 Authors can now carry a **photo** (uploaded with a live preview, or an external URL) and a list of **relevant source/website links**. The author and publisher admin detail pages were restyled to match the book page: a full-width identity card, a readable book catalog that gets its own full-width row, and the same buttons/chrome across all three entity pages.
 
-### Loans & reservations — canonical state model ([#171](https://github.com/fabiodalez-dev/Pinakes/pull/171))
+### Loans & reservations — canonical state model ([#171](https://github.com/dineshkummarc/Pinakes/pull/171))
 
 The loan/reservation engine was unified around a single occupancy model, fixing **10 state bugs**: returned copies reliably become lendable again, multi-copy availability is computed correctly, the reservation waitlist occupies its promised period without false positives/negatives, and admin/dashboard/calendar displays stay consistent. A new `restituito_in_ritardo` flag records late returns.
 
-### Security — hardened in-app updater ([#172](https://github.com/fabiodalez-dev/Pinakes/pull/172))
+### Security — hardened in-app updater ([#172](https://github.com/dineshkummarc/Pinakes/pull/172))
 
 Update packages are now verified against GitHub's server-side **sha256 digest** (delivered over TLS) with a constant-time compare — a present-but-unverifiable asset blocks the update instead of being silently skipped. The GitHub bearer token is scoped to the API host and never follows a redirect, and pre/post-update patches go through the same digest verification. A post-install patch that can't be verified is now a non-fatal warning (the core update is already applied) rather than a misleading failure.
 
@@ -2071,15 +2071,15 @@ Five pre-existing session pitfalls that could log an admin out unexpectedly were
 
 ## What's New in v0.7.19
 
-### Faceted catalog filters ([#169](https://github.com/fabiodalez-dev/Pinakes/pull/169))
+### Faceted catalog filters ([#169](https://github.com/dineshkummarc/Pinakes/pull/169))
 
 The public catalog (`/catalogo`) filters were reworked to be clear and noise-free. Choosing a value **collapses** that facet to a removable pill and re-scopes the others; options that would return zero results disappear, single-value facets are suppressed, and the year range clamps to the data's real bounds. A new **Author** facet joins genres, publishers, media type and availability, long lists scroll internally with subtle borders, and everything is **theme-aware** (driven by the app's CSS variables).
 
-### Complete backup & restore ([#162](https://github.com/fabiodalez-dev/Pinakes/issues/162) / [#167](https://github.com/fabiodalez-dev/Pinakes/pull/167))
+### Complete backup & restore ([#162](https://github.com/dineshkummarc/Pinakes/issues/162) / [#167](https://github.com/dineshkummarc/Pinakes/pull/167))
 
 A full backup system from **Admin → Updates/Maintenance**: it archives the database **and** the uploaded files, with a hash-verified, streaming restore (fail-loud staging/promotion, 4xx restore errors, admin-only download/delete). Restores replace the database content with the archive's — only restore trusted archives.
 
-### Scanner & cover fixes ([#164](https://github.com/fabiodalez-dev/Pinakes/issues/164) / [#165](https://github.com/fabiodalez-dev/Pinakes/issues/165))
+### Scanner & cover fixes ([#164](https://github.com/dineshkummarc/Pinakes/issues/164) / [#165](https://github.com/dineshkummarc/Pinakes/issues/165))
 
 The ISBN scanner now commits on **Enter** even when a partial prefix matches an existing entry, and book-cover replacement is a single step (no dead links left when an external cover can't be downloaded).
 
@@ -2095,7 +2095,7 @@ The book page "Cerca su" external-search block moved to its own row (no longer c
 
 ### Testing
 
-A 32-point regression suite covers the scanner/cover and backup/restore work ([#168](https://github.com/fabiodalez-dev/Pinakes/pull/168)), plus 26 new tests for the install/CMS/rate-limit/UI fixes. The full lifecycle suite (135) is green and the real admin-UI upgrade path (`reinstall-test.sh` Test B) passes; PHPStan level 5 clean. No new migration in this release (schema baseline stays at `migrate_0.7.17.sql`).
+A 32-point regression suite covers the scanner/cover and backup/restore work ([#168](https://github.com/dineshkummarc/Pinakes/pull/168)), plus 26 new tests for the install/CMS/rate-limit/UI fixes. The full lifecycle suite (135) is green and the real admin-UI upgrade path (`reinstall-test.sh` Test B) passes; PHPStan level 5 clean. No new migration in this release (schema baseline stays at `migrate_0.7.17.sql`).
 
 ---
 
@@ -2167,7 +2167,7 @@ For nginx specifically, the `location ^~ /uploads/` block now adds a `Cache-Cont
 
 Existing installations upgrading via the in-admin updater pick this up through `post-install-patch.php`: an idempotent search/replace injects the same performance block into the live `.htaccess` for every install on `0.4.0`–`0.7.12`. The patch is gated by `<IfModule>` and uses a stable 4-line anchor (`RewriteRule ^ index.php [QSA,L]` … `# Security Headers`) verified to exist unchanged from v0.4.9.9 through v0.7.12.
 
-### Bulk "Scarica copertine" self-heals missing covers ([visible bug](https://github.com/fabiodalez-dev/Pinakes/pull/144))
+### Bulk "Scarica copertine" self-heals missing covers ([visible bug](https://github.com/dineshkummarc/Pinakes/pull/144))
 
 `LibriController::fetchCover()` and `syncCovers()` used to trust `libri.copertina_url` alone when deciding whether a book already had a cover, returning `reason: already_has_cover` even when the file behind that URL had been deleted on disk (a common state after manual cleanups, partial backup restores, or failed downloads). The bulk "Scarica copertine" action would then report `Completato. Già presenti: 1` and the book stayed permanently uncovered.
 
@@ -2188,7 +2188,7 @@ Both methods now resolve the path with `realpath()` against `getCoversUploadPath
 
 ## What's New in v0.7.12
 
-### Archives: RiC-CM Phases 5 & 6 — admin UI + OAI-PMH `ric-o` ([#122](https://github.com/fabiodalez-dev/Pinakes/issues/122))
+### Archives: RiC-CM Phases 5 & 6 — admin UI + OAI-PMH `ric-o` ([#122](https://github.com/dineshkummarc/Pinakes/issues/122))
 
 v0.7.12 closes the six-phase RiC-CM roadmap. Phases 1-4 (shipped progressively in 0.7.7 → 0.7.10) modelled the four RiC-CM entity types (Record/RecordSet, Agent, Activity, Place) and the polymorphic relations graph. Phases 5 and 6 expose them to curators and to harvesters.
 
@@ -2216,7 +2216,7 @@ The full RiC-CM journey: v0.7.7 read-only JSON-LD → v0.7.8 agents → v0.7.9 a
 
 ## What's New in v0.7.10
 
-### Archives: RiC-CM Phase 4 — Places + polymorphic Relations graph ([#122](https://github.com/fabiodalez-dev/Pinakes/issues/122))
+### Archives: RiC-CM Phase 4 — Places + polymorphic Relations graph ([#122](https://github.com/dineshkummarc/Pinakes/issues/122))
 
 Fourth phase of the RiC-CM roadmap. With Phases 1-3 we modelled three of the five RiC-CM entity types (Record/RecordSet, Agent, Activity). Phase 4 introduces the fourth — **Place** — and the **generic polymorphic Relations** backbone that lets any pair of entities carry a typed RiC-O predicate. The model is now complete on the entity side.
 
@@ -2232,7 +2232,7 @@ Fourth phase of the RiC-CM roadmap. With Phases 1-3 we modelled three of the fiv
 
 ## What's New in v0.7.9
 
-### Archives: RiC-CM Phase 3 — Activities as first-class entities ([#122](https://github.com/fabiodalez-dev/Pinakes/issues/122))
+### Archives: RiC-CM Phase 3 — Activities as first-class entities ([#122](https://github.com/dineshkummarc/Pinakes/issues/122))
 
 Third milestone of the RiC-CM roadmap. Introduces the ISDF-aligned **Activity** entity — any human or organisational activity that produced, used, or managed archival material. Phase 1 + Phase 2 already gave us records, record sets, and agents; Phase 3 closes the "what happened" side of the RiC-CM triangle.
 
@@ -2246,7 +2246,7 @@ Third milestone of the RiC-CM roadmap. Introduces the ISDF-aligned **Activity** 
 
 ## What's New in v0.7.8
 
-### Archives: RiC-CM Phase 2 — Agents as first-class entities ([#122](https://github.com/fabiodalez-dev/Pinakes/issues/122))
+### Archives: RiC-CM Phase 2 — Agents as first-class entities ([#122](https://github.com/dineshkummarc/Pinakes/issues/122))
 
 Phase 2 of the 6-phase RiC-CM roadmap. Phase 1 (v0.7.7) was schema-free; this is the first migration in the chain that touches the DB.
 
@@ -2260,7 +2260,7 @@ Phase 2 of the 6-phase RiC-CM roadmap. Phase 1 (v0.7.7) was schema-free; this is
 
 ## What's New in v0.7.7
 
-### Regression hotfix for author autocomplete ([#74](https://github.com/fabiodalez-dev/Pinakes/issues/74))
+### Regression hotfix for author autocomplete ([#74](https://github.com/dineshkummarc/Pinakes/issues/74))
 
 - **Issue #74 regression fix** — typing a new author name in the book form and pressing Enter was once again selecting the first highlighted dropdown match (e.g. typing "Norbert Wex" picked the existing "Norbert Bauer") instead of creating the new author. The original fix in v0.4.9.4 monkey-patched `authorsChoice._onEnterKey` on the Choices.js instance; a later "cleaner" refactor (commit `e976cb1e`) replaced it with a capture-phase keydown listener, which Choices.js v11 silently bypasses via `stopImmediatePropagation()` on its own pre-registered capture-phase handler. Restored the monkey-patch with a defensive capture-phase fallback for any future Choices.js version that removes `_onEnterKey`. The override is per-instance, so publisher / genre / etc. Choices instances on the same page keep stock behaviour.
 
@@ -2278,7 +2278,7 @@ no config changes required. Drop-in upgrade from v0.7.6.
 - **Migration hardening** — `migrate_0.7.5.sql` now uses `ON DUPLICATE KEY UPDATE` instead of `INSERT IGNORE`, ensuring `fr_FR` is correctly re-activated on upgrades where the language row already existed with `is_active=0`. `Language::setDefault()` now forces `is_active=1` on the target language to prevent an inconsistent state where the default locale is invisible to the resolution chain.
 - **Dev-schema guard** — `migrate_0.7.0.sql` detects installations where `author_authority_alternates` was created with the legacy column name `source_code` and automatically drops and recreates the table, preventing a fatal `ADD KEY` error during upgrade.
 
-### Archives: IIIF Presentation 3.0 and AtoM alignment ([#123](https://github.com/fabiodalez-dev/Pinakes/issues/123), [#121](https://github.com/fabiodalez-dev/Pinakes/issues/121))
+### Archives: IIIF Presentation 3.0 and AtoM alignment ([#123](https://github.com/dineshkummarc/Pinakes/issues/123), [#121](https://github.com/dineshkummarc/Pinakes/issues/121))
 
 - **IIIF Presentation 3.0 manifests** — `GET /archives/{id}/manifest.json` returns a standards-compliant IIIF 3.0 manifest for each archival unit, exposing attached digitised documents as `Canvas` items with painting `Annotation`s. Works out of the box with Universal Viewer, Mirador, and other IIIF viewers.
 - **AtoM ISAD(G) area labels** — the Archives admin UI and public display now use canonical ISAD(G) area names (`Identity area`, `Context area`, `Content and structure area`, `Conditions of access and use area`, `Allied materials area`, `Notes area`) so records are immediately recognisable to users coming from AtoM or other archival systems.
@@ -2291,7 +2291,7 @@ no config changes required. Drop-in upgrade from v0.7.6.
 
 ### Compatibility fixes
 
-- **Windows updater** ([#130](https://github.com/fabiodalez-dev/Pinakes/issues/130)) — path separators are now normalised to forward slashes before version-file lookups; backslash paths on Windows caused the updater to silently fail.
+- **Windows updater** ([#130](https://github.com/dineshkummarc/Pinakes/issues/130)) — path separators are now normalised to forward slashes before version-file lookups; backslash paths on Windows caused the updater to silently fail.
 - **German routes** — added the missing `bibframe.book` route key to `routes_de_DE.json`, bringing German routing to parity with Italian, English, and French.
 
 ---
@@ -2424,7 +2424,7 @@ authority records per
 - Plugin ships **inactive** (`metadata.optional: true`). Activate in
   Admin → Plugins to create the schema.
 - i18n: IT/EN/DE (~40 new keys). Tracks
-  [#103](https://github.com/fabiodalez-dev/Pinakes/issues/103).
+  [#103](https://github.com/dineshkummarc/Pinakes/issues/103).
 
 ### Discogs catalog number (Cat#) support
 
@@ -2436,7 +2436,7 @@ inputs. Valid ISBN-10 codes ending in `X` (`080442957X`) are explicitly
 vetoed from Cat# classification to avoid music-metadata merges into book
 records (MOD-11 checksum in `DiscogsPlugin::isIsbn10`, 7 regression
 asserts in `tests/discogs-catno.unit.php`). Closes
-[#101](https://github.com/fabiodalez-dev/Pinakes/issues/101).
+[#101](https://github.com/dineshkummarc/Pinakes/issues/101).
 
 ### Remember-me preserves user locale
 
@@ -2445,7 +2445,7 @@ Users whose `utenti.locale` differs from the install default
 after auto-login. Fix is in installer seed + a backfill migration:
 `installer/database/data_{it_IT,en_US}.sql` seed all three shipped
 locales, `migrate_0.5.9.1.sql` adds the missing row on existing
-installs. Closes [#108](https://github.com/fabiodalez-dev/Pinakes/issues/108).
+installs. Closes [#108](https://github.com/dineshkummarc/Pinakes/issues/108).
 
 ### Migration
 
