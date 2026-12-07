@@ -1,6 +1,6 @@
 {
   "name": "pinakes/slim-app",
-  "description": "Pinakes - Library Management System built with Slim 4",
+  "description": "Pinakora - Library Management System built with Slim 4",
   "type": "project",
   "license": "GPL-3.0-only",
   "require": {
