@@ -1,5 +1,5 @@
 // @ts-check
-// Mobile API 1.10.0 — Pinakes 0.9.0 cataloguing areas from the staff app:
+// Mobile API 1.10.0 — Pinakora 0.9.0 cataloguing areas from the staff app:
 // suppliers, supplier + RDA fields on books, catalogue cards, MARC import /
 // export and copy cataloguing.
 //

@@ -8,7 +8,7 @@
 //   - #stato is rendered with `disabled aria-readonly="true"` and update()
 //     unsets $fields['stato'] server-side.
 //
-// Requires an installed Pinakes instance and admin login. Skips when env is
+// Requires an installed Pinakora instance and admin login. Skips when env is
 // incomplete to avoid silent failures.
 
 const { test, expect } = require('@playwright/test');

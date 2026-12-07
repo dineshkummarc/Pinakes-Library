@@ -317,7 +317,7 @@ test.describe.serial('PR #100 fixes — record lifecycle', () => {
   });
 
   test('12. Soft-delete nullifies unique-indexed barcode fields', () => {
-    // Pinakes rule: on soft-delete, isbn10/isbn13/ean MUST be nullified to
+    // Pinakora rule: on soft-delete, isbn10/isbn13/ean MUST be nullified to
     // avoid unique constraint violations when re-inserting the same barcode.
     // Verify that schema allows a second INSERT with the same EAN after soft-delete.
     dbExec(`UPDATE libri SET deleted_at = NOW(), ean = NULL WHERE id = ${bookId}`);

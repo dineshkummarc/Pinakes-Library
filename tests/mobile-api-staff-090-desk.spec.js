@@ -1,5 +1,5 @@
 // @ts-check
-// Mobile API 1.10.0 — Pinakes 0.9.0 front-desk areas:
+// Mobile API 1.10.0 — Pinakora 0.9.0 front-desk areas:
 //   visitor log      GET /staff/attendance, POST …/check-ins, POST …/guests,
 //                    GET …/export.csv, PUT …/settings, POST …/purge   (visitor_log)
 //   statistics       GET /staff/statistics, GET …/fines.csv (fines)

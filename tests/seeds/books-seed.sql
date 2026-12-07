@@ -1,4 +1,4 @@
--- Pinakes book seed — reusable, idempotent
+-- Pinakora book seed — reusable, idempotent
 -- Covers: 18 Aldebaran volumes (4 cycles), 15 general classic books (3 series + standalone)
 -- Import via: mysql < tests/seeds/books-seed.sql
 -- Prerequisites: fresh install complete (all tables exist, plugins installed)

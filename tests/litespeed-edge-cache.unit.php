@@ -244,7 +244,7 @@ $check($fixtureReady, 'legacy .htaccess fixture is writable');
 if ($fixtureReady) {
     $check(LiteSpeedCache::ensureLookupBypass($fixture), 'existing installations receive the privacy bypass automatically');
     $healed = (string) file_get_contents($fixture);
-    $check(substr_count($healed, '# === Pinakes LiteSpeed privacy bypass ===') === 1, 'self-heal inserts one marked bypass block');
+    $check(substr_count($healed, '# === Pinakora LiteSpeed privacy bypass ===') === 1, 'self-heal inserts one marked bypass block');
     $check(str_contains($healed, 'E=Cache-Vary:pinakes_locale'), 'self-healed bypass includes lookup-time locale vary');
     $check(substr_count($healed, "\n        CacheLookup on\n") === 1, 'self-healed bypass enables LSCache lookup exactly once');
     $check(LiteSpeedCache::lookupBypassInstalled($fixture), 'self-healed .htaccess passes the installation diagnostic');
@@ -276,7 +276,7 @@ if (is_string($legacyFixture) && file_put_contents($legacyFixture, $legacyBlock)
     $check(!LiteSpeedCache::cacheLookupInstalled($legacyFixture), 'legacy block is correctly flagged as lookup-disabled');
     $check(LiteSpeedCache::ensureLookupBypass($legacyFixture), 'upgrade heals a legacy block in place');
     $legacyHealed = (string) file_get_contents($legacyFixture);
-    $check(substr_count($legacyHealed, '# === Pinakes LiteSpeed privacy bypass ===') === 1, 'heal does not duplicate the marked block');
+    $check(substr_count($legacyHealed, '# === Pinakora LiteSpeed privacy bypass ===') === 1, 'heal does not duplicate the marked block');
     $check(substr_count($legacyHealed, "\n        CacheLookup on\n") === 1, 'heal inserts CacheLookup exactly once');
     $check(LiteSpeedCache::cacheLookupInstalled($legacyFixture), 'healed legacy block now reports lookup enabled');
     $check(LiteSpeedCache::lookupBypassInstalled($legacyFixture), 'healed legacy block preserves the privacy guards');
@@ -307,13 +307,13 @@ $commented = tempnam(sys_get_temp_dir(), 'pinakes-htaccess-commented-');
 if (is_string($commented)) {
     file_put_contents(
         $commented,
-        "# === Pinakes LiteSpeed privacy bypass ===\n"
+        "# === Pinakora LiteSpeed privacy bypass ===\n"
         . "#    RewriteCond %{REQUEST_METHOD} !^(GET|HEAD)\$ [NC]\n"
         . "#    RewriteRule .* - [E=Cache-Control:no-cache]\n"
         . "#    RewriteCond %{HTTP:Authorization} .\n"
         . "#    RewriteRule .* - [E=Cache-Control:no-cache]\n"
         . "#    pinakes_locale=\n"
-        . "# === end Pinakes LiteSpeed privacy bypass ===\n"
+        . "# === end Pinakora LiteSpeed privacy bypass ===\n"
     );
     $check(!LiteSpeedCache::lookupBypassInstalled($commented), 'a bypass block with only commented-out guards is not considered installed');
     unlink($commented);
@@ -325,7 +325,7 @@ $unpairedCookie = tempnam(sys_get_temp_dir(), 'pinakes-htaccess-unpaired-');
 if (is_string($unpairedCookie)) {
     file_put_contents(
         $unpairedCookie,
-        "# === Pinakes LiteSpeed privacy bypass ===\n"
+        "# === Pinakora LiteSpeed privacy bypass ===\n"
         . "RewriteRule .* - [E=Cache-Vary:pinakes_locale]\n"
         . "RewriteCond %{REQUEST_METHOD} !^(GET|HEAD)\$ [NC]\n"
         . "RewriteRule .* - [E=Cache-Control:no-cache]\n"
@@ -333,7 +333,7 @@ if (is_string($unpairedCookie)) {
         . "RewriteRule .* - [E=Cache-Control:no-cache]\n"
         . "RewriteCond %{HTTP:Cookie} !^\$\n"
         . "RewriteCond %{HTTP:Cookie} !^\\s*pinakes_locale=[A-Za-z]{2}_[A-Za-z]{2}\\s*;?\\s*\$ [NC]\n"
-        . "# === end Pinakes LiteSpeed privacy bypass ===\n"
+        . "# === end Pinakora LiteSpeed privacy bypass ===\n"
         . "RewriteRule unrelated - [E=Cache-Control:no-cache]\n"
     );
     $check(

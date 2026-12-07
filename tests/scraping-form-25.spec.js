@@ -369,7 +369,7 @@ test.describe.serial('Phase 2: Manual form entry', () => {
         const authorName = `${RUN_TAG}_Author_Manual`;
         await openCreateForm(page);
         await page.fill('input[name="titolo"]', title);
-        // Choices.js author dropdown. Pinakes configures the widget with
+        // Choices.js author dropdown. Pinakora configures the widget with
         // `addItems: true` + `noChoicesText: "premi Invio per aggiungerne
         // uno nuovo"` — Enter is the canonical "add new author" action
         // for typed-but-not-existing values, NOT clicking a dropdown

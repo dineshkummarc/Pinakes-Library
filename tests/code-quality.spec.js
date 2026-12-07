@@ -113,11 +113,11 @@ function grepFiles(relDir, pattern, ext = '.php', excludeSegments = []) {
     return hits;
 }
 
-/** PHP-compatible version_compare for Pinakes stable/alpha/beta/RC versions. */
+/** PHP-compatible version_compare for Pinakora stable/alpha/beta/RC versions. */
 function versionLte(a, b) {
     const parse = value => {
         const match = /^(\d+(?:\.\d+)*)(?:-(alpha|beta|rc)\.(\d+))?$/.exec(value);
-        if (!match) throw new Error(`Unsupported Pinakes version: ${value}`);
+        if (!match) throw new Error(`Unsupported Pinakora version: ${value}`);
         return {
             core: match[1].split('.').map(Number),
             channel: match[2] ?? null,

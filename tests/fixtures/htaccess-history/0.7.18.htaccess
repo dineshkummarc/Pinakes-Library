@@ -39,7 +39,7 @@
     RewriteRule ^ index.php [QSA,L]
 </IfModule>
 
-# === Pinakes performance block (auto-managed by Pinakes 0.7.13+) ===
+# === Pinakora performance block (auto-managed by Pinakora 0.7.13+) ===
 # HTTP compression + long-term caching for static assets.
 # Asset URLs are version-busted via ?v=X.Y.Z (see HtmlHelper::asset), so
 # cache invalidation happens automatically at every release — immutable+1y
@@ -91,7 +91,7 @@
         Header set Cache-Control "public, max-age=2592000"
     </FilesMatch>
 </IfModule>
-# === end Pinakes performance block ===
+# === end Pinakora performance block ===
 
 # Security Headers
 <IfModule mod_headers.c>

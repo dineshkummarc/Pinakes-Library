@@ -10,7 +10,7 @@ declare(strict_types=1);
  * content (meetings with location, polls and voter names, reading list, module
  * pages, mobile bridge) because it required an active membership only for
  * 'private'. Every non-public club must require an ACTIVE membership (or a
- * Pinakes admin/staff) for its content.
+ * Pinakora admin/staff) for its content.
  *
  * DB-free: the REAL BaseController::canSeeContent()/canView() run against an
  * in-memory Repo (tests/helpers/bookclub-controller-stubs.php).

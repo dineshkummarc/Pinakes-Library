@@ -6,7 +6,7 @@
 //   ⑤ edit a member from the admin club page
 //   ① propose a book that is NOT in the catalogue (external proposal)
 //
-// A Pinakes admin always passes the book-club capability checks
+// A Pinakora admin always passes the book-club capability checks
 // (can(): "Pinakes admin/staff always pass"), so the admin can manage any
 // club's meetings/members without being seeded as a member. Setup activates the
 // bundled plugin through the real admin UI and creates a club, then each test
@@ -462,7 +462,7 @@ test.describe.serial('Book Club — Uwe feedback', () => {
     expect(dbQuery(`SELECT proposed_by FROM bookclub_books WHERE id=${cbId}`),
       'proposed_by must be the chosen member, not the manager').toBe(String(memberUserId));
 
-    // A new proposal must reach the admins via the Pinakes notification bell.
+    // A new proposal must reach the admins via the Pinakora notification bell.
     expect(Number(dbQuery(
       `SELECT COUNT(*) FROM admin_notifications WHERE related_id=${clubId} AND type='general' AND title LIKE 'Nuova proposta%'`
     ) || '0'), 'a bell notification must be created for the new proposal').toBeGreaterThan(0);

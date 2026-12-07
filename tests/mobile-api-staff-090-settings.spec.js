@@ -1,5 +1,5 @@
 // @ts-check
-// Mobile API 1.10.0 — library settings of the Pinakes 0.9.0 modules:
+// Mobile API 1.10.0 — library settings of the Pinakora 0.9.0 modules:
 // feature switches, loan and card settings, patron types and the rules
 // matrix, the closures calendar (closures, holiday presets, yearly switches,
 // the library's own holidays, ICS import).

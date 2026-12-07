@@ -13,7 +13,7 @@ declare(strict_types=1);
  *
  * Almost none of that is Danish. danMARC2 is, field 004 is, and DK5 is — but
  * 245 $a/$b, 100/700, 008, 773, 653 and 856 $u/$y/$z are MARC 21 down to the
- * subfield letters, and Pinakes already emits MARC 21 through its OAI-PMH and
+ * subfield letters, and Pinakora already emits MARC 21 through its OAI-PMH and
  * SRU plugins. So the classification is stored as a SCHEME plus a VALUE (084
  * $2 and $a) and DK5 is one scheme beside DDC, UDC, LCC and RVK rather than
  * the model every other country has to work around. Several checks below exist

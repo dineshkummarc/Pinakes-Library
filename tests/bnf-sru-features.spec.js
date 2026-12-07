@@ -7,7 +7,7 @@
  *   Phase 2 — Book Form Scraping Fields: scraped_numero_serie, scraped_dimensions
  *   Phase 3 — SRU server CRUD: add BNF preset, save, persist, delete
  *
- * All tests require an installed Pinakes instance with admin access.
+ * All tests require an installed Pinakora instance with admin access.
  * The z39-server plugin must be bundled (it is, by default) but does NOT
  * need to be active — the plugins page shows the configure button regardless.
  *

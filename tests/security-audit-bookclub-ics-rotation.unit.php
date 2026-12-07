@@ -163,7 +163,7 @@ try {
     unset($_ENV['PLUGIN_ENCRYPTION_KEY']);
     $urlOf = static fn (int $userId): string => (string) MeetingController::feedToken($repo->clubById($clubId), $userId);
     $keeper = $add(506, 'active');
-    $staffUser = 507;     // a Pinakes Staff account, not a member: sees the club page as a manager
+    $staffUser = 507;     // a Pinakora Staff account, not a member: sees the club page as a manager
     $db->query("INSERT INTO utenti (id, tipo_utente, stato) VALUES (501, 'standard', 'attivo'), (502, 'standard', 'attivo'),
         (503, 'standard', 'attivo'), (504, 'standard', 'attivo'), (505, 'standard', 'attivo'), (506, 'premium', 'attivo'), (507, 'staff', 'attivo')");
 
@@ -185,7 +185,7 @@ try {
     [$code] = $feed($urlOf(502));
     $check($code === 404, 'a pending requester (never shown the URL) gets nothing with a computed token');
     [$code] = $feed($urlOf($staffUser));
-    $check($code === 200, 'a Pinakes Staff account (club manager) reads the feed');
+    $check($code === 200, 'a Pinakora Staff account (club manager) reads the feed');
     // Security review of the per-person token: the club ics_token was shown in
     // the old club-wide URLs, so it must not be enough to forge a member's token.
     $clubRow = $repo->clubById($clubId);

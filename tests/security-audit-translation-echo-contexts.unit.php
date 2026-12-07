@@ -523,7 +523,7 @@ $exceptions = [
         'a preset server name: data, escaped with escapeHtml(server.name) where it is rendered'],
     ['app/Views/admin/updates.php', 'text: <?= json_encode(__("Versione")',
         'Swal text option: plain text'],
-    ['app/Views/admin/updates.php', 'text: <?= json_encode(__("Stai per aggiornare Pinakes alla versione")',
+    ['app/Views/admin/updates.php', 'text: <?= json_encode(__("Stai per aggiornare Pinakora alla versione")',
         'Swal text option: plain text'],
     ['app/Views/admin/updates.php', 'throw new Error(<?= json_encode(__("Il server ha restituito una risposta non valida.',
         'an Error message: every reader shows error.message as Swal text or through escapeHtml()'],

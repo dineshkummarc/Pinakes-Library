@@ -28,7 +28,7 @@
     RewriteCond %{HTTP:Authorization} .
     RewriteRule .* - [E=HTTP_AUTHORIZATION:%{HTTP:Authorization}]
 
-    # === Pinakes LiteSpeed privacy bypass ===
+    # === Pinakora LiteSpeed privacy bypass ===
     # Application response headers are too late
     # when LSCache can answer before PHP, so any mutation, Authorization header
     # or visitor-specific cookie prevents a cache hit at the web-server layer.
@@ -52,7 +52,7 @@
         RewriteCond %{HTTP:Cookie} !^\s*pinakes_locale=[A-Za-z]{2}_[A-Za-z]{2}\s*;?\s*$ [NC]
         RewriteRule .* - [E=Cache-Control:no-cache]
     </IfModule>
-    # === end Pinakes LiteSpeed privacy bypass ===
+    # === end Pinakora LiteSpeed privacy bypass ===
 
     # PRIVATE uploaded content — digital-library files, archive documents and
     # generic storage — must NOT be served directly. Force them through
@@ -78,7 +78,7 @@
     RewriteRule ^ index.php [QSA,L]
 </IfModule>
 
-# === Pinakes performance block (auto-managed by Pinakes 0.7.13+) ===
+# === Pinakora performance block (auto-managed by Pinakora 0.7.13+) ===
 # HTTP compression + long-term caching for static assets.
 # Asset URLs are version-busted via ?v=X.Y.Z (see HtmlHelper::asset), so
 # cache invalidation happens automatically at every release — immutable+1y
@@ -130,7 +130,7 @@
         Header set Cache-Control "public, max-age=2592000"
     </FilesMatch>
 </IfModule>
-# === end Pinakes performance block ===
+# === end Pinakora performance block ===
 
 # Security Headers
 <IfModule mod_headers.c>

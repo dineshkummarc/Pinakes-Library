@@ -2,7 +2,7 @@
 declare(strict_types=1);
 
 /**
- * Issue #480 — every public/.htaccess Pinakes ever shipped, healed on upgrade.
+ * Issue #480 — every public/.htaccess Pinakora ever shipped, healed on upgrade.
  *
  * tests/fixtures/htaccess-history/ holds each distinct public/.htaccess of the released
  * tags (v0.1.1 … v0.8.6-rc.1). An install keeps the one it was installed with, because the

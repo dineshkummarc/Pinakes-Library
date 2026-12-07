@@ -1,5 +1,5 @@
 // @ts-check
-// Mobile API 1.10.0 — Pinakes 0.9.0 patron tools and the staff side of the
+// Mobile API 1.10.0 — Pinakora 0.9.0 patron tools and the staff side of the
 // fines ledger:
 //   GET  /staff/patron-types                         (circulation_rules)
 //   PUT  /staff/users/{id}/patron-type               (circulation_rules)

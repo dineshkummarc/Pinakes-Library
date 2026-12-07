@@ -266,7 +266,7 @@ test.describe.serial('Social links — E2E + hardening contract (26 checks)', ()
   test('24. the reworded Docker updater message exists in all four locales', async () => {
     // The i18n KEY is the full Italian source string in every locale; match on
     // its distinctive opening rather than the whole sentence.
-    const marker = "I file dell'applicazione non sono scrivibili dall'utente del web server e Pinakes gira dentro un container.";
+    const marker = "I file dell'applicazione non sono scrivibili dall'utente del web server e Pinakora gira dentro un container.";
     for (const loc of ['it_IT', 'en_US', 'de_DE', 'fr_FR']) {
       const d = JSON.parse(read(`locale/${loc}.json`));
       const key = Object.keys(d).find((k) => k.includes(marker));

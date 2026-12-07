@@ -122,7 +122,7 @@ function detectBaseSchema() {
 
 test.skip(
   HAS_E2E_ENV && !detectBaseSchema(),
-  'E2E database is reachable but Pinakes base tables are missing'
+  'E2E database is reachable but Pinakora base tables are missing'
 );
 
 async function loginAsAdmin(page) {

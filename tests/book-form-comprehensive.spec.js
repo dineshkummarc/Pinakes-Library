@@ -3,7 +3,7 @@
 // cover-image upload UI, Choices.js author/publisher, genre cascade, TinyMCE, and
 // the recent i18n changes (escape on alt attr, JS i18n placeholders).
 //
-// Requires an installed Pinakes instance and admin login. Skips when env is
+// Requires an installed Pinakora instance and admin login. Skips when env is
 // incomplete to avoid silent failures (CR R6 guidance).
 
 const { test, expect } = require('@playwright/test');

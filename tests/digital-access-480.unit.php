@@ -517,7 +517,7 @@ if ($legacyMade) {
     @rmdir($legacyDir);
 }
 
-// ── D. Every other way a file could leave Pinakes ───────────────────────────
+// ── D. Every other way a file could leave Pinakora ───────────────────────────
 echo "D. Public API, OAI-PMH, Mobile API, private mode\n";
 require_once $root . '/storage/plugins/oai-pmh-server/wrapper.php';
 require_once $root . '/storage/plugins/mobile-api/wrapper.php';

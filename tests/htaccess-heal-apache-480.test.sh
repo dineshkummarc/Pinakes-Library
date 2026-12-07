@@ -1,5 +1,5 @@
 #!/bin/bash
-# Issue #480 — every public/.htaccess Pinakes ever shipped, on a real Apache, before and after
+# Issue #480 — every public/.htaccess Pinakora ever shipped, on a real Apache, before and after
 # the 0.8.6 heal (App\Support\PrivateUploadsRewriteHeal).
 #
 # For each file in tests/fixtures/htaccess-history/ a throwaway Apache serves a site whose

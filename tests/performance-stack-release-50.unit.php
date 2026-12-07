@@ -121,7 +121,7 @@ try {
         throw new RuntimeException('cannot create partial .htaccess fixture');
     }
     $fixtures[] = $partial;
-    file_put_contents($partial, "# === Pinakes LiteSpeed privacy bypass ===\n");
+    file_put_contents($partial, "# === Pinakora LiteSpeed privacy bypass ===\n");
     $check(!LiteSpeedCache::lookupBypassInstalled($partial), 'partial privacy marker is not considered installed');
 
     $noAnchor = tempnam(sys_get_temp_dir(), 'pinakes-ls-noanchor-');

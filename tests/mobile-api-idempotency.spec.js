@@ -449,7 +449,7 @@ const ENDPOINTS = [
     { name: 'POST /staff/calendar/import-ics',   method: 'POST',   path: '/staff/calendar/import-ics',    auth: true, tokenKey: 'adminToken', kind: 'write2xx',
         multipart: () => ({ ics_file: { name: 'idem.ics', mimeType: 'text/calendar', buffer: Buffer.from(`BEGIN:VCALENDAR\r\nVERSION:2.0\r\nBEGIN:VEVENT\r\nDTSTART;VALUE=DATE:20310404\r\nSUMMARY:Idem ICS ${RUN_ID}\r\nEND:VEVENT\r\nEND:VCALENDAR\r\n`) } }) /* 2nd: already present, added 0 */ },
 
-    // ── Mobile API 1.10.0: Pinakes 0.9.0 cataloguing (suppliers, catalogue cards, MARC, copy cataloguing) ──
+    // ── Mobile API 1.10.0: Pinakora 0.9.0 cataloguing (suppliers, catalogue cards, MARC, copy cataloguing) ──
     { name: 'GET /staff/suppliers',              method: 'GET',    path: '/staff/suppliers',              auth: true, tokenKey: 'staffToken', kind: 'safeGet' },
     { name: 'POST /staff/suppliers',             method: 'POST',   path: '/staff/suppliers',              auth: true, tokenKey: 'staffToken', kind: 'write2xx',
         body: () => ({ name: `Idem supplier new ${RUN_ID}` }) /* no Idempotency-Key, no uniqueness: both 201 */ },
