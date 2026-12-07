@@ -1,4 +1,4 @@
-/* Pinakes skin: force a light reading surface even on dark-mode devices. */
+/* Pinakora skin: force a light reading surface even on dark-mode devices. */
 :root {
   color-scheme: only light;
   --body-bg-color: #f4f1f3;

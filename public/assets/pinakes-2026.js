@@ -1,5 +1,5 @@
 /*
- * Pinakes 2026 frontend behaviour, shared by every public page.
+ * Pinakora 2026 frontend behaviour, shared by every public page.
  *
  *  - Card tone: each card's panel is tinted from its cover's average colour,
  *    mixed towards white, as in the design. A cover from another origin taints

@@ -7,7 +7,7 @@ SHA-256: c894bce53b2f4c3e13141e088c89cc051a1f7118ba4a2c02ec058798ae1303d1
 License: Apache-2.0 (included LICENSE).
 
 Bundled locally, with no CDN request. Source maps and sample PDFs are omitted.
-`web/viewer.html` adds the Pinakes title and `pinakes-viewer.css` skin.
+`web/viewer.html` adds the Pinakora title and `pinakes-viewer.css` skin.
 The viewer CSP restricts connections to this origin, blobs and data URLs.
 `.htaccess` supplies JavaScript and WebAssembly MIME types for Apache/LiteSpeed.
 The engine, worker, viewer JavaScript and translations are unmodified.
