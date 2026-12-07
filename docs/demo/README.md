@@ -1,6 +1,6 @@
 # Biblioteca delle idee libere
 
-[Open the public showcase](https://biblioteca.fabiodalez.it/). Captured and checked on 13 October 2026, Pinakes 0.8.4.
+[Open the public showcase](https://biblioteca.fabiodalez.it/). Captured and checked on 13 October 2026, Pinakora 0.8.4.
 
 The catalogue contains real editions, real periodicals and real articles. Inventory, copies, archive arrangement and activities demonstrate the software; this installation is not an operating lending library.
 

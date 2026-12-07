@@ -279,7 +279,7 @@ R: Sì, `__()` (e `__n()`) accettano argomenti `printf` aggiuntivi.
 R: No, si traducono "stringhe" o frasi intere. Questo rende il contesto più chiaro e la traduzione più naturale. Ad esempio, invece di tradurre "Cerca" e "per" separatamente, si traduce l'intera frase "Cerca per autore".
 
 **D: Devo usare chiavi astratte tipo `sezione.nome`?**
-R: No. In Pinakes la chiave di traduzione **è la frase italiana** (lingua
+R: No. In Pinakora la chiave di traduzione **è la frase italiana** (lingua
 sorgente). Si traducono frasi intere, non parole singole: questo mantiene il
 contesto e rende la traduzione più naturale.
 

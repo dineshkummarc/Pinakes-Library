@@ -2,7 +2,7 @@
 
 ## Overview
 
-This document provides comprehensive testing procedures for the dynamic, multilingual SEO system implemented for the Pinakes homepage.
+This document provides comprehensive testing procedures for the dynamic, multilingual SEO system implemented for the Pinakora homepage.
 
 **Implementation Date:** 2025-11-07
 **Doc revised:** 2026-06-04
@@ -104,7 +104,7 @@ mapping from git history on top of it.
 
 ### 6. SEO Discovery Endpoints (`SeoController`)
 
-Beyond per-page meta tags, Pinakes exposes dynamic discovery endpoints
+Beyond per-page meta tags, Pinakora exposes dynamic discovery endpoints
 (`app/Controllers/SeoController.php`, registered in `app/Routes/web.php`):
 
 | Route | Purpose | Notes |

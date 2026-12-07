@@ -1,6 +1,6 @@
 # Issue 412 — Emeroteca Semplice e Completa
 
-Verifica del 11 settembre 2026. Versioni: Pinakes **0.7.84**, Emeroteca **1.5.0**.
+Verifica del 11 settembre 2026. Versioni: Pinakora **0.7.84**, Emeroteca **1.5.0**.
 
 ## Risultato funzionale
 

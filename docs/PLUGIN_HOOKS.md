@@ -1372,7 +1372,7 @@ Permette di aggiungere voci al menu frontend.
 
 ## Hook di Integrazione (usati dai plugin bundled)
 
-Questi hook sono **effettivamente invocati dal core** e usati dai plugin distribuiti con Pinakes (archives, oai-pmh-server, frbr-lrm, ecc.).
+Questi hook sono **effettivamente invocati dal core** e usati dai plugin distribuiti con Pinakora (archives, oai-pmh-server, frbr-lrm, ecc.).
 
 ### `app.routes.register` (Action)
 

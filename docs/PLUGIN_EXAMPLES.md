@@ -1,6 +1,6 @@
 # 20 Esempi di Plugin Utili per Pinakes
 
-Questa guida presenta 20 idee di plugin che sfruttano il sistema di hooks di Pinakes per estendere le funzionalità dell'applicazione di gestione biblioteca.
+Questa guida presenta 20 idee di plugin che sfruttano il sistema di hooks di Pinakora per estendere le funzionalità dell'applicazione di gestione biblioteca.
 
 ---
 
@@ -388,7 +388,7 @@ Questa guida presenta 20 idee di plugin che sfruttano il sistema di hooks di Pin
 
 ## Plugin Realmente Inclusi in Pinakes
 
-Gli esempi sopra sono **idee/proposte**. Pinakes distribuisce già in `storage/plugins/` i seguenti plugin funzionanti:
+Gli esempi sopra sono **idee/proposte**. Pinakora distribuisce già in `storage/plugins/` i seguenti plugin funzionanti:
 
 | Plugin | Versione | Cosa fa | Hook/endpoint chiave |
 |--------|----------|---------|----------------------|

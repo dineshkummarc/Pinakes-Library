@@ -404,7 +404,7 @@ posts.moderate         reviews.moderate    surveys.create
 stats.view             exports.run
 ```
 
-`PermissionChecker::can(int $userId, int $clubId, string $perm): bool` centralizza i controlli (cache per request). Gli admin Pinakes bypassano sempre.
+`PermissionChecker::can(int $userId, int $clubId, string $perm): bool` centralizza i controlli (cache per request). Gli admin Pinakora bypassano sempre.
 
 **Privacy dei club**: `public` (visibile e apribile a tutti), `private` (visibile, adesione con approvazione), `invite` (solo con token di invito), `hidden` (invisibile nelle liste; accesso solo da link diretto per membri).
 

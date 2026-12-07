@@ -103,7 +103,7 @@ touch installer/database/migrations/migrate_0.4.0.sql
 **Step 2: Write the SQL**
 
 ```sql
--- Migration script for Pinakes 0.4.0
+-- Migration script for Pinakora 0.4.0
 -- Description: Add reading_status field to libri table
 
 -- Add new column
@@ -156,7 +156,7 @@ migrate_{VERSION}.sql
 ### SQL Guidelines
 
 ```sql
--- Migration script for Pinakes X.X.X
+-- Migration script for Pinakora X.X.X
 -- [Brief description of changes]
 
 -- 1. Adding columns
@@ -376,7 +376,7 @@ CREATE TABLE `update_logs` (
 **1. Create migration file** (`installer/database/migrations/migrate_0.4.0.sql`):
 
 ```sql
--- Migration script for Pinakes 0.4.0
+-- Migration script for Pinakora 0.4.0
 -- Adds favorites_count cache column to libri for performance
 
 ALTER TABLE libri

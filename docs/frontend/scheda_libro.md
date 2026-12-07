@@ -412,7 +412,7 @@ La pagina è **SEO-optimizzata**:
 
 ### **D: Posso leggere il libro online?**
 
-❌ No, Pinakes è solo per la **gestione dei prestiti fisici**. Non fornisce letture online.
+❌ No, Pinakora è solo per la **gestione dei prestiti fisici**. Non fornisce letture online.
 
 ### **D: Se il libro non ha descrizione?**
 

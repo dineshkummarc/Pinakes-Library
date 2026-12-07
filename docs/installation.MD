@@ -1,4 +1,4 @@
-# Installazione Pinakes - Guida Semplice
+# Installazione Pinakora - Guida Semplice
 
 > **Buone notizie!** L'installazione è **SEMPLICISSIMA** - Basta seguire 5 passi e il sistema funziona.
 
@@ -215,7 +215,7 @@ Dashboard
 
 ## Installazione Completata!
 
-**Congratulazioni!** Pinakes è ora online e pronto all'uso.
+**Congratulazioni!** Pinakora è ora online e pronto all'uso.
 
 ### Prossimi Passi Consigliati
 
@@ -279,5 +279,5 @@ tuodominio.it/
 ---
 
 *Ultimo aggiornamento: Giugno 2026*
-*App: Pinakes 0.7.17 — installer con selezione lingua (IT/EN/DE), 8 step (0-7)*
+*App: Pinakora 0.7.17 — installer con selezione lingua (IT/EN/DE), 8 step (0-7)*
 *Tempo lettura: 5 minuti | Tempo installazione: 15 minuti*

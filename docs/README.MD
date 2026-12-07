@@ -1,4 +1,4 @@
-# Pinakes - Guida Completa
+# Pinakora - Guida Completa
 
 > **Benvenuto!** Questo è il centro documentale di **Pinakes**, la soluzione completa e user-friendly per gestire la tua biblioteca scolastica, comunale o privata.
 
@@ -132,7 +132,7 @@ Quando un libro è già in prestito, gli utenti si mettono in coda:
 ### Modalità Catalogo (sola consultazione)
 ```
 Non ti servono i prestiti? Attiva la "Modalità Catalogo":
- Trasforma Pinakes in un catalogo di sola consultazione
+ Trasforma Pinakora in un catalogo di sola consultazione
  Nasconde tutte le funzionalità di prestito e prenotazione
    (pulsanti di richiesta, moduli di prenotazione, lista desideri)
  Semplifica anche la barra laterale admin (niente menu prestiti)
@@ -279,7 +279,7 @@ Esporta in:
  Leggi la guida correlata. Se ancora non è chiaro, chiedi all'amministratore del sistema.
 
 ### "Posso personalizzare i template email?"
-**Sì!** Pinakes include un editor WYSIWYG dei template email con tag dinamici per i dati di libro, utente e prestito. Vedi [Impostazioni](./settings.MD).
+**Sì!** Pinakora include un editor WYSIWYG dei template email con tag dinamici per i dati di libro, utente e prestito. Vedi [Impostazioni](./settings.MD).
 
 ### "Il sistema è sicuro?"
 **Sì!** Ha protezione CSRF, prepared statements, validazione input, HTTPS ready.
@@ -345,7 +345,7 @@ Scegli la tua guida in base a quello che devi fare:
 ## Struttura della Documentazione
 
 ```
- Pinakes - Guida Completa (Tu sei qui!)
+ Pinakora - Guida Completa (Tu sei qui!)
 │
 ├─  LIBRI (Gestione Catalogo)
 │  ├─ Guida Libri (indice principale)

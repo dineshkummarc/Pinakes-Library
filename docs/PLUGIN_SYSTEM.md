@@ -20,7 +20,7 @@ Benvenuto alla documentazione completa del sistema di plugin di Pinakes. Questo 
 
 ## Introduzione
 
-Il sistema di plugin di Pinakes permette di:
+Il sistema di plugin di Pinakora permette di:
 
 - Estendere i campi dei libri, autori ed editori
 - Aggiungere funzionalità al login
@@ -68,7 +68,7 @@ my-plugin/
 
 ### Pattern `wrapper.php` (plugin bundled)
 
-I plugin distribuiti con Pinakes (archives, discogs, oai-pmh-server, frbr-lrm, ncip-server, digital-library, scraping-pro, ...) usano un file `wrapper.php` come `main_file`. Il motivo:
+I plugin distribuiti con Pinakora (archives, discogs, oai-pmh-server, frbr-lrm, ncip-server, digital-library, scraping-pro, ...) usano un file `wrapper.php` come `main_file`. Il motivo:
 
 - `PluginManager::getPluginClassName('archives')` deriva il nome classe **senza namespace** (`ArchivesPlugin`), mentre la vera implementazione vive in un namespace (`App\Plugins\Archives\ArchivesPlugin`).
 - `wrapper.php` definisce una classe proxy globale (`class ArchivesPlugin { ... }`) che istanzia quella namespaced e inoltra `onInstall()`/`onActivate()`/`onDeactivate()`/`onUninstall()` e, tramite `__call()`, ogni altro metodo (es. `ensureSchema()`, `plannedHooks()`).
@@ -909,7 +909,7 @@ I plugin **NON POSSONO**:
 
 ## Aggiornamento Installazioni Esistenti
 
-Se hai un'installazione esistente di Pinakes e vuoi aggiungere il supporto ai plugin, segui questi passaggi:
+Se hai un'installazione esistente di Pinakora e vuoi aggiungere il supporto ai plugin, segui questi passaggi:
 
 ### Metodo 1: Esecuzione Migration SQL (Consigliato)
 
@@ -1134,7 +1134,7 @@ Quando segnali un bug, includi:
 
 ## Licenza
 
-Il sistema di plugin di Pinakes è distribuito con la stessa licenza dell'applicazione principale.
+Il sistema di plugin di Pinakora è distribuito con la stessa licenza dell'applicazione principale.
 
 ---
 
