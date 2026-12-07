@@ -1,7 +1,7 @@
 {
   "name": "pinakes",
   "version": "0.1.0",
-  "description": "Pinakes - Sistema open-source per la gestione di biblioteche",
+  "description": "Pinakora - Sistema open-source per la gestione di biblioteche",
   "main": "index.js",
   "scripts": {
     "test": "playwright test --config=tests/playwright.config.js",
