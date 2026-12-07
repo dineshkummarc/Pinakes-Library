@@ -980,7 +980,7 @@ final class StocktakeService
     /**
      * SQL: the DATETIME column $column as epoch seconds. Every stocktake
      * instant is written by the database clock (NOW(), CURRENT_TIMESTAMP),
-     * in the connection's time zone, which Pinakes leaves at the server
+     * in the connection's time zone, which Pinakora leaves at the server
      * default; MySQL converts it back with the same zone and its DST rules,
      * so the instant read is the instant written whatever app.timezone or
      * PHP's zone say, with one exception: a DATETIME carries no offset, so in
