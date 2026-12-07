@@ -2139,7 +2139,7 @@ HTACCESS;
         }
         try {
             $tokenHash = hash('sha256', 'installer:' . bin2hex(random_bytes(32)));
-            $deviceInfo = 'Pinakes installer';
+            $deviceInfo = 'Pinakora installer';
             $ip = $ipAddress !== '' ? substr($ipAddress, 0, 45) : null;
             $expiresAt = gmdate('Y-m-d H:i:s', time() + self::INSTALLER_SESSION_ROW_TTL);
             $stmt = $db->prepare('INSERT INTO user_sessions (utente_id, token_hash, device_info, ip_address, user_agent, expires_at) VALUES (?, ?, ?, ?, ?, ?)');

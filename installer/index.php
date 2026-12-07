@@ -591,7 +591,7 @@ function renderHeader($currentStep, $stepTitle) {
         <div class="installer-container">
             <div class="installer-hero">
                 <div class="brand-lockup">
-                    <img src="<?= $installerBasePath ?>/assets/brand/logo.png" alt="Pinakes logo" width="90" height="90" loading="lazy">
+                    <img src="<?= $installerBasePath ?>/assets/brand/logo.png" alt="Pinakora logo" width="90" height="90" loading="lazy">
                     <div class="brand-copy">
                         <p class="brand-title">Pinakes</p>
                         <p class="brand-subtitle"><?= __("Library Management System") ?></p>

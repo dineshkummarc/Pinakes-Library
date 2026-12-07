@@ -94,7 +94,7 @@ renderHeader(7, __('Installazione Completata'));
 
 <h2 class="step-title">🎉 <?= __("Installazione Completata!") ?></h2>
 <p class="step-description">
-    <?= __("Pinakes è stato installato con successo ed è pronto per essere utilizzato.") ?>
+    <?= __("Pinakora è stato installato con successo ed è pronto per essere utilizzato.") ?>
 </p>
 
 <div class="alert alert-success">
