@@ -79,16 +79,16 @@ Functional commit verified: `d9f36316b1ef39f409b5c3eff69e4c5b49613147`. All ten 
 
 | Workflow | Result | Run |
 | --- | --- | --- |
-| Code Quality | Passed | [40852924644](https://github.com/fabiodalez-dev/Pinakes/actions/runs/40852924644) |
-| Database Compatibility | Passed | [40852926691](https://github.com/fabiodalez-dev/Pinakes/actions/runs/40852926691) |
-| E2E Test Suite | Passed | [40852928999](https://github.com/fabiodalez-dev/Pinakes/actions/runs/40852928999) |
-| Test Database Migrations | Passed | [40852931140](https://github.com/fabiodalez-dev/Pinakes/actions/runs/40852931140) |
-| Real Upgrade (admin UI) | Passed | [40852933844](https://github.com/fabiodalez-dev/Pinakes/actions/runs/40852933844) |
-| Upgrade Smoke Test | Passed | [40852936293](https://github.com/fabiodalez-dev/Pinakes/actions/runs/40852936293) |
-| Deep Regression Gate | Passed | [40852939135](https://github.com/fabiodalez-dev/Pinakes/actions/runs/40852939135) |
-| Browser Compatibility and DAST | Passed | [40852941339](https://github.com/fabiodalez-dev/Pinakes/actions/runs/40852941339) |
-| Security and Supply Chain | Passed | [40852943720](https://github.com/fabiodalez-dev/Pinakes/actions/runs/40852943720) |
-| CodeQL Security Analysis | Passed | [40852947181](https://github.com/fabiodalez-dev/Pinakes/actions/runs/40852947181) |
+| Code Quality | Passed | [40852924644](https://github.com/dineshkummarc/Pinakes/actions/runs/40852924644) |
+| Database Compatibility | Passed | [40852926691](https://github.com/dineshkummarc/Pinakes/actions/runs/40852926691) |
+| E2E Test Suite | Passed | [40852928999](https://github.com/dineshkummarc/Pinakes/actions/runs/40852928999) |
+| Test Database Migrations | Passed | [40852931140](https://github.com/dineshkummarc/Pinakes/actions/runs/40852931140) |
+| Real Upgrade (admin UI) | Passed | [40852933844](https://github.com/dineshkummarc/Pinakes/actions/runs/40852933844) |
+| Upgrade Smoke Test | Passed | [40852936293](https://github.com/dineshkummarc/Pinakes/actions/runs/40852936293) |
+| Deep Regression Gate | Passed | [40852939135](https://github.com/dineshkummarc/Pinakes/actions/runs/40852939135) |
+| Browser Compatibility and DAST | Passed | [40852941339](https://github.com/dineshkummarc/Pinakes/actions/runs/40852941339) |
+| Security and Supply Chain | Passed | [40852943720](https://github.com/dineshkummarc/Pinakes/actions/runs/40852943720) |
+| CodeQL Security Analysis | Passed | [40852947181](https://github.com/dineshkummarc/Pinakes/actions/runs/40852947181) |
 
 The database matrix passed all 325 suites on MySQL 8.0/8.4 and MariaDB 10.11/11.4. The 0.9.0 E2E passed **230 circulation** and **253 cataloguing tests**, besides the general application suite. The deep regression passed **4/4 browser groups** and **5/5 localised installs**.
 
@@ -98,18 +98,18 @@ The results below refer only to the commits named; they are not claimed for late
 
 | Workflow on the fixes `3960c194` | Result | Run |
 | --- | --- | --- |
-| Code Quality | Passed | [40830554173](https://github.com/fabiodalez-dev/Pinakes/actions/runs/40830554173) |
-| E2E Test Suite | Passed | [40830557203](https://github.com/fabiodalez-dev/Pinakes/actions/runs/40830557203) |
-| Browser Compatibility and DAST | Passed | [40830559955](https://github.com/fabiodalez-dev/Pinakes/actions/runs/40830559955) |
-| Deep Regression Gate | Passed | [40830562699](https://github.com/fabiodalez-dev/Pinakes/actions/runs/40830562699) |
-| Database Compatibility | Passed | [40830565681](https://github.com/fabiodalez-dev/Pinakes/actions/runs/40830565681) |
-| Security and Supply Chain | Passed | [40830568665](https://github.com/fabiodalez-dev/Pinakes/actions/runs/40830568665) |
-| Real Upgrade | Passed | [40830571304](https://github.com/fabiodalez-dev/Pinakes/actions/runs/40830571304) |
-| Upgrade Smoke Test | Passed | [40830574075](https://github.com/fabiodalez-dev/Pinakes/actions/runs/40830574075) |
-| Test Database Migrations | Passed | [40830576583](https://github.com/fabiodalez-dev/Pinakes/actions/runs/40830576583) |
-| CodeQL | Passed | [40830579689](https://github.com/fabiodalez-dev/Pinakes/actions/runs/40830579689) |
+| Code Quality | Passed | [40830554173](https://github.com/dineshkummarc/Pinakes/actions/runs/40830554173) |
+| E2E Test Suite | Passed | [40830557203](https://github.com/dineshkummarc/Pinakes/actions/runs/40830557203) |
+| Browser Compatibility and DAST | Passed | [40830559955](https://github.com/dineshkummarc/Pinakes/actions/runs/40830559955) |
+| Deep Regression Gate | Passed | [40830562699](https://github.com/dineshkummarc/Pinakes/actions/runs/40830562699) |
+| Database Compatibility | Passed | [40830565681](https://github.com/dineshkummarc/Pinakes/actions/runs/40830565681) |
+| Security and Supply Chain | Passed | [40830568665](https://github.com/dineshkummarc/Pinakes/actions/runs/40830568665) |
+| Real Upgrade | Passed | [40830571304](https://github.com/dineshkummarc/Pinakes/actions/runs/40830571304) |
+| Upgrade Smoke Test | Passed | [40830574075](https://github.com/dineshkummarc/Pinakes/actions/runs/40830574075) |
+| Test Database Migrations | Passed | [40830576583](https://github.com/dineshkummarc/Pinakes/actions/runs/40830576583) |
+| CodeQL | Passed | [40830579689](https://github.com/dineshkummarc/Pinakes/actions/runs/40830579689) |
 
-The earlier 26-scenario suite, commit `d72fa1d4`, passed [Code Quality](https://github.com/fabiodalez-dev/Pinakes/actions/runs/40844504696) and the [MySQL 8.0/8.4 and MariaDB 10.11/11.4 matrix](https://github.com/fabiodalez-dev/Pinakes/actions/runs/40844508132).
+The earlier 26-scenario suite, commit `d72fa1d4`, passed [Code Quality](https://github.com/dineshkummarc/Pinakes/actions/runs/40844504696) and the [MySQL 8.0/8.4 and MariaDB 10.11/11.4 matrix](https://github.com/dineshkummarc/Pinakes/actions/runs/40844508132).
 
 ## Further product options
 

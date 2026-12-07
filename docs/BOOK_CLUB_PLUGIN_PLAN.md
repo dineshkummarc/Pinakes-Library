@@ -1,6 +1,6 @@
 # Piano di progettazione — Plugin Book Club per Pinakes
 
-> Documento di design per la [Discussion #138](https://github.com/fabiodalez-dev/Pinakes/discussions/138).
+> Documento di design per la [Discussion #138](https://github.com/dineshkummarc/Pinakes/discussions/138).
 > Obiettivo: un plugin di gestione della lettura collaborativa — non "un calendario con qualche commento" — che scali da un piccolo circolo di lettura a una grande rete bibliotecaria, attivando solo i moduli necessari.
 
 ---
