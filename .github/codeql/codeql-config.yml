@@ -1,4 +1,4 @@
-name: "Pinakes CodeQL config"
+name: "Pinakora CodeQL config"
 
 # Exclude vendored, built, and test-only JavaScript from analysis. These are
 # not application source we maintain, so their alerts are pure noise:

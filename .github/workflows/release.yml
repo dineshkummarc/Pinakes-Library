@@ -211,7 +211,7 @@ jobs:
             printf 'Expected local assets:\n%s\nActual local assets:\n%s\n' "$expected_assets" "$actual_assets" >&2
             exit 1
           fi
-          release_flags=(--verify-tag --draft --title "Pinakes $TAG_NAME" --notes-file releases/GITHUB_RELEASE_BODY.md)
+          release_flags=(--verify-tag --draft --title "Pinakora $TAG_NAME" --notes-file releases/GITHUB_RELEASE_BODY.md)
           if [[ "$TAG_NAME" == *-* ]]; then
             release_flags+=(--prerelease)
           fi
