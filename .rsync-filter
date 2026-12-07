@@ -1,5 +1,5 @@
 # ========================================
-# Pinakes - rsync Filter Rules
+# Pinakora - rsync Filter Rules
 # Used by build-release.sh to create distribution packages
 # CRITICAL: In rsync, INCLUDES must come BEFORE EXCLUDES
 # Format: + (include), - (exclude), processed in order

@@ -1,5 +1,5 @@
 # ========================================
-# Pinakes - Nginx Configuration Example
+# Pinakora - Nginx Configuration Example
 # ========================================
 #
 # This file shows how to configure Nginx for Pinakes.
@@ -37,7 +37,7 @@ server {
     # ========================================
     # Performance: gzip compression
     # ========================================
-    # Mirrors the public/.htaccess `# === Pinakes performance block ===` so
+    # Mirrors the public/.htaccess `# === Pinakora performance block ===` so
     # Nginx- and Apache-hosted installs behave identically. Brotli requires
     # the third-party ngx_brotli module — uncomment the gzip_static/brotli
     # blocks below if you've built nginx with those modules.
@@ -114,7 +114,7 @@ server {
     # here would waste a PHP-FPM worker per bot/scanner probe and fill
     # app logs with noise.
     #
-    # Caching strategy: Pinakes ships every CSS/JS/font reference with a
+    # Caching strategy: Pinakora ships every CSS/JS/font reference with a
     # ?v=X.Y.Z querystring busted at each release (see HtmlHelper::asset).
     # Versioned assets are therefore safe to mark immutable+1y — the URL
     # itself changes on every release, so stale caches never bite back.

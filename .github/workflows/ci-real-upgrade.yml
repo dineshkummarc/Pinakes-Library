@@ -1,6 +1,6 @@
 name: Real Upgrade (admin UI)
 
-# The only CI job that upgrades an installed Pinakes the way an operator does:
+# The only CI job that upgrades an installed Pinakora the way an operator does:
 # install a published release from its own installer, write data, upload the
 # candidate package through /admin/updates, and check what survived. The other
 # upgrade gate (ci-upgrade-smoke.yml) proves the schema path through Updater;
