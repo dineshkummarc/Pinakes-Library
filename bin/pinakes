@@ -3,12 +3,12 @@
 /**
  * Pinakora CLI — command dispatcher
  *
- * Usage: php bin/pinakes <command> [options]
+ * Usage: php bin/Pinakora <command> [options]
  *
  * Available commands:
  *   viaf:reconcile-all   Batch-reconcile authors against VIAF AutoSuggest
  *
- * Run: php bin/pinakes help
+ * Run: php bin/Pinakora help
  */
 
 declare(strict_types=1);
@@ -89,7 +89,7 @@ match ($command) {
     'viaf:reconcile-all' => cmd_viaf_reconcile_all($settings, $opts),
     'help', '--help', '-h' => cmd_help(),
     default => (function () use ($command): never {
-        fwrite(STDERR, "Unknown command: {$command}\nRun: php bin/pinakes help\n");
+        fwrite(STDERR, "Unknown command: {$command}\nRun: php bin/Pinakora help\n");
         exit(1);
     })(),
 };
@@ -102,7 +102,7 @@ function cmd_help(): void
     Pinakora CLI — v0.7.4
 
     Usage:
-      php bin/pinakes <command> [options]
+      php bin/Pinakora <command> [options]
 
     Commands:
       viaf:reconcile-all    Batch-reconcile authors without viaf_id against VIAF AutoSuggest
@@ -112,8 +112,8 @@ function cmd_help(): void
         --dry-run                     Preview matches without writing to DB
 
     Examples:
-      php bin/pinakes viaf:reconcile-all --confidence-threshold=0.85
-      php bin/pinakes viaf:reconcile-all --dry-run --limit=50
+      php bin/Pinakora viaf:reconcile-all --confidence-threshold=0.85
+      php bin/Pinakora viaf:reconcile-all --dry-run --limit=50
 
     HELP;
 }
