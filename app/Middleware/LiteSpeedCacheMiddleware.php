@@ -46,7 +46,7 @@ final class LiteSpeedCacheMiddleware implements MiddlewareInterface
         $response = $response->withoutHeader(LiteSpeedCache::MARKER_HEADER);
         if (!LiteSpeedCache::enabled()) {
             // An upstream LiteSpeed configuration may still have generic cache
-            // rules. Disabling the feature in Pinakes must therefore be an
+            // rules. Disabling the feature in Pinakora must therefore be an
             // explicit bypass, not merely the absence of a public-cache header.
             return $response->withHeader('X-LiteSpeed-Cache-Control', 'no-cache');
         }
