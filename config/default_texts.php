@@ -3,7 +3,7 @@
 return [
     'it_IT' => [
         'app' => [
-            'footer_description' => 'Il tuo sistema Pinakes per catalogare, gestire e condividere la tua collezione libraria.',
+            'footer_description' => 'Il tuo sistema Pinakora per catalogare, gestire e condividere la tua collezione libraria.',
         ],
         'contacts' => [
             'page_title' => 'Contattaci',
@@ -35,7 +35,7 @@ return [
     ],
     'en_US' => [
         'app' => [
-            'footer_description' => 'Your Pinakes system to catalog, manage, and share your book collection.',
+            'footer_description' => 'Your Pinakora system to catalog, manage, and share your book collection.',
         ],
         'contacts' => [
             'page_title' => 'Contact Us',
@@ -67,7 +67,7 @@ return [
     ],
     'fr_FR' => [
         'app' => [
-            'footer_description' => 'Votre système Pinakes pour cataloguer, gérer et partager votre collection de livres.',
+            'footer_description' => 'Votre système Pinakora pour cataloguer, gérer et partager votre collection de livres.',
         ],
         'contacts' => [
             'page_title' => 'Contactez-nous',
