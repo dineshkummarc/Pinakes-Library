@@ -248,7 +248,7 @@ VALUES
      'Archives (ISAD(G) / ISAAR(CPF))',
      'Gestione di materiale archivistico e fotografico secondo gli standard ISAD(G) e ISAAR(CPF). Modello gerarchico a 4 livelli, MARCXML round-trip, SRU endpoint.',
      '1.1.0', '', '',
-     'https://github.com/fabiodalez-dev/Pinakes/issues/103',
+     'https://github.com/dineshkummarc/Pinakes/issues/103',
      0,
      'archives',
      'wrapper.php',
