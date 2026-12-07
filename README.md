@@ -265,7 +265,7 @@ Automatic emails for:
 
 ### Archival Records — ISAD(G) + ISAAR(CPF)
 
-Shipped as the bundled **Archives** plugin (opt-in; activate from Admin → Plugins). Lets the same Pinakes install manage both a book catalogue *and* a hierarchical archive — fonds, series, files, items — according to the international archival standards used by public archives, historical societies, photographic collections, and academic repositories.
+Shipped as the bundled **Archives** plugin (opt-in; activate from Admin → Plugins). Lets the same Pinakora install manage both a book catalogue *and* a hierarchical archive — fonds, series, files, items — according to the international archival standards used by public archives, historical societies, photographic collections, and academic repositories.
 
 **Hierarchical archival description (ISAD(G) 2nd ed.)**
 - Four-level hierarchy: `fonds` → `series` → `file` → `item`. Each row is a standalone ISAD(G) record with `parent_id` chaining up to an arbitrary depth (real archives are usually 2-4 deep).
@@ -424,7 +424,7 @@ Implements the **SRU (Search/Retrieve via URL)** protocol, the HTTP-based succes
 **Client Mode** (import from external catalogs):
 - **Copy cataloging** from Z39.50/SRU servers (Library of Congress, OCLC, K10plus, SUDOC, national libraries)
 - **SBN Italia client** — Automatic metadata retrieval from Italian national library catalog
-- **BNF (Bibliothèque nationale de France) client** (v0.7.6+) — UNIMARC scraping from the BNF SRU endpoint with field mapping to Pinakes metadata (title, authors, publisher, ISBN, Dewey, subjects). Enable Z39 Server and add `sru.bnf.fr` as a source to start importing French bibliographic records.
+- **BNF (Bibliothèque nationale de France) client** (v0.7.6+) — UNIMARC scraping from the BNF SRU endpoint with field mapping to Pinakora metadata (title, authors, publisher, ISBN, Dewey, subjects). Enable Z39 Server and add `sru.bnf.fr` as a source to start importing French bibliographic records.
 - **UNIMARC parser** — Handles UNIMARC field codes (200, 210, 215, 700/701/702, 676 for Dewey) in addition to MARC21, so French + Italian + Swiss + Belgian + Quebecois catalogues are all consumable
 - **Dewey classification extraction**:
   - SBN: Parses Dewey codes from `classificazioneDewey` field (format: `335.4092 (19.) SISTEMI MARXIANI`)
@@ -454,7 +454,7 @@ curl "http://yoursite.com/api/sru?operation=searchRetrieve&query=bath.isbn=97888
 ### 3. API Book Scraper (`api-book-scraper-v1.1.3.zip`)
 - **External API integration** for ISBN enrichment
 - **Custom endpoint configuration** (URL, headers, auth)
-- **Response mapping** to Pinakes schema
+- **Response mapping** to Pinakora schema
 - **Retry logic** with exponential backoff
 - **Error logging** and debugging tools
 
@@ -476,8 +476,8 @@ Complete Dewey Decimal Classification management system with multilingual suppor
 - **Validation engine** — Checks code format (XXX.XXXX), hierarchy consistency, and duplicate detection
 
 **Data Exchange**:
-- **JSON import/export** — Backup and restore classification data for manual editing or exchange with other Pinakes installations
-- **Cross-installation sharing** — Export your customized Dewey database and import it into another Pinakes instance
+- **JSON import/export** — Backup and restore classification data for manual editing or exchange with other Pinakora installations
+- **Cross-installation sharing** — Export your customized Dewey database and import it into another Pinakora instance
 - **Merge capability** — Import external classifications while preserving existing entries
 
 **Automatic Dewey Scraping**:
@@ -545,7 +545,7 @@ Exposes the book catalogue as **BIBFRAME 2.0** Linked Data per the Library of Co
 
 ### 11. OpenURL Resolver (`openurl-resolver`)
 
-**Z39.88-2004 OpenURL** resolver — bridges Pinakes to bibliographic reference managers.
+**Z39.88-2004 OpenURL** resolver — bridges Pinakora to bibliographic reference managers.
 
 - **Endpoint**: `GET /openurl?rft.isbn=…` accepts standard OpenURL ContextObjects and redirects to the matching book page (or returns 404 if no match)
 - **COinS metadata** — Every public book page embeds a `<span class="Z3988" title="ctx_ver=Z39.88-2004…">` so reference managers can capture the citation with one click
@@ -557,7 +557,7 @@ Exposes the book catalogue as **BIBFRAME 2.0** Linked Data per the Library of Co
 **ANSI/NISO Z39.99-2014 ResourceSync** — large-scale dataset synchronisation for harvester partners.
 
 - **Endpoints**: `/.well-known/resourcesync`, `/resourcesync/capabilitylist.xml`, `/resourcesync/resourcelist.xml`, `/resourcesync/changelist.xml`
-- **Use cases**: bulk-mirror Pinakes catalogue to a partner system, periodic differential sync, large-scale Linked-Data harvesting
+- **Use cases**: bulk-mirror Pinakora catalogue to a partner system, periodic differential sync, large-scale Linked-Data harvesting
 - **Pairs with**: OAI-PMH (record-level) and SRU (query-time) for a three-layer interop stack
 
 ### 13. Music Scraper (`discogs`)
@@ -680,9 +680,9 @@ sudo nginx -t && sudo systemctl reload nginx
 
 ## Contributing & License
 
-Contributions, issues, and feature requests are welcome via GitHub pull requests. Pinakes is released under the **GNU General Public License v3.0** (see [LICENSE](LICENSE)).
+Contributions, issues, and feature requests are welcome via GitHub pull requests. Pinakora is released under the **GNU General Public License v3.0** (see [LICENSE](LICENSE)).
 
-If Pinakes helps your library, please ⭐ the repository!
+If Pinakora helps your library, please ⭐ the repository!
 
 ---
 
@@ -710,6 +710,6 @@ If Pinakes helps your library, please ⭐ the repository!
 
 ## Support
 
-If you find Pinakes useful, consider supporting the project:
+If you find Pinakora useful, consider supporting the project:
 
 <a href="https://buymeacoffee.com/fabiodalez" target="_blank" rel="noopener noreferrer"><img src="https://cdn.buymeacoffee.com/buttons/v2/default-yellow.png" alt="Buy Me A Coffee" height="50"></a>
