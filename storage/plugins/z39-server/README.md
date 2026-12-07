@@ -1,6 +1,6 @@
 # Z39.50/SRU Server Plugin
 
-Plugin per Pinakes che implementa un server SRU (Search/Retrieve via URL) completo per esporre il catalogo bibliografico tramite protocollo standard.
+Plugin per Pinakora che implementa un server SRU (Search/Retrieve via URL) completo per esporre il catalogo bibliografico tramite protocollo standard.
 
 ## Descrizione
 
@@ -540,4 +540,4 @@ Questo plugin è rilasciato sotto la stessa licenza di Pinakes.
 
 **Autore:** Biblioteca
 **Versione:** 1.1.0
-**Requisiti:** PHP 7.4+, Pinakes 1.0.0+
+**Requisiti:** PHP 7.4+, Pinakora 1.0.0+

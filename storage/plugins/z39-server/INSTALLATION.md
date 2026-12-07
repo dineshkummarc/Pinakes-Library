@@ -4,7 +4,7 @@
 
 Prima di installare il plugin, assicurati di avere:
 
-- ✅ Pinakes versione 0.4.0 o superiore
+- ✅ Pinakora versione 0.4.0 o superiore
 - ✅ PHP 7.4 o superiore
 - ✅ MySQL 5.7 o superiore / MariaDB 10.2 o superiore
 - ✅ Accesso come amministratore al pannello di Pinakes

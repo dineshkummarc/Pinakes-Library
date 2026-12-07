@@ -5,7 +5,7 @@ declare(strict_types=1);
 namespace Z39Server;
 
 /**
- * Bidirectional UNIMARC ↔ Pinakes `libri` mapper — issue #133 (REICAT/SBN).
+ * Bidirectional UNIMARC ↔ Pinakora `libri` mapper — issue #133 (REICAT/SBN).
  *
  * Two directions:
  *   • toUnimarcXml(): serialises a libri record to a standalone UNIMARC

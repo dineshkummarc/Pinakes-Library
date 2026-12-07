@@ -15,7 +15,7 @@ require_once __DIR__ . '/SbnClient.php';
  *
  * The servers on offer are the SRU servers configured in the plugin, a few
  * national catalogues (SBN through its own API, Library of Congress, BnF,
- * DNB, K10plus) and this installation's own SRU server; another Pinakes is
+ * DNB, K10plus) and this installation's own SRU server; another Pinakora is
  * added like any SRU server (its /api/sru, MARCXML). Records are read with the
  * shared MARC library and written by the MARC bulk importer, with its
  * duplicate check (ISBN-13, ISBN-10, EAN) and its cover download (856).
