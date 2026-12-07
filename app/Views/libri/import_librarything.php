@@ -239,7 +239,7 @@ unset($workspaceHeader);
                     <div class="hidden border-t border-gray-200">
                         <div class="p-6 overflow-x-auto">
                             <p class="text-sm text-gray-600 mb-4">
-                                <?= __("LibraryThing esporta i dati in formato TSV (Tab-Separated Values). Pinakes riconosce automaticamente questi campi:") ?>
+                                <?= __("LibraryThing esporta i dati in formato TSV (Tab-Separated Values). Pinakora riconosce automaticamente questi campi:") ?>
                             </p>
                             <table class="w-full text-sm">
                                 <thead class="bg-gray-50 border-b border-gray-200">

@@ -1015,7 +1015,7 @@ unset($workspaceHeader);
             syntax: 'marcxml',
             indexes: { isbn: 'isbn' }
         },
-        // Another Pinakes installation: its SRU server answers at /api/sru
+        // Another Pinakora installation: its SRU server answers at /api/sru
         // with MARCXML records that carry the cover in 856. Replace the host.
         pinakes: {
             name: '[Pinakes] ' + <?= json_encode(__('Altra installazione Pinakes'), JSON_HEX_TAG | JSON_HEX_AMP | JSON_HEX_APOS | JSON_HEX_QUOT) ?>,

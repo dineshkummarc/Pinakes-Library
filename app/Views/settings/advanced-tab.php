@@ -596,7 +596,7 @@ use App\Support\HtmlHelper;
           <i class="fas fa-book-reader text-gray-500"></i>
           <?= __("Modalità Catalogo") ?>
         </h2>
-        <p class="text-sm text-gray-600"><?= __("Trasforma Pinakes in un catalogo di sola consultazione") ?></p>
+        <p class="text-sm text-gray-600"><?= __("Trasforma Pinakora in un catalogo di sola consultazione") ?></p>
         <div class="bg-amber-50 border border-amber-200 rounded-xl p-4">
           <div class="flex items-start gap-2">
             <i class="fas fa-exclamation-triangle text-amber-600 mt-0.5"></i>

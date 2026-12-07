@@ -774,7 +774,7 @@ async function createBackup() {
 async function startUpdate(version) {
     const result = await Swal.fire({
         title: <?= json_encode(__("Conferma aggiornamento"), JSON_HEX_TAG) ?>,
-        text: <?= json_encode(__("Stai per aggiornare Pinakes alla versione"), JSON_HEX_TAG) ?> + ` v${version}. ` + <?= json_encode(__("Verrà creato automaticamente un backup prima dell'aggiornamento."), JSON_HEX_TAG) ?>,
+        text: <?= json_encode(__("Stai per aggiornare Pinakora alla versione"), JSON_HEX_TAG) ?> + ` v${version}. ` + <?= json_encode(__("Verrà creato automaticamente un backup prima dell'aggiornamento."), JSON_HEX_TAG) ?>,
         icon: 'warning',
         showCancelButton: true,
         confirmButtonText: <?= json_encode(__("Aggiorna"), JSON_HEX_TAG) ?>,
