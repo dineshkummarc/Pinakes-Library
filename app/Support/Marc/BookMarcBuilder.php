@@ -289,7 +289,7 @@ final class BookMarcBuilder
      * A 606 is a topical subject, so another catalogue's 606 $2 local stays a
      * keyword on re-import (UnimarcLibriMapper). Every UNIMARC writer of this
      * application (this builder, the SRU server's UNIMARC/XML formatter) uses
-     * it, so a Pinakes-to-Pinakes copy keeps the genre. Null without a genre.
+     * it, so a Pinakes-to-Pinakora copy keeps the genre. Null without a genre.
      *
      * @return array{0: string, 1: string, 2: string, 3: list<array{0: string, 1: string}>}|null
      */

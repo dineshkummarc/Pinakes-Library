@@ -133,7 +133,7 @@ class IcsGenerator
     {
         $ics = $this->icsLine('BEGIN:VCALENDAR');
         $ics .= $this->icsLine('VERSION:2.0');
-        $ics .= $this->icsLine('PRODID:-//Pinakes Library//Calendar//IT');
+        $ics .= $this->icsLine('PRODID:-//Pinakora Library//Calendar//IT');
         $ics .= $this->icsLine('CALSCALE:GREGORIAN');
         $ics .= $this->icsLine('METHOD:PUBLISH');
         $ics .= $this->icsLine('X-WR-CALNAME:' . $this->escapeIcs($this->calendarName));
