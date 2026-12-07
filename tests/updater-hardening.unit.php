@@ -35,11 +35,11 @@ $isApiUrl = $ref->getMethod('isApiUrl');
 $call = static fn(string $url): bool => (bool) $isApiUrl->invoke($updater, $url);
 
 // 1. The API host is the only one that may carry the token.
-$check($call('https://api.github.com/repos/fabiodalez-dev/Pinakes/releases/latest') === true,
+$check($call('https://api.github.com/repos/dineshkummarc/Pinakes/releases/latest') === true,
     'api.github.com => true');
 
 // 2. The release "download" host (github.com) must stay anonymous.
-$check($call('https://github.com/fabiodalez-dev/Pinakes/releases/download/v1/pinakes.zip') === false,
+$check($call('https://github.com/dineshkummarc/Pinakes/releases/download/v1/pinakes.zip') === false,
     'github.com (download) => false');
 
 // 3. The CDN the download redirects to must stay anonymous.

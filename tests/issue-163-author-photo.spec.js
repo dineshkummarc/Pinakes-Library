@@ -127,7 +127,7 @@ test.describe('#163 — author photo lifecycle (CodeRabbit-hardened)', () => {
     // phase). The pasted URL must be downloaded server-side, not kept verbatim:
     // the app CSP img-src does not allow-list external hosts, so a raw external
     // <img src> would silently not render.
-    const ext = 'https://raw.githubusercontent.com/fabiodalez-dev/Pinakes/main/docs/catalog.png';
+    const ext = 'https://raw.githubusercontent.com/dineshkummarc/Pinakes/main/docs/catalog.png';
     await openEdit();
     await page.fill('#foto_url', ext);
     await saveEdit();
