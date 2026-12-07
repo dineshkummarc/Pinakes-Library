@@ -1,6 +1,6 @@
 # Book Club — plugin Pinakes
 
-Motore di **lettura collaborativa** per Pinakora (Discussion [#138](https://github.com/fabiodalez-dev/Pinakes/discussions/138)).
+Motore di **lettura collaborativa** per Pinakora (Discussion [#138](https://github.com/dineshkummarc/Pinakes/discussions/138)).
 Implementa le **Fasi 1-4** del piano di progettazione [`docs/BOOK_CLUB_PLUGIN_PLAN.md`](../../../docs/BOOK_CLUB_PLUGIN_PLAN.md):
 il nucleo (Fase 1) più **16 moduli attivabili per club** (auto-discovery da `src/Modules/*Module.php`,
 checkbox nel form admin del club).

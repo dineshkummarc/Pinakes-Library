@@ -6,7 +6,7 @@
   "changelog": "v1.0.0 (Pinakes 0.7.14 — issue #134): modello Work/Expression FRBR-LRM. Tabelle opere, espressioni. ALTER libri ADD opera_id, espressione_id (FK nullable, idempotente via INFORMATION_SCHEMA guard). CRUD admin /admin/opere, CRUD espressioni legate all'opera, attach-to-opera sul form libro con autocomplete, pagina pubblica /opera/{slug}. Predisposto per il cross-link con reicat-sbn (opere.sbn_work_bid) e rda-registry (output Work/Expression JSON-LD).",
   "author": "Fabiodalez",
   "author_url": "",
-  "plugin_url": "https://github.com/fabiodalez-dev/Pinakes/issues/134",
+  "plugin_url": "https://github.com/dineshkummarc/Pinakes/issues/134",
   "main_file": "wrapper.php",
   "requires_php": "8.1",
   "requires_app": "0.7.36-rc.1",

@@ -4,13 +4,13 @@
 
 Supported SRU operations: `explain` (server description + indexes), `searchRetrieve` (CQL → MARCXML, max 50 records per page), `scan` (stub diagnostic). Supported CQL subset: `title="…"`, `reference="…"`, `level="fonds|series|file|item"`, `anywhere="…"` (full-text via the existing FULLTEXT index), joined with `AND`. Unsupported operators (`OR`, `NOT`, `PROX`) return SRU diagnostic 10.
 
-Tracks issue [#103](https://github.com/fabiodalez-dev/Pinakes/issues/103).
+Tracks issue [#103](https://github.com/dineshkummarc/Pinakes/issues/103).
 
 ## Why this plugin
 
 Pinakes today models a flat bibliographic record (`libri` — ISBN/EAN/Dewey). Institutions that hold **archival material** (fonds, series, files, items) and **photographic collections** need a different, hierarchical model — standardised internationally as [ISAD(G)](https://www.ica.org/en/isadg-general-international-standard-archival-description-second-edition) for descriptions and [ISAAR(CPF)](https://www.ica.org/en/isaar-cpf-international-standard-archival-authority-record-corporate-bodies-persons-and-families-2nd) for authority records (persons / corporate bodies / families).
 
-The canonical real-world mapping of ISAD(G) onto a MARC-like serialisation comes from the [ABA archive format](https://github.com/fabiodalez-dev/Pinakes/issues/103) (Arbejderbevægelsens Bibliotek og Arkiv, Copenhagen) — designed by Hans Uwe Petersen and Reindex, drawing inspiration from the Swedish ARKIS II. This plugin adopts the same field crosswalk so future MARCXML import/export is a mechanical translation.
+The canonical real-world mapping of ISAD(G) onto a MARC-like serialisation comes from the [ABA archive format](https://github.com/dineshkummarc/Pinakes/issues/103) (Arbejderbevægelsens Bibliotek og Arkiv, Copenhagen) — designed by Hans Uwe Petersen and Reindex, drawing inspiration from the Swedish ARKIS II. This plugin adopts the same field crosswalk so future MARCXML import/export is a mechanical translation.
 
 ## Data model (skeleton)
 

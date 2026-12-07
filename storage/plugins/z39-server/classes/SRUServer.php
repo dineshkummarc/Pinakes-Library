@@ -147,7 +147,7 @@ class SRUServer
         'bath'    => 'http://zing.z3950.org/cql/bath/2.0/',
         'cql'     => 'info:srw/cql-context-set/1/cql-v1.2',
         // Local, Pinakes-specific indexes (shelf, availability, inventory).
-        'library' => 'https://github.com/fabiodalez-dev/Pinakes/cql-context-set/library/1.0',
+        'library' => 'https://github.com/dineshkummarc/Pinakes/cql-context-set/library/1.0',
     ];
 
     /**
