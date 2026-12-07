@@ -572,7 +572,7 @@ $(cat "${OUTPUT_DIR}/pinakes-v${version}.zip.sha256")
 ## 🆘 Support
 
 For issues and support, visit:
-- GitHub Issues: https://github.com/fabiodalez-dev/pinakes/issues
+- GitHub Issues: https://github.com/dineshkummarc/Pinakes/issues
 
 ---
 
