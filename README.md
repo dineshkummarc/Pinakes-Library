@@ -27,7 +27,7 @@ Pinakes is a self-hosted, full-featured ILS for schools, municipalities, and pri
 
 ## What's New in v0.9.6
 
-**A security release, and films catalogued as films.** Everything a full security audit of 0.9.5 confirmed is fixed, each with a regression test ([#536](https://github.com/fabiodalez-dev/Pinakes/pull/536), [#537](https://github.com/fabiodalez-dev/Pinakes/pull/537), [#538](https://github.com/fabiodalez-dev/Pinakes/pull/538)): the installer's reinstall door, staff permissions on translations, accounts and the loan desk, rate limits, SSRF and redirect checks, and a strict Content Security Policy with no inline handlers. Public API keys are now stored as a SHA-256 hash and shown once at creation. The `dvd` media type becomes "Film e video", with running time, cast, subtitles, age rating and region code, film citations and MARC 21/UNIMARC export ([#539](https://github.com/fabiodalez-dev/Pinakes/issues/539)). Migration `migrate_0.9.6.sql` prepares `api_keys` for the hashes and adds the five film columns of `libri`. Behaviour changes: existing API keys keep working but only their prefix can be shown, HSTS is opt-in (Settings → Advanced), `UPGRADE_PASSWORD` for the manual upgrade needs at least 10 characters, and the public API no longer returns `note_varie` or the reviewer's `utente.id`. Full details in **[CHANGELOG.md](CHANGELOG.md)**.
+**A security release, and films catalogued as films.** Everything a full security audit of 0.9.5 confirmed is fixed, each with a regression test ([#536](https://github.com/dineshkummarc/Pinakes/pull/536), [#537](https://github.com/dineshkummarc/Pinakes/pull/537), [#538](https://github.com/dineshkummarc/Pinakes/pull/538)): the installer's reinstall door, staff permissions on translations, accounts and the loan desk, rate limits, SSRF and redirect checks, and a strict Content Security Policy with no inline handlers. Public API keys are now stored as a SHA-256 hash and shown once at creation. The `dvd` media type becomes "Film e video", with running time, cast, subtitles, age rating and region code, film citations and MARC 21/UNIMARC export ([#539](https://github.com/dineshkummarc/Pinakes/issues/539)). Migration `migrate_0.9.6.sql` prepares `api_keys` for the hashes and adds the five film columns of `libri`. Behaviour changes: existing API keys keep working but only their prefix can be shown, HSTS is opt-in (Settings → Advanced), `UPGRADE_PASSWORD` for the manual upgrade needs at least 10 characters, and the public API no longer returns `note_varie` or the reviewer's `utente.id`. Full details in **[CHANGELOG.md](CHANGELOG.md)**.
 
 ---
 
@@ -55,7 +55,7 @@ Highlights of the two releases before the current one are below; the README neve
 
 ### v0.9.5
 
-**Loans and reservations, audited with 120 new browser scenarios.** A book whose reader is late can be reserved as a place in the queue, the staff page to edit a reservation works again, staff can cancel a loan booked for a later date, and a closure deleted by mistake can give back the days it added to the loans ([#533](https://github.com/fabiodalez-dev/Pinakes/pull/533)). Mobile API 1.12.1. No migration. Full details in **[CHANGELOG.md](CHANGELOG.md)**.
+**Loans and reservations, audited with 120 new browser scenarios.** A book whose reader is late can be reserved as a place in the queue, the staff page to edit a reservation works again, staff can cancel a loan booked for a later date, and a closure deleted by mistake can give back the days it added to the loans ([#533](https://github.com/dineshkummarc/Pinakes/pull/533)). Mobile API 1.12.1. No migration. Full details in **[CHANGELOG.md](CHANGELOG.md)**.
 
 ### v0.9.4
 
@@ -301,17 +301,17 @@ Shipped as the bundled **Archives** plugin (opt-in; activate from Admin → Plug
 **SRU 1.2 read-only endpoint**
 - `GET /api/archives/sru` — supports `explain`, `searchRetrieve` (CQL subset: `title`, `reference`, `level`, `anywhere`, joined with `AND`), and `scan` stub. External catalogues (Reindex, Koha, ARKIS, BNF) can federate-search the archive using MARCXML records.
 
-**IIIF Presentation 3.0** ([#123](https://github.com/fabiodalez-dev/Pinakes/issues/123), v0.7.6+)
+**IIIF Presentation 3.0** ([#123](https://github.com/dineshkummarc/Pinakes/issues/123), v0.7.6+)
 - `GET /archives/{id}/manifest.json` returns a standards-compliant IIIF Presentation 3.0 manifest for every archival unit, exposing attached digitised documents as `Canvas` items with painting `Annotation`s. Works out of the box with **Universal Viewer**, **Mirador**, and any other IIIF-compatible viewer.
 - `GET /archives/collection.json` and `GET /archives/{id}/collection.json` emit IIIF Collection documents for the root fonds list and per-unit sub-collections.
 - The manifest's `seeAlso` block points to every alternative serialisation (Dublin Core, EAD3, METS, RiC-O, OAI-PMH record, ARK identifier) so an IIIF-aware client can discover the full graph of metadata representations with no second discovery round-trip.
 
-**RiC-O JSON-LD** (Records in Contexts Ontology, ICA 2023 — [#122](https://github.com/fabiodalez-dev/Pinakes/issues/122), v0.7.7+)
+**RiC-O JSON-LD** (Records in Contexts Ontology, ICA 2023 — [#122](https://github.com/dineshkummarc/Pinakes/issues/122), v0.7.7+)
 - `GET /archives/{id}/ric.json` and `GET /archives/agents/{id}/ric.json` emit RiC-O JSON-LD for archival units and authority records — the linked-data successor to ISAD(G)/ISAAR. Each role on `archival_unit_authority` maps to a typed predicate (`ric:isCreatorOf`, `ric:isOrWasCustodianOf`, `ric:isSubjectOf`, `ric:isAddresseeOf`, `ric:isAssociatedWith`).
 - `GET /archives/collection.ric.json` emits a synthetic `ric:RecordSet` aggregating all top-level fonds, suitable for harvesting by Europeana, ArchivesPortalEurope, and the ICA aggregator.
 - `owl:sameAs` URIs are gathered transparently from the `viaf-authority` plugin's authority links and filtered through a strict scheme allow-list (`http(s)`, `urn`, `ark`, `info`, `doi`) before emission.
 
-**AtoM ISAD(G) area labels** ([#121](https://github.com/fabiodalez-dev/Pinakes/issues/121), v0.7.6+)
+**AtoM ISAD(G) area labels** ([#121](https://github.com/dineshkummarc/Pinakes/issues/121), v0.7.6+)
 - The admin UI and public display now use the canonical ISAD(G) area names (`Identity area`, `Context area`, `Content and structure area`, `Conditions of access and use area`, `Allied materials area`, `Notes area`), so records are immediately recognisable to users coming from AtoM or other archival catalogue software.
 
 **ARK persistent identifiers + rightsstatements.org** (v0.7.x)
@@ -565,7 +565,7 @@ Exposes the book catalogue as **BIBFRAME 2.0** Linked Data per the Library of Co
 Multi-source music metadata scraping for CDs, LPs, vinyls, cassettes, and other physical music media.
 
 - **Sources**: Discogs (barcode + title lookup), MusicBrainz + Cover Art Archive (fallback by barcode), Deezer (HD jackets)
-- **Catalog-number support** — Accepts Cat# identifiers (e.g. `DGG 477 8761`) in addition to barcodes ([#101](https://github.com/fabiodalez-dev/Pinakes/issues/101))
+- **Catalog-number support** — Accepts Cat# identifiers (e.g. `DGG 477 8761`) in addition to barcodes ([#101](https://github.com/dineshkummarc/Pinakes/issues/101))
 - **Rich metadata**: artist, album, label, year, tracklist with durations, genre, country of pressing
 - **Bulk enrichment** — Re-scrape all music records in one click from Admin → Books → Music
 
@@ -616,7 +616,7 @@ The books the library is looking for, and donations to fill the gaps.
 
 ### 19. Book Club (`book-club`)
 
-Reading groups run inside the library ([Discussion #138](https://github.com/fabiodalez-dev/Pinakes/discussions/138)).
+Reading groups run inside the library ([Discussion #138](https://github.com/dineshkummarc/Pinakes/discussions/138)).
 
 - **Clubs**: several clubs, each with members and roles, public or private
 - **Book workflow**: proposed → voting → chosen → reading → discussion → concluded → archive, with proposals taken from the catalogue
@@ -673,8 +673,8 @@ sudo nginx -t && sudo systemctl reload nginx
 ## Support & Contact
 
 - **Email**: [pinakes@fabiodalez.it](mailto:pinakes@fabiodalez.it)
-- **Issues**: [GitHub Issues](https://github.com/fabiodalez-dev/pinakes/issues)
-- **Discussions**: [GitHub Discussions](https://github.com/fabiodalez-dev/pinakes/discussions)
+- **Issues**: [GitHub Issues](https://github.com/dineshkummarc/Pinakes/issues)
+- **Discussions**: [GitHub Discussions](https://github.com/dineshkummarc/Pinakes/discussions)
 
 ---
 
