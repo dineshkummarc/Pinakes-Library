@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="./public/assets/brand/social.jpg" alt="Pinakes - Library Management System" width="800">
+  <img src="./public/assets/brand/social.jpg" alt="Pinakora - Library Management System" width="800">
 </p>
 
 # Pinakes
@@ -7,9 +7,9 @@
 > **Open-Source Integrated Library System**
 > License: GPL-3  |  Languages: Italian, English, French, German
 
-Pinakes is a self-hosted, full-featured ILS for schools, municipalities, and private collections. It focuses on automation, extensibility, and a usable public catalog without requiring a web team.
+Pinakora is a self-hosted, full-featured ILS for schools, municipalities, and private collections. It focuses on automation, extensibility, and a usable public catalog without requiring a web team.
 
-📱 **Pinakes ships with a free companion [Android app](https://github.com/fabiodalez-dev/Pinakes-Android).** Enable the bundled Mobile API plugin, point the app at your instance URL, and your members can browse the catalog, check real availability, borrow &amp; reserve, read ebooks / listen to audiobooks, and manage their loans from the phone.
+📱 **Pinakora ships with a free companion [Android app](https://github.com/fabiodalez-dev/Pinakes-Android).** Enable the bundled Mobile API plugin, point the app at your instance URL, and your members can browse the catalog, check real availability, borrow &amp; reserve, read ebooks / listen to audiobooks, and manage their loans from the phone.
 
 [![Version](https://img.shields.io/badge/dynamic/json?url=https%3A%2F%2Fraw.githubusercontent.com%2Ffabiodalez-dev%2FPinakes%2Fmain%2Fversion.json&query=%24.version&label=version&style=for-the-badge&color=0ea5e9)](version.json)
 [![Installer Ready](https://img.shields.io/badge/one--click_install-ready-22c55e?style=for-the-badge&logo=azurepipelines&logoColor=white)](installer)
@@ -100,7 +100,7 @@ All frontend assets are precompiled. Works on shared hosting. No Composer or bui
 
 ## What It Does
 
-Pinakes provides cataloging, circulation, a self-service public frontend, and REST APIs out of the box. It ships with precompiled frontend assets and a guided installer so you can deploy quickly on standard LAMP hosting.
+Pinakora provides cataloging, circulation, a self-service public frontend, and REST APIs out of the box. It ships with precompiled frontend assets and a guided installer so you can deploy quickly on standard LAMP hosting.
 
 ---
 
@@ -636,7 +636,7 @@ Works and expressions on top of the catalogue, after the IFLA Library Reference 
 
 ### 21. Mobile API (`mobile-api`)
 
-The versioned REST/JSON API (`/api/v1`) behind the [Pinakes Android app](https://github.com/fabiodalez-dev/Pinakes-Android).
+The versioned REST/JSON API (`/api/v1`) behind the [Pinakora Android app](https://github.com/fabiodalez-dev/Pinakes-Android).
 
 - **Coverage**: discovery, per-device token authentication, catalogue search, loans and reservations, wishlist, profile, messages, periodicals, archives and desiderata
 - **Push notifications** through UnifiedPush, vendor-neutral
@@ -663,8 +663,8 @@ Works out of the box. Two `.htaccess` files handle routing:
 Copy `.nginx.conf.example` to your Nginx sites directory:
 ```bash
 sudo cp .nginx.conf.example /etc/nginx/sites-available/pinakes
-sudo nano /etc/nginx/sites-available/pinakes  # Edit server_name, root, PHP-FPM
-sudo ln -s /etc/nginx/sites-available/pinakes /etc/nginx/sites-enabled/
+sudo nano /etc/nginx/sites-available/Pinakora  # Edit server_name, root, PHP-FPM
+sudo ln -s /etc/nginx/sites-available/Pinakora /etc/nginx/sites-enabled/
 sudo nginx -t && sudo systemctl reload nginx
 ```
 
