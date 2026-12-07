@@ -2,7 +2,7 @@
 declare(strict_types=1);
 
 /**
- * Mobile API 1.10.0 (Pinakes 0.9.0): what the Android app reads and the
+ * Mobile API 1.10.0 (Pinakora 0.9.0): what the Android app reads and the
  * server did not send.
  *
  *   A. GET /me carries patron_type (id, code, name): the reader's own type,

@@ -177,7 +177,7 @@ $check(str_contains($dcXml, '<dc:publisher>Archivio Storico Test</dc:publisher>'
 $configReflection = new ReflectionClass(\App\Support\ConfigStore::class);
 $runtimeCache = $configReflection->getProperty('runtimeCache');
 $previousRuntimeCache = $runtimeCache->getValue();
-$runtimeCache->setValue(null, ['app' => ['name' => 'Pinakes Test Repository']]);
+$runtimeCache->setValue(null, ['app' => ['name' => 'Pinakora Test Repository']]);
 $dcFallbackXml = (string) $buildDc->invoke($instance, [
     'constructed_title' => 'Fallback publisher collection',
     'reference_code' => 'TEST-DC-002',
@@ -185,7 +185,7 @@ $dcFallbackXml = (string) $buildDc->invoke($instance, [
     'level' => 'file',
 ], []);
 $runtimeCache->setValue(null, $previousRuntimeCache);
-$check(str_contains($dcFallbackXml, '<dc:publisher>Pinakes Test Repository</dc:publisher>'), 'Dublin Core falls back to configured app name as publisher');
+$check(str_contains($dcFallbackXml, '<dc:publisher>Pinakora Test Repository</dc:publisher>'), 'Dublin Core falls back to configured app name as publisher');
 
 echo "\nClass reflection — DI contract:\n";
 $ctor = $reflection->getConstructor();

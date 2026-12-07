@@ -272,7 +272,7 @@ test.describe.serial('0.9.0 with nothing configured behaves as 0.8.9', () => {
       F.dbQuery(`INSERT INTO system_settings (category, setting_key, setting_value) VALUES
         ('email','type','smtp'),('email','driver_mode','smtp'),('email','smtp_host','localhost'),('email','smtp_port','1025'),
         ('email','smtp_security',''),('email','smtp_username',''),('email','smtp_password',''),
-        ('email','from_email','test@biblioteca.local'),('email','from_name','Pinakes Test')
+        ('email','from_email','test@biblioteca.local'),('email','from_name','Pinakora Test')
         ON DUPLICATE KEY UPDATE setting_value=VALUES(setting_value)`);
       clearConfigCache();
       // Saving through the app invalidates the web server's settings cache too.

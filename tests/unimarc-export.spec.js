@@ -147,7 +147,7 @@ test.describe.serial('UNIMARC direct download — v0.7.4 (17 tests)', () => {
         expect(body).toContain('tag="200"');
     });
 
-    test('8. Response contains UNIMARC field 801 (Pinakes originating source)', async ({ request }) => {
+    test('8. Response contains UNIMARC field 801 (Pinakora originating source)', async ({ request }) => {
         test.skip(!ADMIN_EMAIL || !ADMIN_PASS, 'Missing admin credentials');
         test.skip(testBookId === 0, 'No book in DB');
         const res = await request.get(`${BASE}/admin/books/${testBookId}/unimarc.xml`, {

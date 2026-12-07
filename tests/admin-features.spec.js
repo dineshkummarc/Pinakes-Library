@@ -77,7 +77,7 @@ test.describe.serial('Admin Settings: all tabs', () => {
     await page.goto(`${BASE}/admin/settings?tab=general`);
     await page.waitForLoadState('networkidle');
 
-    const testName = `Pinakes E2E ${RUN_ID}`;
+    const testName = `Pinakora E2E ${RUN_ID}`;
     await page.fill('#app_name', testName);
     await page.fill('#footer_description', `Footer test ${RUN_ID}`);
 
@@ -105,7 +105,7 @@ test.describe.serial('Admin Settings: all tabs', () => {
 
     await page.selectOption('#mail_driver', 'mail');
     await page.fill('#from_email', `test-${RUN_ID}@example.com`);
-    await page.fill('#from_name', 'Pinakes Test');
+    await page.fill('#from_name', 'Pinakora Test');
 
     await page.locator('section[data-settings-panel="email"] button[type="submit"]').click();
     await page.waitForLoadState('networkidle');

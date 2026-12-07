@@ -1859,7 +1859,7 @@ test.describe.serial('Phase 11: Settings', () => {
     await page.goto(`${BASE}/admin/settings?tab=general`);
     await page.waitForLoadState('domcontentloaded');
 
-    const testName = `Pinakes E2E ${RUN_ID}`;
+    const testName = `Pinakora E2E ${RUN_ID}`;
     await page.fill('#app_name', testName);
     await page.locator('section[data-settings-panel="general"] button[type="submit"]').click();
     await page.waitForLoadState('domcontentloaded');

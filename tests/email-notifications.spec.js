@@ -327,7 +327,7 @@ test.describe.serial('Email Notifications E2E', () => {
         ('email', 'smtp_username', ''),
         ('email', 'smtp_password', ''),
         ('email', 'from_email', 'test@biblioteca.local'),
-        ('email', 'from_name', 'Pinakes Test')
+        ('email', 'from_name', 'Pinakora Test')
       ON DUPLICATE KEY UPDATE setting_value = VALUES(setting_value)
     `);
     clearConfigCache();

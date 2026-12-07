@@ -2,7 +2,7 @@
 declare(strict_types=1);
 
 /**
- * Mobile API 1.10.0 (Pinakes 0.9.0): the id a create endpoint answers is the
+ * Mobile API 1.10.0 (Pinakora 0.9.0): the id a create endpoint answers is the
  * row that request inserted, read from the core action, never guessed from
  * the table (MAX(id), or the rows that appeared between two reads, would also
  * name a row another operator added at the same moment).

@@ -323,7 +323,7 @@ const ENDPOINTS = [
     { name: 'GET /staff/users/{id}',             method: 'GET',    path: '/staff/users/{userId}',         route: '/staff/users/{id}', auth: true, tokenKey: 'staffToken', kind: 'safeGet' },
     { name: 'GET /staff/copies/by-code',         method: 'GET',    path: '/staff/copies/by-code?code={circCopyCode}', route: '/staff/copies/by-code', auth: true, tokenKey: 'staffToken', kind: 'safeGet' },
 
-    // ── Mobile API 1.10.0: patron tools + staff ledger (Pinakes 0.9.0) ──
+    // ── Mobile API 1.10.0: patron tools + staff ledger (Pinakora 0.9.0) ──
     // The Staff token edits only its own record (web editor rule), so the
     // patron-type and photo rows act on the staff account itself.
     { name: 'GET /staff/patron-types',           method: 'GET',    path: '/staff/patron-types',           auth: true, tokenKey: 'staffToken', kind: 'safeGet' },

@@ -55,9 +55,9 @@ foreach (['invite', 'hidden', 'private'] as $i => $privacy) {
     $check(!$ctrl->contentVisible($club), 'non-member does not see the content');
 
     bcLogin(1, 'admin');
-    $check($ctrl->contentVisible($club), 'Pinakes admin sees the content');
+    $check($ctrl->contentVisible($club), 'Pinakora admin sees the content');
     bcLogin(2, 'staff');
-    $check($ctrl->contentVisible($club), 'Pinakes staff sees the content');
+    $check($ctrl->contentVisible($club), 'Pinakora staff sees the content');
 }
 
 echo "public club\n";

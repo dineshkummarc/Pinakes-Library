@@ -15,7 +15,7 @@ declare(strict_types=1);
  *  B. Repo::neverChosenProposals() — the "proposed but never chosen" archive.
  *     Edge cases: excluded once it wins a later closed poll; books currently in
  *     voting stay out; an entry-state proposal with no recorded poll is included
- *     for pre-Pinakes history; repeated losses are counted once per poll.
+ *     for pre-Pinakora history; repeated losses are counted once per poll.
  *
  * Runs against the LIVE local MySQL, seeds rows under a unique token, and
  * cleans everything up (FK-safe) at the end.
@@ -267,7 +267,7 @@ try {
     $bLateWin = $mkClubBook("{$TOKEN} LateWinner");  // loses one, wins a later one
     $bOpen    = $mkClubBook("{$TOKEN} OpenOnly", 'voting'); // currently in an OPEN poll
     $bTwice   = $mkClubBook("{$TOKEN} TwiceLoser");  // loses two closed polls
-    $bLegacy  = $mkClubBook("{$TOKEN} Legacy");      // pre-Pinakes proposal, no poll rows
+    $bLegacy  = $mkClubBook("{$TOKEN} Legacy");      // pre-Pinakora proposal, no poll rows
     $bDeleted = $mkClubBook("{$TOKEN} DeletedClubBook");
     $bDeletedLibro = (int) $scalar("SELECT libro_id FROM bookclub_books WHERE id={$bDeleted}");
     $q("UPDATE libri SET deleted_at=NOW() WHERE id={$bDeletedLibro}");

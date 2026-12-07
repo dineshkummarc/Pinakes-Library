@@ -7,7 +7,7 @@
 //   ① propose a book that is NOT in the catalogue (external proposal)
 //
 // A Pinakora admin always passes the book-club capability checks
-// (can(): "Pinakes admin/staff always pass"), so the admin can manage any
+// (can(): "Pinakora admin/staff always pass"), so the admin can manage any
 // club's meetings/members without being seeded as a member. Setup activates the
 // bundled plugin through the real admin UI and creates a club, then each test
 // drives the real UI.

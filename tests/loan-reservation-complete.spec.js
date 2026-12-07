@@ -507,7 +507,7 @@ test.describe.serial('Loan & Reservation Complete Suite (26 tests)', () => {
           ('email','smtp_username','mailpit'),
           ('email','smtp_password','mailpit'),
           ('email','from_email','library@test.local'),
-          ('email','from_name','Pinakes E2E')
+          ('email','from_name','Pinakora E2E')
         ON DUPLICATE KEY UPDATE setting_value = VALUES(setting_value)
       `);
       await clearMailpit();

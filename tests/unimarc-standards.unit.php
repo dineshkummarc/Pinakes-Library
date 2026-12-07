@@ -129,7 +129,7 @@ $check(
     'UNIMARC export → import round-trips every name unchanged (got ' . json_encode($names, JSON_UNESCAPED_UNICODE) . ')'
 );
 
-// Pinakes-to-Pinakes copy cataloguing: the SRU server's UNIMARC/XML record
+// Pinakes-to-Pinakora copy cataloguing: the SRU server's UNIMARC/XML record
 // of a book with a genre maps back to that genre, not to a keyword, because
 // the formatter writes it as BookMarcBuilder does (608 $2 local).
 $genreBook = $book + ['genere' => 'Narrativa storica', 'parole_chiave' => 'medioevo, abbazia'];

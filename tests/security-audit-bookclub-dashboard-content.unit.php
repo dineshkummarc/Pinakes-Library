@@ -90,7 +90,7 @@ foreach ($scenario as $slug => [$privacy, $status, $visible]) {
     }
 }
 
-echo "Pinakes staff keep the activity of a club they asked to join\n";
+echo "Pinakora staff keep the activity of a club they asked to join\n";
 $repo->snapshotsTaken = [];
 bcLogin(2, 'staff');
 foreach ($repo->members as $k => $m) {

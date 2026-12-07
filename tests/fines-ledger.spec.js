@@ -433,7 +433,7 @@ test.describe.serial('Fines and patron ledger', () => {
     dbQuery(`INSERT INTO system_settings (category, setting_key, setting_value) VALUES
       ('email','type','smtp'),('email','driver_mode','smtp'),('email','smtp_host','localhost'),('email','smtp_port','1025'),
       ('email','smtp_security',''),('email','smtp_username',''),('email','smtp_password',''),
-      ('email','from_email','test@biblioteca.local'),('email','from_name','Pinakes Test')
+      ('email','from_email','test@biblioteca.local'),('email','from_name','Pinakora Test')
       ON DUPLICATE KEY UPDATE setting_value=VALUES(setting_value)`);
     clearConfigCache();
     // Saving the loans tab through the app also invalidates the settings cache in the web server.

@@ -2,7 +2,7 @@
 declare(strict_types=1);
 
 /**
- * Mobile API 1.10.0 (Pinakes 0.9.0): PUT /staff/users/{id}/patron-type
+ * Mobile API 1.10.0 (Pinakora 0.9.0): PUT /staff/users/{id}/patron-type
  * decides on the account and on the type as they are once their rows are
  * locked, not on what was read before the transaction.
  *

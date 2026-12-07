@@ -607,7 +607,7 @@ test('calendar custom holidays: create (idempotent), update, toggle, delete', as
 
 test('calendar ICS import: adds once, skips duplicates, refuses a non-calendar file', async ({ request }) => {
     const date = weekday(25).replace(/-/g, '');
-    const ics = `BEGIN:VCALENDAR\r\nVERSION:2.0\r\nPRODID:-//Pinakes test//EN\r\nBEGIN:VEVENT\r\nUID:s090-${RUN}@pinakes.test\r\nDTSTART;VALUE=DATE:${date}\r\nSUMMARY:Disinfestazione ${RUN}\r\nEND:VEVENT\r\nEND:VCALENDAR\r\n`;
+    const ics = `BEGIN:VCALENDAR\r\nVERSION:2.0\r\nPRODID:-//Pinakora test//EN\r\nBEGIN:VEVENT\r\nUID:s090-${RUN}@pinakes.test\r\nDTSTART;VALUE=DATE:${date}\r\nSUMMARY:Disinfestazione ${RUN}\r\nEND:VEVENT\r\nEND:VCALENDAR\r\n`;
     const file = { name: 'chiusure.ics', mimeType: 'text/calendar', buffer: Buffer.from(ics) };
     const first = await F.api(request, 'POST', '/staff/calendar/import-ics', { token: ctx.admin, multipart: { ics_file: file } });
     expect(first.status, first.text.slice(0, 300)).toBe(200);

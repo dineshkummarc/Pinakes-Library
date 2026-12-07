@@ -416,7 +416,7 @@ test.describe.serial('Phase 3: Built-in ISBN scraping', () => {
         const status = r.status();
         expect([200, 302, 401, 403]).toContain(status);
         if (status === 200) {
-            // If 200, it must be a JSON error body (Pinakes returns JSON, not HTML).
+            // If 200, it must be a JSON error body (Pinakora returns JSON, not HTML).
             const body = await r.json();
             expect(body.error).toBe(true);
         }
