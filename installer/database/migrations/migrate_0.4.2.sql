@@ -1,4 +1,4 @@
--- Migration script for Pinakes 0.4.2
+-- Migration script for Pinakora 0.4.2
 -- Description: Implement Reservation Edge Cases support
 -- Date: 2025-12-10
 -- Compatibility: MySQL 5.7+ and MariaDB 10.0+

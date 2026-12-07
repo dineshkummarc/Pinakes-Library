@@ -1,4 +1,4 @@
--- Migration script for Pinakes 0.5.9.7
+-- Migration script for Pinakora 0.5.9.7
 -- =============================================================================
 -- Self-contained archives schema migration.
 --

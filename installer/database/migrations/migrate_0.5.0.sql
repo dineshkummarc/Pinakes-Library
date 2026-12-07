@@ -1,4 +1,4 @@
--- Migration script for Pinakes 0.5.0
+-- Migration script for Pinakora 0.5.0
 -- Description: Add curatore field, SEO/LLM readiness features
 -- Date: 2026-03-14
 -- Compatibility: MySQL 5.7+, MariaDB 10.0+

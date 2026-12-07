@@ -1,4 +1,4 @@
--- Pinakes v0.7.41 — Danish (da_DK) language registration
+-- Pinakora v0.7.41 — Danish (da_DK) language registration
 --
 -- Registers the Danish locale in the `languages` table so existing installs
 -- that upgrade to v0.7.41 pick up da_DK and expose it in the language UI.

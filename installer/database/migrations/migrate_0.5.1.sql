@@ -1,4 +1,4 @@
--- Migration script for Pinakes 0.5.1
+-- Migration script for Pinakora 0.5.1
 -- Description: Multi-volume works support, collane management, collana index
 -- Date: 2026-03-17
 -- Compatibility: MySQL 8.0.16+, MariaDB 10.2.1+ (CHECK constraints enforced from these versions)

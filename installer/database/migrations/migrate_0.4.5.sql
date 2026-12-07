@@ -1,4 +1,4 @@
--- Migration script for Pinakes 0.4.5
+-- Migration script for Pinakora 0.4.5
 -- Description: Add pickup confirmation workflow with 'da_ritirare' state
 -- Date: 2025-01-21
 -- Compatibility: MySQL 5.7+, MariaDB 10.0+

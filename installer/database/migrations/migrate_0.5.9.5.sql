@@ -1,4 +1,4 @@
--- Migration script for Pinakes 0.5.9.5
+-- Migration script for Pinakora 0.5.9.5
 -- Description: Series grouping and cycle/season metadata for collane
 -- Date: 2026-04-29
 -- FULLY IDEMPOTENT: Uses INFORMATION_SCHEMA guards for each column/index

@@ -1,4 +1,4 @@
--- Migration script for Pinakes 0.4.6
+-- Migration script for Pinakora 0.4.6
 -- Description: Add LibraryThing missing fields (dewey_wording, barcode, entry_date)
 -- Date: 2025-02-02
 -- Compatibility: MySQL 5.7+, MariaDB 10.0+

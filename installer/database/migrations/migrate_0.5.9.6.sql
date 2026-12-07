@@ -1,4 +1,4 @@
--- Migration script for Pinakes 0.5.9.6
+-- Migration script for Pinakora 0.5.9.6
 -- =============================================================================
 -- CR review (round on PR #114, 0.5.9.5 → 0.5.9.6): align libri_collane
 -- defaults and add a CHECK constraint that prevents contradictory

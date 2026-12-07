@@ -1,4 +1,4 @@
--- Migration script for Pinakes 0.5.9.1
+-- Migration script for Pinakora 0.5.9.1
 -- Description: Seed missing shipped locales (de_DE) on IT/EN installs
 -- Date: 2026-04-22
 -- Tracks: issue #108

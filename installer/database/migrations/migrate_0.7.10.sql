@@ -1,4 +1,4 @@
--- Pinakes v0.7.10 — RiC-CM Phase 4: Places + polymorphic Relations graph
+-- Pinakora v0.7.10 — RiC-CM Phase 4: Places + polymorphic Relations graph
 --
 -- Issue #122 — Records in Contexts Conceptual Model (ICA 2023).
 -- Phase 4 of the 6-phase roadmap. With Phases 1-3 we modelled three of

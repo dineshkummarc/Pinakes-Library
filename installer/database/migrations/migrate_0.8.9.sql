@@ -1,4 +1,4 @@
--- Pinakes 0.8.9: pickup reminder before the pickup deadline passes.
+-- Pinakora 0.8.9: pickup reminder before the pickup deadline passes.
 -- prestiti.pickup_reminder_sent_for holds the deadline the reminder was sent for,
 -- so it goes out once per deadline and a moved deadline re-arms it.
 -- Additive and idempotent on MySQL and MariaDB (NotificationService also self-heals it).

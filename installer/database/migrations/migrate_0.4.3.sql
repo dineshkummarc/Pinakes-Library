@@ -1,4 +1,4 @@
--- Migration script for Pinakes 0.4.3
+-- Migration script for Pinakora 0.4.3
 -- Description: Add 'annullato' and 'scaduto' to prestiti status enum, add sedi table for multi-branch support
 -- Date: 2025-12-10
 -- Compatibility: MySQL 5.7+, MariaDB 10.0+

@@ -1,4 +1,4 @@
--- Migration script for Pinakes 0.4.8.3
+-- Migration script for Pinakora 0.4.8.3
 -- Description: Add index on updated_at for configurable "Latest Books" sort order
 -- Date: 2026-02-18
 -- Compatibility: MySQL 5.7+, MariaDB 10.0+

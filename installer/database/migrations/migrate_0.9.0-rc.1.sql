@@ -1,4 +1,4 @@
--- Pinakes 0.9.0. Each feature owns one delimited section so stacked branches concatenate.
+-- Pinakora 0.9.0. Each feature owns one delimited section so stacked branches concatenate.
 
 -- ── Inventory stocktake ──
 -- Stocktake sessions (plan §8): a session, the snapshot of the copies expected when it

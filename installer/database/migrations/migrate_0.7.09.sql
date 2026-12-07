@@ -1,4 +1,4 @@
--- Pinakes v0.7.9 — RiC-CM Phase 3: Activities as RiC-CM entities
+-- Pinakora v0.7.9 — RiC-CM Phase 3: Activities as RiC-CM entities
 --
 -- Issue #122 — Records in Contexts Conceptual Model (ICA 2023).
 -- Phase 3 of the 6-phase roadmap.

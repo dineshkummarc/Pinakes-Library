@@ -1,4 +1,4 @@
--- Pinakes 0.9.0.
+-- Pinakora 0.9.0.
 
 -- prestiti.warning_sent_for: the usable return day the due-soon e-mail announced.
 -- A calendar save that changes that day without moving the stored date (the move

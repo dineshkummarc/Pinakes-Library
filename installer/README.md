@@ -1,4 +1,4 @@
-# Pinakes Installer
+# Pinakora Installer
 
 Automated web-based installer for Pinakes, a full-featured library management system.
 
@@ -10,7 +10,7 @@ Automated web-based installer for Pinakes, a full-featured library management sy
 
 ## How It Works
 
-When Pinakes detects it has not been installed yet (no `.installed` lock file), it automatically redirects to the installer wizard. The installer guides you through 8 steps to get a fully working instance.
+When Pinakora detects it has not been installed yet (no `.installed` lock file), it automatically redirects to the installer wizard. The installer guides you through 8 steps to get a fully working instance.
 
 ### Step 0 — Language & Requirements
 

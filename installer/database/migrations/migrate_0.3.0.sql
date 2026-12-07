@@ -1,4 +1,4 @@
--- Migration script for Pinakes 0.3.0
+-- Migration script for Pinakora 0.3.0
 -- Renames classificazione_dowey -> classificazione_dewey (typo fix)
 -- Idempotent: no-op if the old column no longer exists (fresh install or already migrated)
 

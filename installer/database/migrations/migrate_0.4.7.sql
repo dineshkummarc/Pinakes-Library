@@ -1,4 +1,4 @@
--- Migration script for Pinakes 0.4.7
+-- Migration script for Pinakora 0.4.7
 -- Description: Comprehensive LibraryThing fields migration (idempotent)
 -- Date: 2025-02-02
 -- Compatibility: MySQL 5.7+, MariaDB 10.0+

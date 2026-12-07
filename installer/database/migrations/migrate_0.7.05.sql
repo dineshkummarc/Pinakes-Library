@@ -1,4 +1,4 @@
--- Pinakes v0.7.5 — French locale (fr_FR) + i18n LibraryThing fixes
+-- Pinakora v0.7.5 — French locale (fr_FR) + i18n LibraryThing fixes
 -- Ensures fr_FR language row exists AND is active for installs upgrading from 0.7.4.
 -- New installs get fr_FR via data_XX.sql seeder.
 -- ON DUPLICATE KEY UPDATE activates fr_FR even if a pre-existing row has is_active=0.

@@ -1,4 +1,4 @@
--- Pinakes 0.9.6.
+-- Pinakora 0.9.6.
 
 -- Prepare api_keys for SHA-256 hashes and display prefixes. This upgrade step
 -- preserves credential data so the updater can still roll back the application
@@ -47,7 +47,7 @@ PREPARE stmt FROM @sql;
 EXECUTE stmt;
 DEALLOCATE PREPARE stmt;
 
--- Pinakes 0.9.6: film cataloguing columns (#539).
+-- Pinakora 0.9.6: film cataloguing columns (#539).
 
 -- Running time, cast, subtitles, age rating and region code for films on
 -- disc. Fresh installs get them from schema.sql; each ADD COLUMN is guarded

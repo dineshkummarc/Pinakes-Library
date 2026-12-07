@@ -1,4 +1,4 @@
--- Pinakes v0.7.4 — MAG digital_assets table + NCIP partner/transactions schema additions
+-- Pinakora v0.7.4 — MAG digital_assets table + NCIP partner/transactions schema additions
 -- digital_assets: per-book digitization metadata (url, md5_hash, filesize, dimensions, ppi)
 -- ncip_partners: add isil and notes columns (standard ILS partner attributes)
 -- ncip_transactions: align columns with plugin schema (partner_id, prestito_id, status, error_msg)

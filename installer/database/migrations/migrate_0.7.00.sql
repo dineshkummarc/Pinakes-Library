@@ -1,4 +1,4 @@
--- Migration script for Pinakes 0.7.0
+-- Migration script for Pinakora 0.7.0
 -- =============================================================================
 -- VIAF/ISNI Authority Control + UNIMARC support
 --

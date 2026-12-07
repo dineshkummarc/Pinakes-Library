@@ -1183,7 +1183,7 @@ class Installer {
                 return file_put_contents($htaccessPath, $healed) !== false;
             }
             // Already routed? (our marker, a hand-written rule, or the packaged one)
-            if (strpos($existing, '=== Pinakes routing') !== false
+            if (strpos($existing, '=== Pinakora routing') !== false
                 || strpos($existing, 'public/$1') !== false) {
                 return true;
             }
@@ -1208,7 +1208,7 @@ class Installer {
      * so PrivateModeMiddleware applies to it.
      */
     public const ROUTING_BLOCK = <<<'HTACCESS'
-# === Pinakes routing (auto-managed by the installer) ===
+# === Pinakora routing (auto-managed by the installer) ===
 # Forwards all requests to the public/ subdirectory. Needed when the document
 # root is the PROJECT ROOT instead of public/. Do not remove this block.
 <IfModule mod_rewrite.c>
@@ -1242,7 +1242,7 @@ class Installer {
         Deny from all
     </IfModule>
 </FilesMatch>
-# === end Pinakes routing ===
+# === end Pinakora routing ===
 HTACCESS;
 
     /**

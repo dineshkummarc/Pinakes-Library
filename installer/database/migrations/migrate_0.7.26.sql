@@ -1,4 +1,4 @@
--- Migration script for Pinakes 0.7.26
+-- Migration script for Pinakora 0.7.26
 -- Description: seed the email templates introduced by GAP-1/2/3 plus the new
 -- 'reservation_cancelled' template for ALL shipped locales, add the
 -- 'loans.max_loan_duration_days' setting, and fix the single-brace placeholder

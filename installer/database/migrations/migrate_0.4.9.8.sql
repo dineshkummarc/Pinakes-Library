@@ -1,4 +1,4 @@
--- Migration script for Pinakes 0.4.9.8
+-- Migration script for Pinakora 0.4.9.8
 -- Description: Schema fixes from codebase review — isbn10 UNIQUE, ean default NULL,
 --              prestiti FK fix, mensole.descrizione type fix
 -- Date: 2026-03-04

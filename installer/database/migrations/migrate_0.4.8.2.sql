@@ -1,4 +1,4 @@
--- Migration script for Pinakes 0.4.8.2
+-- Migration script for Pinakora 0.4.8.2
 -- Description: Add illustratore field + expand lingua column + normalize language names to native
 -- Date: 2026-02-11
 -- Compatibility: MySQL 5.7+, MariaDB 10.0+

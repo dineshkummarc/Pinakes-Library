@@ -1,4 +1,4 @@
--- Migration script for Pinakes 0.4.0
+-- Migration script for Pinakora 0.4.0
 -- Description: GDPR compliance - Privacy consent tracking and persistent sessions
 -- Date: 2025-12-07
 -- Compatibility: MySQL 5.7+ and MariaDB 10.0+

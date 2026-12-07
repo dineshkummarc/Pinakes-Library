@@ -1,4 +1,4 @@
--- Pinakes v0.7.6 — Plugin registry repair: oai-pmh-server + viaf-authority
+-- Pinakora v0.7.6 — Plugin registry repair: oai-pmh-server + viaf-authority
 --
 -- Finding F021 (adamsreview Phase 8):
 -- The plugin-registration block at the end of migrate_0.7.4.sql (lines 395-493)

@@ -1,4 +1,4 @@
--- Migration script for Pinakes 0.6.0
+-- Migration script for Pinakora 0.6.0
 -- =============================================================================
 -- OAI-PMH server plugin — books endpoint + MAG 2.0.1 support
 --

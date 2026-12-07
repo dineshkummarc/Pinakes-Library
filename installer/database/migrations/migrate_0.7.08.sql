@@ -1,4 +1,4 @@
--- Pinakes v0.7.8 — RiC-CM Phase 2: Agents as first-class RiC-CM entities
+-- Pinakora v0.7.8 — RiC-CM Phase 2: Agents as first-class RiC-CM entities
 --
 -- Issue #122 — Records in Contexts Conceptual Model (ICA 2023).
 -- Phase 2 of the 6-phase roadmap. Phase 1 (v0.7.7) was schema-free —

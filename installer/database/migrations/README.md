@@ -1,6 +1,6 @@
 # Database Migrations
 
-This directory contains SQL migration scripts for Pinakes version upgrades.
+This directory contains SQL migration scripts for Pinakora version upgrades.
 
 ## Migration System
 
@@ -45,7 +45,7 @@ DEALLOCATE PREPARE stmt;
 Each migration should include:
 
 ```sql
--- Migration script for Pinakes X.Y.Z
+-- Migration script for Pinakora X.Y.Z
 -- Description: Brief description of changes
 -- Date: YYYY-MM-DD
 -- Compatibility: MySQL 5.7+, MariaDB 10.0+

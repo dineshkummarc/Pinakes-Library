@@ -1,4 +1,4 @@
--- Migration script for Pinakes 0.4.9.9
+-- Migration script for Pinakora 0.4.9.9
 -- Description: Add descrizione_plain column for HTML-free search
 -- Date: 2026-03-09
 -- Compatibility: MySQL 5.7+, MariaDB 10.0+
