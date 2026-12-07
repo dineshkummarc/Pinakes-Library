@@ -182,7 +182,7 @@ workflow_run_floor="$(gh run list \
     || fail "could not snapshot the existing release workflow run ids"
 
 info "Creating and pushing ${TAG_NAME}"
-git tag -a "$TAG_NAME" "$head_sha" -m "Pinakes ${TAG_NAME}"
+git tag -a "$TAG_NAME" "$head_sha" -m "Pinakora ${TAG_NAME}"
 if ! git push origin "refs/tags/${TAG_NAME}:refs/tags/${TAG_NAME}"; then
     fail "tag push failed; inspect refs/tags/${TAG_NAME} locally and remotely before retrying"
 fi

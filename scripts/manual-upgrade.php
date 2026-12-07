@@ -1580,7 +1580,7 @@ if (PHP_SAPI === 'cli') {
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Pinakes Manual Upgrade</title>
+    <title>Pinakora Manual Upgrade</title>
     <style>
         * { margin: 0; padding: 0; box-sizing: border-box; }
         body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; background: #f3f4f6; min-height: 100vh; padding: 2rem 1rem; }
@@ -1616,7 +1616,7 @@ if (PHP_SAPI === 'cli') {
 <div class="container">
 
     <div class="card">
-        <h1>Pinakes Manual Upgrade</h1>
+        <h1>Pinakora Manual Upgrade</h1>
         <p class="subtitle">
             Versione installata: <span class="version-badge">v<?= h($currentVersion) ?></span>
         </p>
