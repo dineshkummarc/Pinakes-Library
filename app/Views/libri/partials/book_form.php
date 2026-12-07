@@ -1736,7 +1736,7 @@ function initializeChoicesJS() {
         // │  textbook "access to private API" smell. It is intentional and     │
         // │  load-bearing. Please do not "clean it up" by replacing it with    │
         // │  a public-API event listener — we tried, twice, and it regressed   │
-        // │  issue #74 (https://github.com/fabiodalez-dev/Pinakes/issues/74)   │
+        // │  issue #74 (https://github.com/dineshkummarc/Pinakes/issues/74)   │
         // │  both times.                                                        │
         // │                                                                     │
         // │  ## What the bug is                                                 │
