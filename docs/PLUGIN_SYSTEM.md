@@ -699,7 +699,7 @@ class ImageHandler
 
 ## Plugin Inclusi (bundled)
 
-Pinakes distribuisce un set di plugin in `storage/plugins/`. I principali:
+Pinakora distribuisce un set di plugin in `storage/plugins/`. I principali:
 
 | Plugin (dir) | Versione | Scopo |
 |--------------|----------|-------|

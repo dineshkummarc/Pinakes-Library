@@ -2,7 +2,7 @@
 
 ## Introduzione
 
-Pinakes è progettato per essere **multilingua**, il che significa che può essere facilmente tradotto in diverse lingue. Questa guida spiega come funziona il sistema di internazionalizzazione (spesso abbreviato in **i18n**).
+Pinakora è progettato per essere **multilingua**, il che significa che può essere facilmente tradotto in diverse lingue. Questa guida spiega come funziona il sistema di internazionalizzazione (spesso abbreviato in **i18n**).
 
 ---
 
@@ -221,7 +221,7 @@ Nella vista usa la funzione `__()` con la frase italiana.
 ## Gestire le Lingue
 
 ### Lingue Disponibili
-Pinakes include di serie **quattro** lingue complete:
+Pinakora include di serie **quattro** lingue complete:
 - **Italiano** (`it_IT`) — lingua sorgente
 - **English** (`en_US`)
 - **Deutsch** (`de_DE`)

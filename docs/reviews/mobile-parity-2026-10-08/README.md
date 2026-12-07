@@ -1,6 +1,6 @@
 # Browser mobile e Android — verifica del rilascio
 
-Confronto del lavoro coordinato in [Pinakes #458](https://github.com/dineshkummarc/Pinakes/pull/458), [release PHP #462](https://github.com/dineshkummarc/Pinakes/pull/462) e [Android #41](https://github.com/fabiodalez-dev/Pinakes-Android/pull/41), effettuato l'8 ottobre 2026. La [matrice delle richieste di Uwe](../uwe-android-parity-2026-10-08.md) descrive requisiti, test e limiti.
+Confronto del lavoro coordinato in [Pinakora #458](https://github.com/dineshkummarc/Pinakes/pull/458), [release PHP #462](https://github.com/dineshkummarc/Pinakes/pull/462) e [Android #41](https://github.com/fabiodalez-dev/Pinakes-Android/pull/41), effettuato l'8 ottobre 2026. La [matrice delle richieste di Uwe](../uwe-android-parity-2026-10-08.md) descrive requisiti, test e limiti.
 
 Le immagini provengono dal backend PHP locale aggiornato e dall'app Android 1.6.0 (17) su Android 15. I record `QAe3caa0` sono dati temporanei di test, rimossi dopo la verifica. Non sono schermate del catalogo Bibliodoc di produzione. Browser: viewport di 360 px; Android: cattura originale di 1080 × 2280 px. La lingua dell'app in queste prove è inglese, quella del sito è italiano.
 

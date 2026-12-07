@@ -41,7 +41,7 @@ http://localhost:8000/api
 
 ### Authentication
 
-Pinakes exposes **two distinct API surfaces** with different authentication models:
+Pinakora exposes **two distinct API surfaces** with different authentication models:
 
 | Surface | Routes | Auth |
 |---------|--------|------|

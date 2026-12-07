@@ -146,7 +146,7 @@ biblioteche museali, fondi di riferimento.
 ### Sistema a Plugin
 
 ```text
-Pinakes si estende senza toccare il codice. I plugin bundled sono distribuiti
+Pinakora si estende senza toccare il codice. I plugin bundled sono distribuiti
 con l'applicazione, ma "bundled" non significa "attivo": il set attivato su
 una nuova installazione resta una scelta esplicita dell'installer e i plugin
 opzionali restano disattivati finché l'amministratore non li abilita.
@@ -160,7 +160,7 @@ Per visualizzarla senza mantenere conteggi o elenchi duplicati:
 
 ### API e Interoperabilità
 ```
-Pinakes parla i protocolli standard delle biblioteche:
+Pinakora parla i protocolli standard delle biblioteche:
  API REST per ricerca, disponibilità e statistiche
    (es. /api/search/libri, /api/search/unified, /api/dewey/path)
  SRU 1.2 per cataloghi esterni (MARCXML, Dublin Core, MODS)
@@ -401,5 +401,5 @@ Siamo felici di averti con noi. Che tu sia un bibliotecario, un admin scolastico
 ---
 
 *Ultimo aggiornamento: 4 Giugno 2026*
-*Pinakes - Documentazione Ufficiale v1.2.0 (Pinakes 0.7.17)*
+*Pinakora - Documentazione Ufficiale v1.2.0 (Pinakora 0.7.17)*
 *Lingue supportate: Italiano, English, Français, Deutsch | User-friendly | Per tutti i livelli*
