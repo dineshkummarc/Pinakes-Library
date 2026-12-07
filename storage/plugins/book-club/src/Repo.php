@@ -1639,7 +1639,7 @@ class Repo
 
     /**
      * Proposals still in the workflow entry state that never won a closed poll.
-     * This includes both recorded poll losers and older/pre-Pinakes proposals
+     * This includes both recorded poll losers and older/pre-Pinakora proposals
      * entered without a synthetic poll. Open-poll books are normally in the
      * voting state and therefore stay out until their poll closes.
      *

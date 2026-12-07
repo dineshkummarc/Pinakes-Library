@@ -9,7 +9,7 @@ use App\Plugins\MobileApi\Staff090\StaffArea;
 use App\Plugins\MobileApi\Support\OpenApiParts as O;
 
 /**
- * Visitor log (Pinakes 0.9.0 /admin/attendance) for the app: the phone scans
+ * Visitor log (Pinakora 0.9.0 /admin/attendance) for the app: the phone scans
  * the patron card at the entrance. Behind the `visitor_log` module, a
  * circulation module (404 in catalogue mode too). Permissions maps
  * /api/v1/staff/attendance to loans.manage, as /admin/attendance. Rate limits
@@ -54,7 +54,7 @@ final class AttendanceArea implements StaffArea
             'type' => 'boolean', 'description' => 'The visitor log of Mobile API 1.10.0 is available (module visitor_log on).',
         ];
         $doc['components']['schemas']['HealthPayload']['properties']['features']['properties']['staff_attendance_member_pick'] = [
-            'type' => 'boolean', 'description' => 'Mobile API 1.11.0 (Pinakes 0.9.2): POST /staff/attendance/check-ins also accepts user_id, a member picked from GET /staff/users. Same value as staff_attendance; absent on older servers.',
+            'type' => 'boolean', 'description' => 'Mobile API 1.11.0 (Pinakora 0.9.2): POST /staff/attendance/check-ins also accepts user_id, a member picked from GET /staff/users. Same value as staff_attendance; absent on older servers.',
         ];
 
         $i = ['type' => 'integer'];

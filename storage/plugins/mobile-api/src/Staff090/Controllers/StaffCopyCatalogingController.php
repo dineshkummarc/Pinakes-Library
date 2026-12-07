@@ -20,7 +20,7 @@ use Psr\Http\Message\ServerRequestInterface;
 use Slim\Psr7\Response as SlimResponse;
 
 /**
- * Copy cataloguing (Pinakes 0.9.0, module `marc`, z39-server plugin): search
+ * Copy cataloguing (Pinakora 0.9.0, module `marc`, z39-server plugin): search
  * other catalogues over SRU / SBN and import the chosen records.
  *
  * Search and import are the plugin's own actions (copyCatalogingSearchAction,

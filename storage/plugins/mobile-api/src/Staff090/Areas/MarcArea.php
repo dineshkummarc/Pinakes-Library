@@ -10,7 +10,7 @@ use App\Plugins\MobileApi\Staff090\StaffArea;
 use App\Plugins\MobileApi\Support\OpenApiParts as O;
 
 /**
- * MARC import / export and copy cataloguing (Pinakes 0.9.0, module `marc`).
+ * MARC import / export and copy cataloguing (Pinakora 0.9.0, module `marc`).
  * Copy cataloguing also needs the z39-server plugin: without it its routes
  * answer 404 `copy_cataloging_unavailable`, and GET /staff/marc/options says
  * so in `copy_cataloging.available`.
@@ -55,7 +55,7 @@ final class MarcArea implements StaffArea
 
     public static function openApi(array $doc): array
     {
-        $doc['tags'][] = ['name' => 'staff-marc', 'description' => 'MARC bulk import (ISO 2709 / MARCXML; MARC 21, UNIMARC, danMARC2) and export (Pinakes 0.9.0, module `marc`; 404 feature_disabled while it is off). The import is a job driven chunk by chunk, with the contract of /staff/imports.'];
+        $doc['tags'][] = ['name' => 'staff-marc', 'description' => 'MARC bulk import (ISO 2709 / MARCXML; MARC 21, UNIMARC, danMARC2) and export (Pinakora 0.9.0, module `marc`; 404 feature_disabled while it is off). The import is a job driven chunk by chunk, with the contract of /staff/imports.'];
         $doc['tags'][] = ['name' => 'staff-copy-cataloging', 'description' => 'Copy cataloguing: search other catalogues (SRU servers, SBN, national catalogues, this installation) and import the chosen records. Module `marc` and the z39-server plugin (404 `copy_cataloging_unavailable` without it).'];
         $doc['components']['schemas']['HealthPayload']['properties']['features']['properties']['staff_marc'] = ['type' => 'boolean', 'description' => 'The /staff/marc and /staff/copy-cataloging routes are mounted (module `marc` on). Copy cataloguing also needs the z39-server plugin: see GET /staff/marc/options → copy_cataloging.available. Mobile API 1.10.0.'];
 

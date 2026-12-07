@@ -764,7 +764,7 @@ final class CatalogController
         }
 
         // Operator view only (GET /staff/books): the supplier the copy was
-        // acquired from (Pinakes 0.9.0, the book list's supplier filter).
+        // acquired from (Pinakora 0.9.0, the book list's supplier filter).
         // Ignored while the suppliers module is off, like on the web.
         $supplierId = $this->operatorView && isset($params['supplier_id']) ? Input::int($params['supplier_id']) : 0;
         if ($supplierId > 0 && \App\Support\Features::enabled('suppliers')
@@ -893,7 +893,7 @@ final class CatalogController
                     // Upper bound POST /reservations accepts for end_date (Mobile API 1.8.2).
                     'max_loan_duration_days' => (int) ($avail['max_loan_duration_days'] ?? 90),
                 ];
-            // The reader's circulation rules for this title (Pinakes 0.9.0,
+            // The reader's circulation rules for this title (Pinakora 0.9.0,
             // additive): consultation-only material is not requestable and a
             // patron type without reservations cannot join the waitlist.
             $viewer = (new \App\Services\CirculationPolicy($this->db))->forViewer($userId > 0 ? $userId : null, $bookId);

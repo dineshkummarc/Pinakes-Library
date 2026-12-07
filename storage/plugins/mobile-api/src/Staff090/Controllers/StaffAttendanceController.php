@@ -21,7 +21,7 @@ use Psr\Http\Message\ServerRequestInterface;
 use Slim\Psr7\Response as SlimResponse;
 
 /**
- * Visitor log (Pinakes 0.9.0 /admin/attendance) for the app: the phone scans
+ * Visitor log (Pinakora 0.9.0 /admin/attendance) for the app: the phone scans
  * the patron card at the entrance, or (Mobile API 1.11.0, Pinakora 0.9.2) the
  * operator picks a member found with GET /staff/users, as the web kiosk's
  * name search does.

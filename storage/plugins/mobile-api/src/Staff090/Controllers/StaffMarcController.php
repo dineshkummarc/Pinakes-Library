@@ -28,7 +28,7 @@ use Psr\Http\Message\UploadedFileInterface;
 use Slim\Psr7\Response as SlimResponse;
 
 /**
- * MARC bulk import and export for the staff app (Pinakes 0.9.0, module
+ * MARC bulk import and export for the staff app (Pinakora 0.9.0, module
  * `marc`).
  *
  * The import is the web's (MarcImportController: upload + preview, then

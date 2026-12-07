@@ -24,7 +24,7 @@ use Psr\Http\Message\UploadedFileInterface;
 use Slim\Psr7\Response as SlimResponse;
 
 /**
- * Patron CSV import (Pinakes 0.9.0 /admin/users/import) for the app.
+ * Patron CSV import (Pinakora 0.9.0 /admin/users/import) for the app.
  *
  * Upload, start, every chunk, cancel, the example file and the error report
  * are DELEGATED to UserImportController: same parser, column recognition,

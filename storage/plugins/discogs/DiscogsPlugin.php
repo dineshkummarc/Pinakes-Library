@@ -440,7 +440,7 @@ class DiscogsPlugin
             $searchIdentifier = self::canonicalSearchIdentifier($isbn, $kind);
             // Only persist the input as a barcode when it IS a barcode —
             // otherwise `CDP 7912682` (Cat#) would end up in the `ean` column
-            // via mapReleaseToPinakes / mapMusicBrainzToPinakes. For Cat#
+            // via mapReleaseToPinakora / mapMusicBrainzToPinakes. For Cat#
             // searches we leave the barcode detection to extractBarcodeFromRelease()
             // against the upstream payload.
             $fallbackBarcode = $kind === 'barcode' ? $searchIdentifier : null;

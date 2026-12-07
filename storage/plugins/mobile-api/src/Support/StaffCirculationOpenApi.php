@@ -250,7 +250,7 @@ final class StaffCirculationOpenApi
                 'status' => ['type' => 'string', 'enum' => ['attivo', 'sospeso', 'scaduto']], 'card_expires_at' => $nd, 'role' => $s,
                 'active_loans' => $i, 'active_reservations' => $i, 'eligible' => $b,
                 'eligibility_reason' => ['type' => ['string', 'null'], 'description' => 'user_suspended | card_expired | debt_block | …'],
-                // Mobile API 1.10.0 (Pinakes 0.9.0 patron fields)
+                // Mobile API 1.10.0 (Pinakora 0.9.0 patron fields)
                 'patron_type' => ['oneOf' => [['type' => 'null'], O::object(['id' => $i, 'code' => $s, 'name' => $s,
                     'assigned' => ['type' => 'boolean', 'description' => 'False when the account has no type of its own and follows the default one.']])],
                     'description' => 'Effective patron type; null while circulation rules are off.'],
@@ -273,7 +273,7 @@ final class StaffCirculationOpenApi
                 'id' => $i, 'inventory_number' => $s, 'status' => $s, 'status_label' => $s, 'notes' => $ns,
                 'book' => O::object(['id' => $i, 'title' => $s, 'cover_url' => $ns]),
                 'held' => $b, 'deletable' => $b,
-                'consultation_only' => ['type' => 'boolean', 'description' => 'Kept for in-house consultation, never lent (Pinakes 0.9.0). False with features.consultation_only off.'],
+                'consultation_only' => ['type' => 'boolean', 'description' => 'Kept for in-house consultation, never lent (Pinakora 0.9.0). False with features.consultation_only off.'],
                 'on_loan' => ['oneOf' => [['type' => 'null'], O::object(['loan_id' => $i, 'user_name' => ['type' => ['string', 'null'], 'description' => 'Null unless the caller holds loans.manage.'], 'due_at' => $nd])]],
                 'created_at' => $ns, 'updated_at' => $ns,
             ]),

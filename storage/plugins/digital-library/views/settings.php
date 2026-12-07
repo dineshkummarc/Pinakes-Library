@@ -202,7 +202,7 @@ unset($workspaceHeader);
           <?php endif; ?>
           <?php if ($counts['public'] > 0): ?>
           <p class="text-sm text-gray-500 dark:text-gray-400">
-            <?= htmlspecialchars(__('Pinakes li sposta da solo, un po’ alla volta, mentre il sito viene usato; intanto restano protetti dagli stessi controlli. Puoi spostarli subito.'), ENT_QUOTES, 'UTF-8') ?>
+            <?= htmlspecialchars(__('Pinakora li sposta da solo, un po’ alla volta, mentre il sito viene usato; intanto restano protetti dagli stessi controlli. Puoi spostarli subito.'), ENT_QUOTES, 'UTF-8') ?>
           </p>
           <button type="submit" name="move_digital_files" value="1" class="btn-secondary">
             <i class="fas fa-right-left mr-2"></i>

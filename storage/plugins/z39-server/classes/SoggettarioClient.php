@@ -113,7 +113,7 @@ class SoggettarioClient
             CURLOPT_MAXREDIRS => 3,
             CURLOPT_SSL_VERIFYPEER => true,
             CURLOPT_SSL_VERIFYHOST => 2,
-            CURLOPT_USERAGENT => 'Pinakes Library System/1.0',
+            CURLOPT_USERAGENT => 'Pinakora Library System/1.0',
             CURLOPT_HTTPHEADER => ['Accept: text/html', 'Accept-Language: it-IT,it;q=0.9'],
         ]);
         $response = $this->execute($ch);

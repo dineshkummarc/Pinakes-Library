@@ -53,7 +53,7 @@ final class UserLoanCalendar
 
         $ics = self::line('BEGIN:VCALENDAR');
         $ics .= self::line('VERSION:2.0');
-        $ics .= self::line('PRODID:-//Pinakes Library//Personal Loans//IT');
+        $ics .= self::line('PRODID:-//Pinakora Library//Personal Loans//IT');
         $ics .= self::line('CALSCALE:GREGORIAN');
         $ics .= self::line('METHOD:PUBLISH');
         $ics .= self::line('X-WR-CALNAME:' . self::escape($calendarName));

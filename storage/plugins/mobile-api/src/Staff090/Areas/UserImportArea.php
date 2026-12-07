@@ -9,7 +9,7 @@ use App\Plugins\MobileApi\Staff090\StaffArea;
 use App\Plugins\MobileApi\Support\OpenApiParts as O;
 
 /**
- * Patron CSV import (Pinakes 0.9.0 /admin/users/import) for the app, behind
+ * Patron CSV import (Pinakora 0.9.0 /admin/users/import) for the app, behind
  * the `user_import` module. Permissions maps /api/v1/staff/user-imports to
  * users.manage, as /admin/users. Rate limits mirror the web routes (upload,
  * example and error report 30/min; start, chunk and cancel unthrottled).

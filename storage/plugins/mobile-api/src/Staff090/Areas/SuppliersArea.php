@@ -9,7 +9,7 @@ use App\Plugins\MobileApi\Staff090\StaffArea;
 use App\Plugins\MobileApi\Support\OpenApiParts as O;
 
 /**
- * Suppliers (Pinakes 0.9.0, module `suppliers`): /staff/suppliers. The
+ * Suppliers (Pinakora 0.9.0, module `suppliers`): /staff/suppliers. The
  * supplier of a book is read and written through /staff/books
  * (`supplier_id`), the list of suppliers for its picker is in /staff/lookups.
  */
@@ -46,7 +46,7 @@ final class SuppliersArea implements StaffArea
     public static function openApi(array $doc): array
     {
         $t = 'staff-suppliers';
-        $doc['tags'][] = ['name' => $t, 'description' => 'Suppliers books are acquired from (Pinakes 0.9.0, module `suppliers`; 404 feature_disabled while it is off). Same rules as /admin/suppliers; catalogue permission.'];
+        $doc['tags'][] = ['name' => $t, 'description' => 'Suppliers books are acquired from (Pinakora 0.9.0, module `suppliers`; 404 feature_disabled while it is off). Same rules as /admin/suppliers; catalogue permission.'];
         $doc['components']['schemas']['HealthPayload']['properties']['features']['properties']['staff_suppliers'] = ['type' => 'boolean', 'description' => 'The /staff/suppliers routes are available (module `suppliers` on). Mobile API 1.10.0.'];
 
         $s = O::nullable('string');

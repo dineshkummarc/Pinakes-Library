@@ -335,7 +335,7 @@ class ApiController extends BaseController
         $doc = [
             'openapi' => '3.1.0',
             'info' => [
-                'title' => 'Pinakes Book Club API',
+                'title' => 'Pinakora Book Club API',
                 'version' => '1.0.0',
                 'description' => __('API JSON in sola lettura del plugin Book Club di Pinakes'),
             ],

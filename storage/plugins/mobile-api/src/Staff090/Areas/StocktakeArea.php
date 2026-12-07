@@ -9,7 +9,7 @@ use App\Plugins\MobileApi\Staff090\StaffArea;
 use App\Plugins\MobileApi\Staff090\Support\StocktakeOpenApi;
 
 /**
- * Inventory stocktake (Pinakes 0.9.0 /admin/inventory) for the app: the
+ * Inventory stocktake (Pinakora 0.9.0 /admin/inventory) for the app: the
  * phone is the scanner. Behind the `stocktake` module; Permissions maps
  * /api/v1/staff/stocktake to inventory.manage, as /admin/inventory.
  * Rate limits mirror the web routes (scan 600/min, list/upload/reports 30/min).

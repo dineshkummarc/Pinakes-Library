@@ -14,7 +14,7 @@ use Psr\Http\Message\ServerRequestInterface;
 use Slim\Psr7\Response as SlimResponse;
 
 /**
- * ISBD catalogue cards (Pinakes 0.9.0) as PDF downloads. The PDF is built by
+ * ISBD catalogue cards (Pinakora 0.9.0) as PDF downloads. The PDF is built by
  * CatalogueCardController, the action behind the admin book page and the
  * book list's bulk print; the app gets it as an attachment.
  */

@@ -858,7 +858,7 @@ class ViafAuthorityPlugin
 
         $manifest = [
             'versions'        => ['0.2'],
-            'name'            => 'Pinakes Author Reconciliation (VIAF/local)',
+            'name'            => 'Pinakora Author Reconciliation (VIAF/local)',
             'identifierSpace' => 'http://viaf.org/viaf/',
             'schemaSpace'     => 'http://schema.org/',
             'defaultTypes'    => [

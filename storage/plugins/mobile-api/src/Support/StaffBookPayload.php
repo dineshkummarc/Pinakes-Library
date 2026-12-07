@@ -81,7 +81,7 @@ final class StaffBookPayload
     public const MAX_COPIES = 100;
 
     /**
-     * RDA override JSON key => RdaTypes kind (Pinakes 0.9.0, module rda_types).
+     * RDA override JSON key => RdaTypes kind (Pinakora 0.9.0, module rda_types).
      * The JSON key is also the form key CataloguingExtras::save() reads.
      */
     public const RDA_FIELDS = [

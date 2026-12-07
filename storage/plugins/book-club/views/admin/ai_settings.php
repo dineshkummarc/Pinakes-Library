@@ -1,6 +1,6 @@
 <?php
 /**
- * Book Club — AI module settings (Pinakes admin only): global on/off, API
+ * Book Club — AI module settings (Pinakora admin only): global on/off, API
  * key (stored AES-encrypted in plugin_settings via PluginManager, shown here
  * only as ****last4), model name and endpoint URL.
  *

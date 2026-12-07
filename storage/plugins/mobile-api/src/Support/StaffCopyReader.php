@@ -139,7 +139,7 @@ final class StaffCopyReader
                 'cover_url' => absoluteUrl(StaffLoanReader::coverPath($r['copertina_url'] ?? null)),
             ],
             'held'             => $held,
-            // Kept for in-house consultation, never lent (Pinakes 0.9.0).
+            // Kept for in-house consultation, never lent (Pinakora 0.9.0).
             'consultation_only' => (int) ($r['solo_consultazione'] ?? 0) === 1,
             'deletable'        => !$held
                 && in_array($status, self::OUT_OF_CIRCULATION, true)

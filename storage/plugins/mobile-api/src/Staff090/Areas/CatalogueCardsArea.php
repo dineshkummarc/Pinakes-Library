@@ -9,7 +9,7 @@ use App\Plugins\MobileApi\Staff090\StaffArea;
 use App\Plugins\MobileApi\Support\OpenApiParts as O;
 
 /**
- * ISBD catalogue cards (Pinakes 0.9.0, module `catalogue_cards`) as PDF.
+ * ISBD catalogue cards (Pinakora 0.9.0, module `catalogue_cards`) as PDF.
  */
 final class CatalogueCardsArea implements StaffArea
 {
@@ -39,7 +39,7 @@ final class CatalogueCardsArea implements StaffArea
     public static function openApi(array $doc): array
     {
         $t = 'staff-catalogue-cards';
-        $doc['tags'][] = ['name' => $t, 'description' => 'ISBD catalogue cards, 125 × 75 mm, as PDF (Pinakes 0.9.0, module `catalogue_cards`; 404 feature_disabled while it is off). Catalogue permission; 30 requests per minute, as on the web.'];
+        $doc['tags'][] = ['name' => $t, 'description' => 'ISBD catalogue cards, 125 × 75 mm, as PDF (Pinakora 0.9.0, module `catalogue_cards`; 404 feature_disabled while it is off). Catalogue permission; 30 requests per minute, as on the web.'];
         $doc['components']['schemas']['HealthPayload']['properties']['features']['properties']['staff_catalogue_cards'] = ['type' => 'boolean', 'description' => 'The catalogue card PDFs are available (module `catalogue_cards` on). Mobile API 1.10.0.'];
         $pdf = O::file('application/pdf', 'The PDF, as an attachment (Content-Disposition carries the file name).');
 

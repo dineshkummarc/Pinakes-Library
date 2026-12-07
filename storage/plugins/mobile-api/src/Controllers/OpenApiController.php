@@ -1556,7 +1556,7 @@ final class OpenApiController
                 ],
                 'patron_type'       => [
                     'type'        => ['object', 'null'],
-                    'description' => 'Since 1.10.0 (Pinakes 0.9.0): the patron type whose circulation rules apply to the reader, their own or the library default. Null with circulation_rules off or when no type exists.',
+                    'description' => 'Since 1.10.0 (Pinakora 0.9.0): the patron type whose circulation rules apply to the reader, their own or the library default. Null with circulation_rules off or when no type exists.',
                     'properties'  => ['id' => ['type' => 'integer'], 'code' => ['type' => 'string'], 'name' => ['type' => 'string']],
                 ],
             ],
@@ -1683,7 +1683,7 @@ final class OpenApiController
             'properties' => [
                 'name'                 => ['type' => 'string', 'description' => 'Library name.'],
                 'logo'                 => ['type' => 'string', 'format' => 'uri', 'nullable' => true],
-                'version'              => ['type' => 'string', 'description' => 'Pinakes application version.'],
+                'version'              => ['type' => 'string', 'description' => 'Pinakora application version.'],
                 'api_version'          => ['type' => 'string', 'example' => 'v1'],
                 'features'             => [
                     'type'       => 'object',

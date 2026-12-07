@@ -119,7 +119,7 @@ The new fragments are appended after `updated_at` and carry no `AFTER` clause. T
 
 Version 1.6 added one nullable column, `emeroteca_contributi.copertina_url`, the same way. Articles catalogued before that upgrade keep working with no image.
 
-Pinakes 0.7.84 includes `migrate_0.7.84.sql`, which preserves the workflow for existing plugin registrations. The plugin owns the table creation and repair in `ensureSchema()`, called at installation/activation and by the bundled-plugin schema recovery mechanism. The migration does not alter `libri.tipo_media` or existing holdings.
+Pinakora 0.7.84 includes `migrate_0.7.84.sql`, which preserves the workflow for existing plugin registrations. The plugin owns the table creation and repair in `ensureSchema()`, called at installation/activation and by the bundled-plugin schema recovery mechanism. The migration does not alter `libri.tipo_media` or existing holdings.
 
 Tests: `tests/emeroteca-412.unit.php` (real services, disposable MySQL tables), `tests/migration-0.7.84.unit.php` (migration-gate entry point), `tests/emeroteca-412.spec.js` (browser workflow), and `tests/emeroteca-412-upgrade.spec.js` (dedicated disposable fresh/upgrade instance). Existing Emeroteca admin, integration, export, interoperability and full application regression suites remain applicable.
 

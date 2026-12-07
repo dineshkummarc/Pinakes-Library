@@ -22,7 +22,7 @@ final class StocktakeOpenApi
     public static function extend(array $doc): array
     {
         $t = 'staff-stocktake';
-        $doc['tags'][] = ['name' => $t, 'description' => 'Inventory stocktake sessions (Pinakes 0.9.0, module `stocktake`, permission inventory.manage). Every route answers 404 `feature_disabled` while the module is off.'];
+        $doc['tags'][] = ['name' => $t, 'description' => 'Inventory stocktake sessions (Pinakora 0.9.0, module `stocktake`, permission inventory.manage). Every route answers 404 `feature_disabled` while the module is off.'];
 
         $int = ['type' => 'integer'];
         $str = ['type' => 'string'];

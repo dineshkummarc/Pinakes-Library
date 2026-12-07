@@ -104,7 +104,7 @@ final class SwaggerUiController
 </head>
 <body>
   <div class="pinakes-header">
-    <strong>Pinakes Mobile API</strong>
+    <strong>Pinakora Mobile API</strong>
     <span style="opacity:.5">|</span>
     <a href="{$healthHref}">GET /api/v1/health</a>
     <span style="opacity:.5">|</span>

@@ -131,7 +131,7 @@ class PollController extends BaseController
             'club' => $club,
             'polls' => $this->repo->clubPolls((int) $club['id']),
             'eligible' => $eligible,
-            // Proposals still awaiting selection, including pre-Pinakes history
+            // Proposals still awaiting selection, including pre-Pinakora history
             // entered without fabricating old polls (#138).
             'neverChosen' => $this->repo->neverChosenProposals((int) $club['id'], $entryState),
             'isMember' => $this->isActiveMember($club),

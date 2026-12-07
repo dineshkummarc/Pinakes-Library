@@ -249,7 +249,7 @@ class SbnClient
                 CURLOPT_MAXREDIRS => 3,
                 CURLOPT_SSL_VERIFYPEER => true,
                 CURLOPT_SSL_VERIFYHOST => 2,
-                CURLOPT_USERAGENT => 'Pinakes Library System/1.0',
+                CURLOPT_USERAGENT => 'Pinakora Library System/1.0',
                 CURLOPT_HTTPHEADER => [
                     'Accept: application/json',
                     'Accept-Language: it-IT,it;q=0.9'
@@ -995,7 +995,7 @@ class SbnClient
             CURLOPT_MAXREDIRS => 3,
             CURLOPT_SSL_VERIFYPEER => true,
             CURLOPT_SSL_VERIFYHOST => 2,
-            CURLOPT_USERAGENT => 'Pinakes Library System/1.0 (+https://github.com/biblioteche)',
+            CURLOPT_USERAGENT => 'Pinakora Library System/1.0 (+https://github.com/biblioteche)',
             CURLOPT_HTTPHEADER => [
                 'Accept: application/json',
                 'Accept-Language: it-IT,it;q=0.9'

@@ -73,7 +73,7 @@ final class StaffContentOpenApi
                         'requestBody' => O::inlineBody([
                             'status' => ['type' => 'string', 'enum' => \App\Plugins\MobileApi\Controllers\StaffBooksController::CREATABLE_COPY_STATES],
                             'notes' => ['type' => ['string', 'null'], 'maxLength' => 500],
-                            'consultation_only' => ['type' => 'boolean', 'description' => 'Pinakes 0.9.0: keep the copy for in-house consultation (true) or make it lendable again (false), as the book page does. 404 feature_disabled with features.consultation_only off.'],
+                            'consultation_only' => ['type' => 'boolean', 'description' => 'Pinakora 0.9.0: keep the copy for in-house consultation (true) or make it lendable again (false), as the book page does. 404 feature_disabled with features.consultation_only off.'],
                         ]),
                         'description' => 'Setting `disponibile` on a copy that is out on loan records the return of that loan (same as the web copy page). `consultation_only` is applied first, with the book page\'s refusals; making a copy lendable again promotes the waitlist.',
                     ]),

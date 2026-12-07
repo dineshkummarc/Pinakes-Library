@@ -3574,7 +3574,7 @@ class ArchivesPlugin
         $xw->writeElementNs('zr', 'database', null, 'archives');
         $xw->endElement();
         $xw->startElementNs('zr', 'databaseInfo', null);
-        $xw->writeElementNs('zr', 'title', null, 'Pinakes Archival Catalogue (ISAD(G))');
+        $xw->writeElementNs('zr', 'title', null, 'Pinakora Archival Catalogue (ISAD(G))');
         $xw->writeElementNs('zr', 'description', null,
             'Archival units and authority records per ISAD(G) + ISAAR(CPF).');
         $xw->endElement();
@@ -9939,7 +9939,7 @@ class ArchivesPlugin
         $xw->writeAttribute('ROLE', 'CREATOR');
         $xw->writeAttribute('TYPE', 'OTHER');
         $xw->writeAttribute('OTHERTYPE', 'SOFTWARE');
-        $xw->writeElement('mets:name', 'Pinakes Archives Module');
+        $xw->writeElement('mets:name', 'Pinakora Archives Module');
         $xw->endElement(); // agent
         $xw->endElement(); // metsHdr
 
@@ -10232,7 +10232,7 @@ class ArchivesPlugin
         $agencyName = trim((string) \App\Support\ConfigStore::get('app.name', ''));
         $xw->startElement('maintenanceagency');
         $xw->writeElement('agencycode', $agencyCode);
-        $xw->writeElement('agencyname', $agencyName !== '' ? $agencyName : 'Pinakes Library Management System');
+        $xw->writeElement('agencyname', $agencyName !== '' ? $agencyName : 'Pinakora Library Management System');
         $xw->endElement();
 
         $xw->startElement('maintenancehistory');

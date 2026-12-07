@@ -65,7 +65,7 @@ final class StaffCopiesController
             if ($row === null) {
                 return $this->notFound($response);
             }
-            // Consultation only (Pinakes 0.9.0): the same toggle as the book
+            // Consultation only (Pinakora 0.9.0): the same toggle as the book
             // page, with its refusals (a copy held by a loan, a pickup or a
             // copy-bound request) and its queue promotion when it is lendable
             // again.
