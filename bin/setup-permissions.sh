@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 #
-# Pinakes — filesystem permissions setup
+# Pinakora — filesystem permissions setup
 # ============================================================================
 # Grants the web-server (PHP) user the access it needs so the app runs and the
 # in-app updater can apply releases. Works for ANY install layout — a normal
@@ -22,7 +22,7 @@
 #   • Docker bind-mount: PHP runs INSIDE the container with its own uid/gid,
 #     which is what must own the files on the host. Let the script read it
 #     straight from the container:
-#       --from-container pinakes         (your container name from `docker ps`)
+#       --from-container Pinakora         (your container name from `docker ps`)
 #     It runs `docker exec … id` and chowns to that NUMERIC uid:gid, which is
 #     the only thing that maps correctly across a bind-mount.
 #
@@ -35,7 +35,7 @@
 #   bin/setup-permissions.sh                              # dry-run, auto-detect
 #   sudo bin/setup-permissions.sh --apply                 # normal host
 #   sudo bin/setup-permissions.sh --apply --user www-data
-#   sudo bin/setup-permissions.sh --apply --from-container pinakes   # Docker
+#   sudo bin/setup-permissions.sh --apply --from-container Pinakora   # Docker
 #   sudo bin/setup-permissions.sh --apply --root /path/to/install --user httpdusr
 #   bin/setup-permissions.sh --help
 # ============================================================================
@@ -84,13 +84,13 @@ fi
 ROOT="$(cd "$ROOT" 2>/dev/null && pwd || echo "$ROOT")"
 
 if [ ! -f "$ROOT/version.json" ] || [ ! -f "$ROOT/public/index.php" ]; then
-    echo "${RED}✗ $ROOT does not look like a Pinakes install${NC}" >&2
+    echo "${RED}✗ $ROOT does not look like a Pinakora install${NC}" >&2
     echo "  (expected version.json and public/index.php). Use --root <path>." >&2
     exit 1
 fi
 
 echo "${BOLD}╔══════════════════════════════════════════════╗${NC}"
-echo "${BOLD}║   Pinakes — filesystem permissions setup     ║${NC}"
+echo "${BOLD}║   Pinakora — filesystem permissions setup     ║${NC}"
 echo "${BOLD}╚══════════════════════════════════════════════╝${NC}"
 echo "  Install root : ${BLUE}$ROOT${NC}"
 

@@ -1,7 +1,7 @@
 #!/usr/bin/env php
 <?php
 /**
- * Pinakes CLI — command dispatcher
+ * Pinakora CLI — command dispatcher
  *
  * Usage: php bin/pinakes <command> [options]
  *
@@ -99,7 +99,7 @@ match ($command) {
 function cmd_help(): void
 {
     echo <<<HELP
-    Pinakes CLI — v0.7.4
+    Pinakora CLI — v0.7.4
 
     Usage:
       php bin/pinakes <command> [options]

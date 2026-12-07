@@ -1,7 +1,7 @@
 #!/bin/bash
 
 ################################################################################
-# Pinakes - Build Release Script
+# Pinakora - Build Release Script
 #
 # Creates a distribution-ready release package
 # Excludes development files, dependencies, and sensitive data
@@ -518,7 +518,7 @@ generate_release_notes() {
     log_info "Generating release notes..."
 
     cat > "$notes_file" << EOF
-# Pinakes v${version} - Release Notes
+# Pinakora v${version} - Release Notes
 
 **Release Date:** $(date '+%Y-%m-%d')
 
@@ -619,7 +619,7 @@ print_summary() {
 main() {
     echo ""
     echo "╔════════════════════════════════════════╗"
-    echo "║   Pinakes - Release Build Script      ║"
+    echo "║   Pinakora - Release Build Script      ║"
     echo "╚════════════════════════════════════════╝"
     echo ""
 
