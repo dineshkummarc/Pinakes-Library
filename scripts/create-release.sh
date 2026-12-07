@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Create a Pinakes release by delegating all artifact production and publishing
+# Create a Pinakora release by delegating all artifact production and publishing
 # to .github/workflows/release.yml. This script only performs local/source
 # preflight checks, pushes the release tag, waits for the workflow, and verifies
 # the published release contract.

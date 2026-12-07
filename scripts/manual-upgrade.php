@@ -1,9 +1,9 @@
 <?php
 /**
- * Pinakes Manual Upgrade Script
+ * Pinakora Manual Upgrade Script
  *
  * Standalone script to upgrade from v0.4.7.2 (or any older version) to v0.4.9.2+
- * Upload this file to the scripts/ directory of your Pinakes installation.
+ * Upload this file to the scripts/ directory of your Pinakora installation.
  *
  * Usage:
  *   1. Upload this file to your server's scripts/ directory (same installation that contains .env)
@@ -1077,7 +1077,7 @@ if ($authenticated && $requestMethod === 'POST' && isset($_FILES['zipfile'])) {
     if (PHP_SAPI !== 'cli') {
         $upgradeAssumeSpace = ($_POST['assume_space_checked'] ?? '') === '1';
     }
-    $log[] = '=== Pinakes Manual Upgrade — ' . date('Y-m-d H:i:s') . ' ===';
+    $log[] = '=== Pinakora Manual Upgrade — ' . date('Y-m-d H:i:s') . ' ===';
 
     try {
         // 1. Validate upload
@@ -1699,7 +1699,7 @@ if (PHP_SAPI === 'cli') {
     <?php endif; ?>
 
     <footer>
-        Pinakes Manual Upgrade Script
+        Pinakora Manual Upgrade Script
     </footer>
 
 </div>

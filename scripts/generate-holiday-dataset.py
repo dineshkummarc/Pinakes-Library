@@ -5,7 +5,7 @@ country and territory the python-holidays project covers (MIT licence), for
 the years YEAR_FROM-YEAR_TO, in the country's own language and in English.
 
 The countries with a hand-written rule table in HolidayRules.php are still
-generated (the tests compare both), but Pinakes reads their rules first.
+generated (the tests compare both), but Pinakora reads their rules first.
 
 Run with the pinned version, from the repository root:
     python3 -m venv /tmp/hvenv && /tmp/hvenv/bin/pip install holidays==0.107
